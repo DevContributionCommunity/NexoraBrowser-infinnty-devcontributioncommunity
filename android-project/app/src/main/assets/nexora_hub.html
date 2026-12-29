@@ -86,79 +86,89 @@
   .rl-midpill{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(251,191,36,.32);backdrop-filter:blur(10px);font-size:12px;font-weight:800;letter-spacing:.03em;color:#fef3c7;white-space:nowrap;overflow:hidden}
   .rl-arena{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:4px 6px 8px}
   .rl-pods-row{display:flex;align-items:stretch;justify-content:space-between;gap:8px;padding:0 2px;flex-shrink:0}
-  .rl-pod{flex:1;max-width:49%;min-width:0;display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:16px;background:rgba(10,14,26,.68);border:1.5px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,box-shadow .2s,opacity .2s;position:relative}
-  .rl-pod.right{flex-direction:row-reverse;text-align:right}
-  .rl-pod.inactive{opacity:.28;filter:grayscale(.6)}
-  .rl-pod.active{transform:translateY(-1px);border-color:var(--pc);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 22px var(--pglow),0 8px 20px rgba(0,0,0,.45)}
-  .rl-av{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;flex-shrink:0;position:relative;border:2px solid rgba(255,255,255,.7);box-shadow:0 4px 10px rgba(0,0,0,.4)}
-  .rl-av .rl-ranktag{position:absolute;top:-5px;right:-5px;background:#fbbf24;color:#1e1300;font-size:9px;font-weight:900;padding:1px 4px;border-radius:6px;box-shadow:0 2px 5px rgba(0,0,0,.45)}
-  .rl-pinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-  .rl-pname{font-size:11.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
-  .rl-pmeta{font-size:9.5px;font-weight:700;color:rgba(226,232,240,.75);display:flex;align-items:center;gap:4px}
-  .rl-pod.right .rl-pmeta{justify-content:flex-end}
-  .rl-pips{display:flex;gap:3px;margin-top:2px}
-  .rl-pod.right .rl-pips{justify-content:flex-end}
-  .rl-pip{width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12)}
-  .rl-pip.done{background:var(--pc);box-shadow:0 0 6px var(--pc);border-color:#fff}
-  .rl-die-btn{width:46px;height:46px;border-radius:13px;border:none;padding:0;background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;perspective:320px}
-  .rl-die-btn:disabled{cursor:default;opacity:.55}
-  .rl-die-btn.ready::before{content:"";position:absolute;inset:-4px;border-radius:16px;border:2px solid #fde047;animation:rlPulseRing 1s ease-in-out infinite;pointer-events:none}
-  .rl-die-face{width:44px;height:44px;border-radius:11px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:6px;gap:2px;align-items:center;justify-items:center;
-    background:linear-gradient(145deg,#ffffff 0%,#f1f5f9 62%,#cbd5e1 100%);border:1.5px solid #e2e8f0;
-    box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -3px 5px rgba(15,23,42,.22),0 6px 14px rgba(0,0,0,.48)}
-  .rl-die-face.rolling{animation:rlDieRoll .48s cubic-bezier(.25,.9,.35,1.2)}
-  .rl-dot{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#334155,#0f172a);box-shadow:inset 0 1px 1px rgba(0,0,0,.55)}
-  .rl-dot.one{width:11px;height:11px;background:radial-gradient(circle at 35% 30%,#fb7185,#dc2626)}
+  .rl-pod{flex:1;max-width:49%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:18px;background:rgba(10,14,26,.68);border:1.5px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,box-shadow .2s,opacity .2s;position:relative}
+  .rl-pod.right{flex-direction:row-reverse}
+  .rl-pod.inactive{opacity:.14;filter:grayscale(.85);pointer-events:none}
+  .rl-pod.active{transform:translateY(-1px);border-color:var(--pc);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 24px var(--pglow),0 8px 20px rgba(0,0,0,.45)}
+  .rl-av{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;flex-shrink:0;position:relative;border:2px solid rgba(255,255,255,.78);box-shadow:0 4px 12px rgba(0,0,0,.45)}
+  .rl-av .rl-ranktag{position:absolute;top:-6px;right:-6px;background:#fbbf24;color:#1e1300;font-size:9px;font-weight:900;padding:1px 5px;border-radius:6px;box-shadow:0 2px 5px rgba(0,0,0,.45)}
+  .rl-pips-wrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  .rl-pips{display:flex;gap:5px;align-items:center;justify-content:center}
+  .rl-pip{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);transition:all .25s ease}
+  .rl-pip.done{background:var(--pc);box-shadow:0 0 9px var(--pc),inset 0 1px 2px rgba(255,255,255,.65);border-color:#fff;transform:scale(1.08)}
+  .rl-mode-chip{font-size:10px;opacity:.7;line-height:1;letter-spacing:.02em}
+  /* True 3D tumbling dice cube */
+  .rl-die-btn{width:48px;height:48px;border-radius:14px;border:none;padding:0;background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;perspective:380px;-webkit-tap-highlight-color:transparent}
+  .rl-die-btn:disabled{cursor:default}
+  .rl-die-btn.ready::before{content:"";position:absolute;inset:-4px;border-radius:16px;border:2px solid #fde047;box-shadow:0 0 12px rgba(253,224,71,.45);animation:rlPulseRing 1s ease-in-out infinite;pointer-events:none}
+  .rl-die-shadow{position:absolute;bottom:0;left:50%;width:32px;height:9px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 72%);transition:transform .25s ease,opacity .25s ease;pointer-events:none}
+  .rl-die-toss{width:40px;height:40px;position:relative;transform-style:preserve-3d;display:flex;align-items:center;justify-content:center}
+  .rl-die-toss.tossing{animation:rlDieToss .66s cubic-bezier(.22,.8,.36,1) both}
+  .rl-cube{width:40px;height:40px;position:relative;transform-style:preserve-3d;will-change:transform}
+  .rl-face{position:absolute;inset:0;width:40px;height:40px;border-radius:9px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:5px;gap:1.5px;align-items:center;justify-items:center;
+    background:linear-gradient(145deg,#ffffff 0%,#f1f5f9 58%,#cbd5e1 100%);
+    border:1.5px solid rgba(255,255,255,.92);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -3px 5px rgba(15,23,42,.24);
+    backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .rl-face.f1{transform:rotateY(0deg) translateZ(20px)}
+  .rl-face.f6{transform:rotateY(180deg) translateZ(20px)}
+  .rl-face.f3{transform:rotateY(90deg) translateZ(20px)}
+  .rl-face.f4{transform:rotateY(-90deg) translateZ(20px)}
+  .rl-face.f5{transform:rotateX(90deg) translateZ(20px)}
+  .rl-face.f2{transform:rotateX(-90deg) translateZ(20px)}
+  .rl-dot{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#475569,#0f172a);box-shadow:inset 0 1px 1.5px rgba(0,0,0,.6)}
+  .rl-dot.one{width:10.5px;height:10.5px;background:radial-gradient(circle at 35% 30%,#fb7185,#dc2626)}
   .rl-dot.six{background:radial-gradient(circle at 35% 30%,#22c55e,#15803d)}
   .rl-board-shell{position:relative;width:min(100%,calc(100dvh - 235px),520px);margin:0 auto;aspect-ratio:1/1;flex-shrink:0;display:flex;align-items:center;justify-content:center}
   .rl-board-shell.shake{animation:rlShake .34s ease}
   canvas.rl-canvas{width:100%;height:100%;display:block;border-radius:16px;touch-action:none;box-shadow:0 18px 42px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.12)}
   .rl-toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);padding:9px 18px;border-radius:999px;font-size:14px;font-weight:900;letter-spacing:.03em;color:#fff;background:rgba(9,13,24,.9);border:2px solid #fde047;box-shadow:0 10px 28px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;z-index:8;white-space:nowrap}
   .rl-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  .rl-status-bar{margin:0 4px;padding:8px 12px;border-radius:16px;background:rgba(10,14,26,.68);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
-  .rl-status-txt{min-width:0;flex:1}
-  .rl-status-txt b{display:block;font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rl-status-txt span{display:block;font-size:10.5px;color:#cbd5e1;font-weight:600}
-  .rl-streak{display:flex;gap:4px;align-items:center}
-  .rl-streak i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
-  .rl-streak i.on{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
-  .rl-bigroll{border:none;border-radius:14px;padding:12px 22px;font-size:15px;font-weight:900;letter-spacing:.03em;color:#fff;cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);white-space:nowrap;min-width:118px;justify-content:center}
-  .rl-bigroll:disabled{opacity:.45;cursor:default}
-  .rl-bigroll:active:not(:disabled){transform:scale(.94)}
+  .rl-status-bar{margin:0 4px;padding:8px 12px;border-radius:18px;background:rgba(10,14,26,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+  .rl-turn-pill{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+  .rl-turn-dot{width:24px;height:24px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 12px var(--tc);background:var(--tc);flex-shrink:0}
+  .rl-turn-hint{font-size:12.5px;font-weight:800;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rl-streak{display:flex;gap:5px;align-items:center}
+  .rl-streak i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);display:block;transition:all .2s}
+  .rl-streak i.on{background:#fbbf24;box-shadow:0 0 10px #fbbf24;transform:scale(1.15)}
+  .rl-bigroll{border:none;border-radius:15px;padding:12px 24px;font-size:15px;font-weight:900;letter-spacing:.03em;color:#fff;cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);white-space:nowrap;min-width:124px;justify-content:center;transition:transform .12s}
+  .rl-bigroll:disabled{opacity:.48;cursor:default}
+  .rl-bigroll:active:not(:disabled){transform:scale(.93)}
   /* Lobby */
-  .rl-lobby{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 22px;display:flex;flex-direction:column;gap:11px;justify-content:flex-start}
+  .rl-lobby{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 24px;display:flex;flex-direction:column;gap:11px;justify-content:flex-start}
   .rl-hero{text-align:center;padding:8px 8px 2px}
   .rl-crown{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:20px;font-size:32px;background:linear-gradient(145deg,#fbbf24,#d97706);box-shadow:0 12px 30px rgba(245,158,11,.42),inset 0 2px 3px rgba(255,255,255,.65);margin-bottom:8px}
   .rl-hero h2{margin:0;font-size:25px;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#fef3c7,#fbbf24,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
   .rl-hero p{margin:3px 0 0;font-size:11.5px;color:#cbd5e1;font-weight:600}
-  .rl-panel{background:rgba(12,18,32,.72);border:1px solid rgba(255,255,255,.11);border-radius:18px;padding:11px 12px;backdrop-filter:blur(12px)}
-  .rl-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fde68a;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+  .rl-panel{background:rgba(12,18,32,.74);border:1px solid rgba(255,255,255,.11);border-radius:18px;padding:11px 12px;backdrop-filter:blur(12px);overflow:hidden}
+  .rl-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fde68a;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:6px}
   .rl-seg{display:grid;gap:7px}
-  .rl-seg.c2{grid-template-columns:1fr 1fr}
-  .rl-seg.c3{grid-template-columns:1fr 1fr 1fr}
-  .rl-opt{border:1.5px solid rgba(255,255,255,.11);background:rgba(255,255,255,.05);color:#e2e8f0;border-radius:13px;padding:9px 8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .rl-seg.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rl-seg.c3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  .rl-opt{border:1.5px solid rgba(255,255,255,.11);background:rgba(255,255,255,.05);color:#e2e8f0;border-radius:13px;padding:9px 6px;font-size:12px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
   .rl-opt small{font-size:9.5px;font-weight:600;color:#94a3b8}
   .rl-opt.on{background:linear-gradient(135deg,rgba(251,191,36,.24),rgba(217,119,6,.2));border-color:#fbbf24;color:#fef3c7;box-shadow:0 4px 14px rgba(245,158,11,.2)}
   .rl-opt.on small{color:#fde68a}
-  .rl-slots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-  .rl-slot{display:flex;align-items:center;gap:6px;padding:6px 7px;border-radius:12px;background:rgba(0,0,0,.28);border:1.5px solid var(--sc)}
-  .rl-slot input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#fff;font-size:11.5px;font-weight:700}
-  .rl-sdot{width:18px;height:18px;border-radius:50%;background:var(--sc);border:2px solid #fff;flex-shrink:0}
-  .rl-botbtn{border:none;border-radius:7px;padding:3px 6px;font-size:9.5px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.12);color:#e2e8f0;flex-shrink:0}
+  .rl-slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%;box-sizing:border-box}
+  .rl-slot{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:12px;background:rgba(0,0,0,.3);border:1.5px solid var(--sc);min-width:0;max-width:100%;overflow:hidden;box-sizing:border-box}
+  .rl-slot input{flex:1 1 auto;width:0;min-width:0;background:transparent;border:none;outline:none;color:#fff;font-size:11.5px;font-weight:700}
+  .rl-sdot{width:16px;height:16px;border-radius:50%;background:var(--sc);border:2px solid #fff;flex-shrink:0}
+  .rl-botbtn{border:none;border-radius:8px;padding:4px 7px;font-size:10px;font-weight:800;cursor:pointer;background:rgba(34,197,94,.24);color:#bbf7d0;flex-shrink:0;white-space:nowrap}
   .rl-botbtn.ai{background:#38bdf8;color:#041a28}
-  .rl-themes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
-  .rl-th{border:1.5px solid rgba(255,255,255,.13);border-radius:13px;padding:7px;background:rgba(0,0,0,.28);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;color:#e2e8f0;font-size:10.5px;font-weight:800}
+  .rl-themes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:7px}
+  .rl-th{border:1.5px solid rgba(255,255,255,.13);border-radius:13px;padding:7px;background:rgba(0,0,0,.28);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;color:#e2e8f0;font-size:10.5px;font-weight:800;min-width:0}
   .rl-th.on{border-color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.32)}
   .rl-swatch{width:100%;height:20px;border-radius:7px;border:1px solid rgba(255,255,255,.25)}
   .rl-play{width:100%;border:none;border-radius:16px;padding:15px;font-size:16px;font-weight:900;letter-spacing:.04em;color:#2b1600;background:linear-gradient(180deg,#fde68a 0%,#fbbf24 52%,#d97706 100%);box-shadow:0 10px 28px rgba(245,158,11,.4),inset 0 2px 2px rgba(255,255,255,.75);cursor:pointer}
   .rl-play:active{transform:scale(.97)}
   .rl-resume{width:100%;border:1px solid rgba(16,185,129,.55);border-radius:14px;padding:11px;font-size:13px;font-weight:800;color:#d1fae5;background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(6,95,70,.35));cursor:pointer}
+  .rl-fair-badge{text-align:center;font-size:10.5px;color:#a7f3d0;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);align-self:center}
   /* Winner Overlay */
-  .rl-modal-bg{position:absolute;inset:0;background:rgba(2,6,14,.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
-  .rl-modal{width:100%;max-width:340px;background:linear-gradient(180deg,#172036,#0c1220);border:1.5px solid rgba(251,191,36,.5);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:12px;text-align:center}
+  .rl-modal-bg{position:absolute;inset:0;background:rgba(2,6,14,.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+  .rl-modal{width:100%;max-width:348px;background:linear-gradient(180deg,#172036,#0c1220);border:1.5px solid rgba(251,191,36,.5);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:12px;text-align:center}
   .rl-rankrow{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
-  @keyframes rlPulseRing{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.09);opacity:.38}}
-  @keyframes rlDieRoll{0%{transform:rotate(0deg) scale(1)}25%{transform:rotate(-16deg) scale(1.12)}55%{transform:rotate(14deg) scale(1.06)}80%{transform:rotate(-6deg) scale(1.03)}100%{transform:rotate(0deg) scale(1)}}
+  @keyframes rlPulseRing{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.1);opacity:.38}}
+  @keyframes rlDieToss{0%{transform:translateY(0) scale(1)}32%{transform:translateY(-19px) scale(1.22)}64%{transform:translateY(3px) scale(.94)}82%{transform:translateY(-6px) scale(1.05)}100%{transform:translateY(0) scale(1)}}
   @keyframes rlShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 </style>
 </head>
@@ -353,8 +363,9 @@ HANDLERS.ludo = (root)=>{
   };
   const SEAT_SETS = {2:[0,2], 3:[0,1,2], 4:[0,1,2,3]};
 
-  // Synthesized Web Audio SFX (zero asset bloat, instant response)
+  // Synthesized realistic Web Audio SFX (wooden dice cup rattle, board clacks, chimes, zero bloat)
   let audioCtx = null;
+  let noiseBuf = null;
   let soundOn = lsGet('ludo_snd', true);
   function getAudio(){
     if(!soundOn) return null;
@@ -364,6 +375,15 @@ HANDLERS.ludo = (root)=>{
       return audioCtx;
     }catch{return null;}
   }
+  function getNoise(c){
+    if(noiseBuf && noiseBuf.sampleRate===c.sampleRate) return noiseBuf;
+    const len = Math.floor(c.sampleRate * 0.14);
+    const b = c.createBuffer(1, len, c.sampleRate);
+    const d = b.getChannelData(0);
+    for(let i=0;i<len;i++) d[i] = (Math.random()*2 - 1) * Math.exp(-i/(len*0.28));
+    noiseBuf = b;
+    return b;
+  }
   function tone(f1,f2,dur,type='triangle',vol=.12,delay=0){
     const c=getAudio(); if(!c) return;
     const t=c.currentTime+delay;
@@ -371,25 +391,111 @@ HANDLERS.ludo = (root)=>{
     o.type=type; o.frequency.setValueAtTime(f1,t);
     if(f2!==f1) o.frequency.exponentialRampToValueAtTime(Math.max(40,f2),t+dur);
     g.gain.setValueAtTime(0.0001,t);
-    g.gain.linearRampToValueAtTime(vol,t+0.012);
+    g.gain.linearRampToValueAtTime(vol,t+0.01);
     g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.02);
   }
+  function woodClick(freq, vol, delay){
+    const c=getAudio(); if(!c) return;
+    const t=c.currentTime+delay;
+    // Short bandpass noise transient (plastic/wood die collision)
+    const src=c.createBufferSource(); src.buffer=getNoise(c);
+    const flt=c.createBiquadFilter(); flt.type='bandpass'; flt.frequency.setValueAtTime(freq,t); flt.Q.setValueAtTime(4.5,t);
+    const g=c.createGain();
+    g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
+    src.connect(flt); flt.connect(g); g.connect(c.destination);
+    src.start(t); src.stop(t+0.055);
+    // Warm body resonance
+    tone(freq*0.36, freq*0.18, 0.045, 'triangle', vol*0.45, delay);
+  }
   const sfx = {
-    roll:()=>{ for(let i=0;i<5;i++) tone(260+Math.random()*280,180,0.045,'square',0.04,i*0.065); },
-    land:(v)=>{ tone(340+v*45,210,0.08,'triangle',0.11); },
-    hop:()=>{ tone(520,760,0.065,'sine',0.085); },
-    safe:()=>{ tone(660,990,0.16,'sine',0.09); tone(880,1320,0.18,'sine',0.07,0.08); },
-    cut:()=>{ tone(380,95,0.24,'sawtooth',0.13); tone(760,220,0.18,'triangle',0.1,0.04); buzz(55); },
-    home:()=>{ [523,659,784,1046].forEach((n,i)=>tone(n,n,0.16,'triangle',0.1,i*0.065)); buzz(35); },
-    foul:()=>{ tone(260,130,0.26,'sawtooth',0.11); buzz(80); },
-    win:()=>{ [523,659,784,659,1046].forEach((n,i)=>tone(n,n*1.01,0.28,'triangle',0.13,i*0.11)); buzz([60,40,90]); }
+    tap:()=>{ woodClick(1100, 0.07, 0); },
+    roll:()=>{
+      // Multi-tick wooden dice cup shake & clatter
+      [0, 0.065, 0.135, 0.21, 0.295, 0.39, 0.5].forEach((d,i)=>{
+        woodClick(900 + ((i*197)%600), 0.16 - i*0.012, d);
+      });
+    },
+    land:(v)=>{
+      // Heavy board thud + bright chime for a 6!
+      woodClick(540 + v*40, 0.24, 0);
+      tone(220, 95, 0.09, 'sine', 0.14, 0);
+      if(v===6){
+        [587, 784, 1046].forEach((n,i)=>tone(n, n*1.005, 0.22, 'triangle', 0.11, 0.05 + i*0.055));
+        buzz([20,25,30]);
+      }
+    },
+    hop:(step=0)=>{
+      const base = 420 + Math.min(step,6)*48;
+      woodClick(base*2.1, 0.08, 0);
+      tone(base, base*1.28, 0.075, 'sine', 0.095, 0);
+    },
+    safe:()=>{
+      [659, 880, 1318].forEach((n,i)=>tone(n, n, 0.22, 'sine', 0.09, i*0.06));
+      buzz(18);
+    },
+    cut:()=>{
+      woodClick(680, 0.28, 0);
+      tone(520, 90, 0.26, 'sawtooth', 0.13, 0.01);
+      tone(880, 180, 0.22, 'triangle', 0.11, 0.05);
+      buzz([40,30,65]);
+    },
+    home:()=>{
+      [523,659,784,1046,1318].forEach((n,i)=>tone(n,n,0.22,'triangle',0.11,i*0.06));
+      buzz([30,25,45]);
+    },
+    foul:()=>{
+      tone(290,150,0.2,'sawtooth',0.11,0);
+      tone(210,110,0.26,'sawtooth',0.11,0.14);
+      buzz([50,40,70]);
+    },
+    win:()=>{
+      [523,659,784,659,1046,1318,1568].forEach((n,i)=>tone(n,n*1.008,0.32,'triangle',0.13,i*0.095));
+      buzz([50,35,60,35,100]);
+    }
   };
   function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch{} }
 
+  // 100% Fair, Cryptographically Unbiased Die Roller (rejection-sampled, zero color/player bias!)
+  function fairRand01(){
+    try{
+      if(window.crypto && window.crypto.getRandomValues){
+        const buf = new Uint32Array(1);
+        window.crypto.getRandomValues(buf);
+        return buf[0] / 4294967296;
+      }
+    }catch{}
+    return Math.random();
+  }
+  function fairDieRoll(){
+    try{
+      if(window.crypto && window.crypto.getRandomValues){
+        const buf = new Uint32Array(1);
+        const limit = 4294967292; // largest multiple of 6 <= 2^32 (exact uniform 1/6!)
+        let x;
+        do { window.crypto.getRandomValues(buf); x = buf[0]; } while(x >= limit);
+        return 1 + (x % 6);
+      }
+    }catch{}
+    return 1 + Math.floor(Math.random()*6);
+  }
+  // Exact 3D cube face orientations (opposite faces sum to 7: 1↔6, 2↔5, 3↔4)
+  const CUBE_ROT = {
+    1:[0, 0],
+    2:[90, 0],
+    3:[0, -90],
+    4:[0, 90],
+    5:[-90, 0],
+    6:[0, 180]
+  };
+  // Track continuous cube angles per player so every roll physically spins smoothly from last face
+  const cubeAngles = [
+    {x:0, y:180}, {x:0, y:180}, {x:0, y:180}, {x:0, y:180}
+  ];
+
   // Game Config & State
   let cfg = Object.assign({
-    theme:'ivory', nPlayers:4, mode:'classic',
+    theme:'ivory', nPlayers:4, mode:'classic', matchType:'friends',
     names:[...DEFAULT_NAMES], isBot:[false,true,true,true]
   }, lsGet('ludo_cfg', {}));
   let view = 'lobby'; // 'lobby' | 'game'
@@ -398,6 +504,8 @@ HANDLERS.ludo = (root)=>{
   let rafId = 0;
   let anims = []; // active token hop animations
   let particles = []; // bursts & confetti
+  let popups = []; // floating canvas text popups (+CUT!, 6!, HOME!, SAFE ★)
+  let ripples = []; // expanding tile ripple rings
   let hitZones = []; // rendered clickable pawns [{p,ti,x,y,r}]
   let toastTimer = null;
   let rollingDie = false;
@@ -424,12 +532,14 @@ HANDLERS.ludo = (root)=>{
       }
       return arr;
     });
+    // Start with a fresh fair die face for each new match
+    const initDie = fairDieRoll();
     return {
       seats, nPlayers:c.nPlayers, mode:c.mode, tp,
       names:[...c.names], isBot:[...c.isBot],
-      pos, turn:seats[0], dice:6, rolled:false, sixStreak:0,
-      rankings:[], stats:Array.from({length:4},()=>({cuts:0,sixes:0,moves:0})),
-      done:false, lastMsg:'Tap die to start!'
+      pos, turn:seats[0], dice:initDie, rolled:false, sixStreak:0,
+      rankings:[], stats:Array.from({length:4},()=>({cuts:0,sixes:0,moves:0,rolls:0,rollSum:0})),
+      done:false, lastMsg:'Roll'
     };
   }
   function saveMatch(){
@@ -477,15 +587,15 @@ HANDLERS.ludo = (root)=>{
         const cand = st.seats[(idx+k)%st.seats.length];
         if(!st.rankings.includes(cand)){ st.turn = cand; break; }
       }
-      st.lastMsg = st.isBot[st.turn] ? 'Thinking…' : 'Tap dice to roll';
+      st.lastMsg = st.isBot[st.turn] ? '•••' : 'Roll';
     } else {
-      st.lastMsg = 'Bonus Turn! Roll again';
+      st.lastMsg = 'Bonus!';
     }
     st.rolled = false;
     saveMatch();
     syncArenaUi();
     if(st.isBot[st.turn] && !st.done){
-      later(()=>doRoll(true), 520);
+      later(()=>doRoll(true), 560);
     }
   }
 
@@ -514,12 +624,18 @@ HANDLERS.ludo = (root)=>{
     const pal=['#fbbf24','#f43f5e','#22c55e','#3b82f6','#a855f7','#ffffff'];
     for(let i=0;i<count;i++){
       particles.push({
-        x:Math.random()*15, y:-0.6-Math.random()*3,
-        vx:(Math.random()-0.5)*1.4, vy:1.8+Math.random()*2.5,
-        life:1, decay:0.006+Math.random()*0.006, r:4+Math.random()*4,
-        color:pal[i%pal.length], shape:'conf', rot:Math.random()*6, vr:(Math.random()-0.5)*0.25
+        x:fairRand01()*15, y:-0.6-fairRand01()*3,
+        vx:(fairRand01()-0.5)*1.4, vy:1.8+fairRand01()*2.5,
+        life:1, decay:0.006+fairRand01()*0.006, r:4+fairRand01()*4,
+        color:pal[i%pal.length], shape:'conf', rot:fairRand01()*6, vr:(fairRand01()-0.5)*0.25
       });
     }
+  }
+  function spawnPopup(gx, gy, text, color='#fde047'){
+    popups.push({x:gx, y:gy, text, color, life:1, decay:0.017});
+  }
+  function spawnRipple(gx, gy, color='#ffffff', maxR=1.35){
+    ripples.push({x:gx, y:gy, r:0.2, maxR, color, life:1, decay:0.045});
   }
 
   function pickAiMove(p, movable){
@@ -567,6 +683,8 @@ HANDLERS.ludo = (root)=>{
           sc += nxt * 0.85;
         }
       }
+      // Small unbiased tie-breaker noise so AI never feels robotic or predictable
+      sc += fairRand01() * 1.5;
       if(sc > bestScore){ bestScore = sc; bestTi = ti; }
     }
     return bestTi;
@@ -576,65 +694,100 @@ HANDLERS.ludo = (root)=>{
     if(!st || st.done || st.rolled || rollingDie || animating) return;
     if(st.isBot[st.turn] && !fromBot) return;
     rollingDie = true;
+    // Disable roll buttons immediately without rebuilding the 3D cube DOM
+    rootWrap.querySelectorAll('.rl-bigroll').forEach(b=>{ b.disabled=true; b.textContent='🎲 …'; });
+    rootWrap.querySelectorAll('.rl-die-btn').forEach(b=>{ b.classList.remove('ready'); b.disabled=true; });
     sfx.roll();
-    buzz(18);
-    const val = 1 + Math.floor(Math.random()*6);
-    const dieFaces = rootWrap.querySelectorAll('.rl-die-face.active-face');
-    dieFaces.forEach(f=>{ f.classList.remove('rolling'); void f.offsetWidth; f.classList.add('rolling'); });
-    let flick = 0;
-    const flickInt = setInterval(()=>{
-      if(disposed){ clearInterval(flickInt); return; }
-      dieDisplay = 1 + Math.floor(Math.random()*6);
-      renderDieDotsOnly();
-      flick++;
-      if(flick>=6){
-        clearInterval(flickInt);
-        dieDisplay = val;
-        st.dice = val;
-        st.rolled = true;
-        rollingDie = false;
-        if(val===6){
-          st.stats[st.turn].sixes++;
-          st.sixStreak++;
-        } else {
-          st.sixStreak = 0;
-        }
-        sfx.land(val);
-        renderDieDotsOnly();
-        syncArenaUi();
+    buzz(22);
 
-        // Authentic 3 consecutive sixes penalty
-        if(st.sixStreak >= 3){
-          sfx.foul();
-          showToast('3 Sixes! Turn Lost', '#f43f5e');
-          st.lastMsg = '3 Sixes! Turn skipped';
-          st.sixStreak = 0;
-          syncArenaUi();
-          later(()=>nextTurn(false), 950);
-          return;
-        }
+    const p = st.turn;
+    const val = fairDieRoll();
+    // Compute exact realistic multi-axis 3D spin ending squarely on `val`
+    const target = CUBE_ROT[val] || [0,0];
+    const cur = cubeAngles[p];
+    const spinTurnsX = (2 + Math.floor(fairRand01()*2)) * 360; // 720° or 1080°
+    const spinTurnsY = (2 + Math.floor(fairRand01()*2)) * 360 * (fairRand01()<0.5 ? 1 : -1);
+    const nextX = cur.x + spinTurnsX + ((target[0] - (cur.x % 360) + 540) % 360 - 180);
+    const nextY = cur.y + spinTurnsY + ((target[1] - (cur.y % 360) + 540) % 360 - 180);
+    // Normalize exact final face mod 360
+    const exactX = Math.round((nextX - target[0]) / 360) * 360 + target[0];
+    const exactY = Math.round((nextY - target[1]) / 360) * 360 + target[1];
+    cubeAngles[p] = {x: exactX, y: exactY};
 
-        const movable = getMovable(st.turn);
-        if(!movable.length){
-          st.lastMsg = 'No legal moves';
-          syncArenaUi();
-          later(()=>nextTurn(false), 720);
-          return;
-        }
-        if(st.isBot[st.turn]){
-          const chosen = pickAiMove(st.turn, movable);
-          later(()=>executeMove(st.turn, chosen, true), 460);
-        } else if(movable.length===1){
-          // Auto-move single legal pawn for silky-fast flow!
-          later(()=>executeMove(st.turn, movable[0], false), 340);
-        } else {
-          st.lastMsg = 'Tap a glowing pawn';
-          if(val===6) showToast('SIX! Bonus Turn', '#fbbf24');
-          syncArenaUi();
-        }
+    const activeCube = rootWrap.querySelector(`.rl-cube[data-p="${p}"]`);
+    const activeToss = rootWrap.querySelector(`.rl-die-toss[data-p="${p}"]`);
+    const activeShadow = rootWrap.querySelector(`.rl-die-shadow[data-p="${p}"]`);
+    if(activeToss){
+      activeToss.classList.remove('tossing');
+      void activeToss.offsetWidth;
+      activeToss.classList.add('tossing');
+    }
+    if(activeShadow){
+      activeShadow.style.transform = 'translateX(-50%) scale(0.5)';
+      activeShadow.style.opacity = '0.35';
+      later(()=>{
+        activeShadow.style.transform = 'translateX(-50%) scale(1)';
+        activeShadow.style.opacity = '1';
+      }, 420);
+    }
+    if(activeCube){
+      activeCube.style.transition = 'transform 640ms cubic-bezier(.16,.84,.28,1.02)';
+      void activeCube.offsetWidth;
+      activeCube.style.transform = `rotateX(${exactX}deg) rotateY(${exactY}deg)`;
+    }
+
+    later(()=>{
+      dieDisplay = val;
+      st.dice = val;
+      st.rolled = true;
+      rollingDie = false;
+      const stats = st.stats[p];
+      stats.rolls = (stats.rolls || 0) + 1;
+      stats.rollSum = (stats.rollSum || 0) + val;
+      if(val===6){
+        stats.sixes++;
+        st.sixStreak++;
+      } else {
+        st.sixStreak = 0;
       }
-    }, 62);
-    timers.push(flickInt);
+      sfx.land(val);
+      if(val===6){
+        const bc = BASES[p][0];
+        spawnPopup(bc[1], bc[0], '6!', '#fde047');
+        spawnBurst(bc[1], bc[0], '#fde047', 14, 1.8);
+      }
+      syncArenaUi();
+
+      // Authentic 3 consecutive sixes penalty
+      if(st.sixStreak >= 3){
+        sfx.foul();
+        showToast('3 Sixes!', '#f43f5e');
+        st.lastMsg = '3×6';
+        st.sixStreak = 0;
+        syncArenaUi();
+        later(()=>nextTurn(false), 950);
+        return;
+      }
+
+      const movable = getMovable(st.turn);
+      if(!movable.length){
+        st.lastMsg = 'No move';
+        syncArenaUi();
+        later(()=>nextTurn(false), 680);
+        return;
+      }
+      if(st.isBot[st.turn]){
+        const chosen = pickAiMove(st.turn, movable);
+        later(()=>executeMove(st.turn, chosen, true), 460);
+      } else if(movable.length===1){
+        // Auto-move single legal pawn for silky-fast flow!
+        later(()=>executeMove(st.turn, movable[0], false), 340);
+      } else {
+        st.lastMsg = 'Tap pawn';
+        if(val===6) showToast('6! Bonus', '#fbbf24');
+        syncArenaUi();
+      }
+    }, 670);
   }
 
   function executeMove(p, ti, fromBot=false){
@@ -676,13 +829,19 @@ HANDLERS.ludo = (root)=>{
       if(targetPos===56){
         bonus = true;
         sfx.home();
-        if(landed) spawnBurst(landed[1]+0.5, landed[0]+0.5, themeObj().cols[p], 30, 2.8);
-        spawnConfetti(40);
-        showToast('HOME! Bonus Turn', '#22c55e');
+        if(landed){
+          spawnBurst(landed[1]+0.5, landed[0]+0.5, themeObj().cols[p], 32, 2.9);
+          spawnRipple(landed[1], landed[0], '#fde047', 2.2);
+          spawnPopup(landed[1], landed[0]-0.2, 'HOME!', '#4ade80');
+        }
+        spawnConfetti(48);
+        showToast('HOME! Bonus', '#22c55e');
       } else if(targetPos<51){
         const gIdx = (START[p]+targetPos)%52;
-        if(SAFE.has(gIdx) && oldPos!==-1){
+        if(SAFE.has(gIdx) && oldPos!==-1 && landed){
           sfx.safe();
+          spawnRipple(landed[1]+0.5, landed[0]+0.5, '#fde047', 1.4);
+          spawnPopup(landed[1]+0.5, landed[0], 'SAFE ★', '#fde047');
         }
         if(!SAFE.has(gIdx)){
           for(const op of st.seats) if(op!==p){
@@ -698,7 +857,9 @@ HANDLERS.ludo = (root)=>{
                 const flyAnim = { p:op, ti:ot, path:[{x:fromC[1]+0.5,y:fromC[0]+0.5},{x:toC[1],y:toC[0]}], startT:performance.now(), hopMs:360, hops:1, lastStep:0, captured:true };
                 anims.push(flyAnim);
                 later(()=>{ anims = anims.filter(a=>a!==flyAnim); }, 380);
-                spawnBurst(fromC[1]+0.5, fromC[0]+0.5, themeObj().cols[op], 26, 2.6);
+                spawnBurst(fromC[1]+0.5, fromC[0]+0.5, themeObj().cols[op], 28, 2.8);
+                spawnRipple(fromC[1]+0.5, fromC[0]+0.5, '#fb7185', 2.0);
+                spawnPopup(fromC[1]+0.5, fromC[0], 'CUT!', '#fb7185');
                 const shell = rootWrap.querySelector('.rl-board-shell');
                 if(shell){ shell.classList.remove('shake'); void shell.offsetWidth; shell.classList.add('shake'); }
               }
@@ -706,7 +867,7 @@ HANDLERS.ludo = (root)=>{
           }
           if(captured){
             sfx.cut();
-            showToast('CUT! +1 Bonus Turn', '#fb7185');
+            showToast('CUT! +1 Roll', '#fb7185');
           }
         }
       }
@@ -714,7 +875,7 @@ HANDLERS.ludo = (root)=>{
       // Check player finish
       if(finishedCount(p) >= st.tp && !st.rankings.includes(p)){
         st.rankings.push(p);
-        spawnConfetti(100);
+        spawnConfetti(105);
         sfx.win();
         const remaining = st.seats.filter(s=>!st.rankings.includes(s));
         if(remaining.length <= 1){
@@ -723,7 +884,7 @@ HANDLERS.ludo = (root)=>{
           animating = false;
           saveMatch();
           syncArenaUi();
-          later(()=>showWinnerModal(), 500);
+          later(()=>showWinnerModal(), 520);
           return;
         }
       }
@@ -738,7 +899,9 @@ HANDLERS.ludo = (root)=>{
       const step = Math.min(hops, Math.floor(elapsed / hopMs));
       if(step > animObj.lastStep){
         animObj.lastStep = step;
-        sfx.hop();
+        sfx.hop(step);
+        const pt = path[Math.min(step, path.length-1)];
+        if(pt) spawnRipple(pt.x, pt.y, themeObj().cols[p], 0.95);
       }
       if(elapsed >= hops*hopMs + 35) checkFinish();
       else later(tickHop, 30);
@@ -1077,6 +1240,41 @@ HANDLERS.ludo = (root)=>{
       });
     });
 
+    // 7.5 Destination preview rings for active human player's movable pawns
+    if(!st.done && st.rolled && !rollingDie && !animating && !st.isBot[st.turn]){
+      const mov = getMovable(st.turn);
+      mov.forEach(ti=>{
+        const cur = st.pos[st.turn][ti];
+        const dest = cur===-1 ? 0 : cur + st.dice;
+        if(dest > 56) return;
+        const cc = stepCoord(st.turn, dest);
+        const dx = ox + (dest>=56 ? cc[1] : cc[1]+0.5) * cs;
+        const dy = oy + (dest>=56 ? cc[0] : cc[0]+0.5) * cs;
+        const pulse = 0.28 + Math.sin(now/190)*0.07;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(dx, dy, cs*pulse, 0, Math.PI*2);
+        ctx.strokeStyle = th.cols[st.turn];
+        ctx.globalAlpha = 0.72;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4,3]);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    // 7.8 Expanding tile ripple rings
+    ripples.forEach(rp=>{
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, rp.life*0.75);
+      ctx.strokeStyle = rp.color;
+      ctx.lineWidth = Math.max(1.5, 3*rp.life);
+      ctx.beginPath();
+      ctx.arc(ox + rp.x*cs, oy + rp.y*cs, rp.r*cs, 0, Math.PI*2);
+      ctx.stroke();
+      ctx.restore();
+    });
+
     // Draw non-movable first, movable on top so they always stand out & register taps first!
     drawQueue.sort((a,b)=>(a.mov===b.mov?0:a.mov?1:-1));
     drawQueue.forEach(d=>{
@@ -1095,10 +1293,10 @@ HANDLERS.ludo = (root)=>{
       const p0 = a.path[i0], p1 = a.path[i0+1];
       const gx = p0.x + (p1.x - p0.x)*frac;
       const gy = p0.y + (p1.y - p0.y)*frac;
-      const arc = Math.sin(frac*Math.PI) * cs * (a.captured ? 1.45 : 0.62);
+      const arc = Math.sin(frac*Math.PI) * cs * (a.captured ? 1.45 : 0.68);
       const x = ox + gx * cs;
       const y = oy + gy * cs - arc;
-      drawPawn(ctx, x, y, cs*0.39, a.p, false, 0, now, true);
+      drawPawn(ctx, x, y, cs*0.41, a.p, false, 0, now, true);
     });
 
     // 9. Particles & Confetti
@@ -1118,10 +1316,26 @@ HANDLERS.ludo = (root)=>{
       ctx.restore();
     });
 
+    // 10. Floating action popups (6!, CUT!, SAFE ★, HOME!)
+    popups.forEach(pp=>{
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, pp.life);
+      const px = ox + pp.x*cs, py = oy + pp.y*cs;
+      ctx.font = `900 ${Math.round(cs*0.62)}px system-ui,sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(0,0,0,.78)';
+      ctx.strokeText(pp.text, px, py);
+      ctx.fillStyle = pp.color;
+      ctx.fillText(pp.text, px, py);
+      ctx.restore();
+    });
+
     ctx.restore(); // inner clip
     ctx.restore(); // dpr scale
 
-    // Update particles
+    // Update particles, ripples & popups
     for(let i=particles.length-1;i>=0;i--){
       const pt = particles[i];
       pt.x += pt.vx*0.032; pt.y += pt.vy*0.032;
@@ -1129,6 +1343,18 @@ HANDLERS.ludo = (root)=>{
       else pt.vy += 0.14;
       pt.life -= pt.decay;
       if(pt.life<=0) particles.splice(i,1);
+    }
+    for(let i=ripples.length-1;i>=0;i--){
+      const rp = ripples[i];
+      rp.r += (rp.maxR - rp.r)*0.16;
+      rp.life -= rp.decay;
+      if(rp.life<=0) ripples.splice(i,1);
+    }
+    for(let i=popups.length-1;i>=0;i--){
+      const pp = popups[i];
+      pp.y -= 0.025;
+      pp.life -= pp.decay;
+      if(pp.life<=0) popups.splice(i,1);
     }
   }
 
@@ -1176,6 +1402,12 @@ HANDLERS.ludo = (root)=>{
     });
   }
 
+  function build3DCubeHtml(p){
+    const faces = [1,6,3,4,5,2].map(v=>`<div class="rl-face f${v}">${buildDieDots(v)}</div>`).join('');
+    const a = cubeAngles[p] || {x:0,y:180};
+    return `<div class="rl-cube" data-p="${p}" style="transform:rotateX(${a.x}deg) rotateY(${a.y}deg)">${faces}</div>`;
+  }
+
   function buildPod(p, alignRight){
     const th = themeObj();
     const active = seatActive(p);
@@ -1188,12 +1420,17 @@ HANDLERS.ludo = (root)=>{
       class:`rl-pod ${alignRight?'right':''} ${active?'':'inactive'} ${isTurn?'active':''}`,
       style:`--pc:${th.cols[p]};--pglow:${th.glows[p]}`
     });
+    if(!active){
+      // Keep inactive seats ultra-clean & quiet — zero clutter text or fake dice
+      pod.appendChild(el('div',{class:'rl-av',style:`background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)`},''));
+      return pod;
+    }
     const av = el('div',{class:'rl-av',style:`background:linear-gradient(145deg,${th.cols[p]},${th.colsDark[p]})`},
       `${AVATARS[p]}${rankIdx>=0?`<span class="rl-ranktag">#${rankIdx+1}</span>`:''}`);
-    const info = el('div',{class:'rl-pinfo'},
-      `<div class="rl-pname">${esc(st.names[p]||DEFAULT_NAMES[p])}</div>
-       <div class="rl-pmeta">${active?(st.isBot[p]?'🤖 AI':'👤 You'):'Off'} · ${fc}/${totalP}</div>
-       <div class="rl-pips">${Array.from({length:totalP},(_,i)=>`<i class="rl-pip ${i<fc?'done':''}"></i>`).join('')}</div>`);
+    // Super clean pawn-dots ONLY (no "Red / You / AI / 0/4" text clutter!)
+    const pipsWrap = el('div',{class:'rl-pips-wrap'},
+      `<div class="rl-pips">${Array.from({length:totalP},(_,i)=>`<i class="rl-pip ${i<fc?'done':''}"></i>`).join('')}</div>
+       ${st.isBot[p] ? '<span class="rl-mode-chip">🤖</span>' : ''}`);
     const dieBtn = el('button',{
       class:`rl-die-btn ${readyRoll?'ready':''}`,
       type:'button',
@@ -1201,14 +1438,15 @@ HANDLERS.ludo = (root)=>{
       'aria-label':'Roll dice',
       onclick:()=>doRoll(false)
     });
-    const dieVal = isTurn ? dieDisplay : 6;
-    const dieFace = el('div',{class:`rl-die-face ${isTurn?'active-face':''}`}, buildDieDots(dieVal));
-    dieBtn.appendChild(dieFace);
-    if(!isTurn) dieBtn.style.opacity = active ? '0.45' : '0.18';
+    dieBtn.innerHTML = `<span class="rl-die-shadow" data-p="${p}"></span><div class="rl-die-toss" data-p="${p}">${build3DCubeHtml(p)}</div>`;
+    if(!isTurn) dieBtn.style.opacity = '0.32';
     pod.appendChild(av);
-    pod.appendChild(info);
+    pod.appendChild(pipsWrap);
     pod.appendChild(dieBtn);
-    if(readyRoll){ pod.style.cursor='pointer'; pod.onclick=(ev)=>{ if(ev.target!==dieBtn && !dieBtn.contains(ev.target)) doRoll(false); }; }
+    if(readyRoll){
+      pod.style.cursor='pointer';
+      pod.onclick=(ev)=>{ if(ev.target!==dieBtn && !dieBtn.contains(ev.target)) doRoll(false); };
+    }
     return pod;
   }
 
@@ -1231,18 +1469,18 @@ HANDLERS.ludo = (root)=>{
     if(sb){
       const canRoll = !st.done && !st.rolled && !rollingDie && !animating && !st.isBot[st.turn];
       sb.innerHTML = '';
-      const txt = el('div',{class:'rl-status-txt'},
-        `<b style="color:${th.cols[st.turn]}">${st.done?'🏆 Match Complete':`${esc(st.names[st.turn])}'s Turn`}</b>
-         <span>${esc(st.lastMsg)}</span>`);
-      const streak = el('div',{class:'rl-streak',title:'Consecutive 6s'},
+      const turnPill = el('div',{class:'rl-turn-pill',style:`--tc:${th.cols[st.turn]}`},
+        `<span class="rl-turn-dot"></span>
+         <span class="rl-turn-hint">${st.done?'🏆':esc(st.lastMsg)}</span>`);
+      const streak = el('div',{class:'rl-streak',title:'6 Streak'},
         [0,1,2].map(i=>`<i class="${i<st.sixStreak?'on':''}"></i>`).join(''));
       const rollBtn = el('button',{
         class:'rl-bigroll',
         disabled:!canRoll,
         style:`background:linear-gradient(135deg,${th.cols[st.turn]},${th.colsDark[st.turn]})`,
         onclick:()=>doRoll(false)
-      }, canRoll ? '🎲 ROLL' : st.rolled ? `🎲 ${st.dice}` : '⏳ WAIT');
-      sb.appendChild(txt);
+      }, canRoll ? '🎲 ROLL' : st.rolled ? `🎲 ${st.dice}` : '•••');
+      sb.appendChild(turnPill);
       sb.appendChild(streak);
       sb.appendChild(rollBtn);
     }
@@ -1271,8 +1509,12 @@ HANDLERS.ludo = (root)=>{
     }}, soundOn?'🔊':'🔇');
     tb.appendChild(sndBtn);
     tb.appendChild(el('button',{class:'rl-icbtn',title:'Restart',onclick:()=>{
-      clearTimers(); anims=[]; particles=[]; rollingDie=false; animating=false;
-      st = makeNewState(cfg); saveMatch(); dieDisplay=6; renderArena();
+      sfx.tap();
+      clearTimers(); anims=[]; particles=[]; popups=[]; ripples=[]; rollingDie=false; animating=false;
+      st = makeNewState(cfg); saveMatch(); dieDisplay=st.dice;
+      const ir = CUBE_ROT[st.dice] || [0,0];
+      for(let i=0;i<4;i++) cubeAngles[i] = {x:ir[0], y:ir[1]};
+      renderArena();
       if(st.isBot[st.turn]) later(()=>doRoll(true), 600);
     }},'↻'));
     rootWrap.appendChild(tb);
@@ -1306,15 +1548,19 @@ HANDLERS.ludo = (root)=>{
     const th = themeObj();
     const bg = el('div',{class:'rl-modal-bg'});
     const medals = ['🥇','🥈','🥉','4️⃣'];
-    const rows = st.rankings.map((p,i)=>`
+    const rows = st.rankings.map((p,i)=>{
+      const s = st.stats[p] || {};
+      const avg = s.rolls ? (s.rollSum / s.rolls).toFixed(2) : '—';
+      return `
       <div class="rl-rankrow">
         <span style="font-size:20px">${medals[i]||''}</span>
         <span class="rl-sdot" style="--sc:${th.cols[p]}"></span>
         <div style="flex:1;text-align:left;min-width:0">
           <b style="font-size:13px">${esc(st.names[p])}</b>
-          <div style="font-size:10px;color:#94a3b8">Cuts: ${st.stats[p].cuts} · Sixes: ${st.stats[p].sixes} · Moves: ${st.stats[p].moves}</div>
+          <div style="font-size:10px;color:#94a3b8">Cuts: ${s.cuts||0} · Sixes: ${s.sixes||0} · Avg: ${avg}</div>
         </div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
     const modal = el('div',{class:'rl-modal'},
       `<div style="font-size:44px;line-height:1">🏆</div>
        <h2 style="margin:0;font-size:22px;color:#fde68a">${esc(st.names[st.rankings[0]])} Wins!</h2>
@@ -1326,12 +1572,27 @@ HANDLERS.ludo = (root)=>{
     bg.appendChild(modal);
     rootWrap.appendChild(bg);
     modal.querySelector('#rlAgain').onclick = ()=>{
-      clearTimers(); anims=[]; particles=[]; rollingDie=false; animating=false;
-      st = makeNewState(cfg); saveMatch(); dieDisplay=6; renderArena();
+      sfx.tap();
+      clearTimers(); anims=[]; particles=[]; popups=[]; ripples=[]; rollingDie=false; animating=false;
+      st = makeNewState(cfg); saveMatch(); dieDisplay=st.dice;
+      const ir = CUBE_ROT[st.dice] || [0,0];
+      for(let i=0;i<4;i++) cubeAngles[i] = {x:ir[0], y:ir[1]};
+      renderArena();
     };
     modal.querySelector('#rlSetup').onclick = ()=>{
-      clearTimers(); anims=[]; particles=[]; renderLobby();
+      sfx.tap();
+      clearTimers(); anims=[]; particles=[]; popups=[]; ripples=[]; renderLobby();
     };
+  }
+
+  function applyMatchPreset(type){
+    cfg.matchType = type;
+    if(type === 'friends'){
+      cfg.isBot = [false, false, false, false];
+    } else {
+      cfg.isBot = [false, true, true, true];
+    }
+    lsSet('ludo_cfg', cfg);
   }
 
   function renderLobby(){
@@ -1345,7 +1606,7 @@ HANDLERS.ludo = (root)=>{
     tb.appendChild(el('button',{class:'rl-icbtn',title:'Back to Hub',onclick:()=>$('#btnBackHub').click()},'‹'));
     tb.appendChild(el('div',{class:'rl-midpill'},'👑 NEXORA ROYAL LUDO'));
     const sndBtn = el('button',{class:'rl-icbtn',title:'Sound',onclick:()=>{
-      soundOn=!soundOn; lsSet('ludo_snd',soundOn); sndBtn.textContent=soundOn?'🔊':'🔇';
+      soundOn=!soundOn; lsSet('ludo_snd',soundOn); sndBtn.textContent=soundOn?'🔊':'🔇'; if(soundOn) sfx.tap();
     }}, soundOn?'🔊':'🔇');
     tb.appendChild(sndBtn);
     rootWrap.appendChild(tb);
@@ -1354,15 +1615,32 @@ HANDLERS.ludo = (root)=>{
     lob.innerHTML = `<div class="rl-hero">
       <div class="rl-crown">👑</div>
       <h2>Royal Ludo Arena</h2>
-      <p>Full-screen HD board · Smart AI Bots · 2–4 Players</p>
+      <p>3D Dice · Pass & Play · Smart AI · 100% Fair</p>
     </div>`;
 
     if(saved){
       const rBtn = el('button',{class:'rl-resume',onclick:()=>{
-        st = saved; renderArena();
-      }},`▶ Resume Match (${saved.mode==='quick'?'Quick':'Classic'} · ${saved.nPlayers}P · ${esc(saved.names[saved.turn])}'s turn)`);
+        sfx.tap();
+        st = saved;
+        const ir = CUBE_ROT[st.dice] || [0,0];
+        for(let i=0;i<4;i++) cubeAngles[i] = {x:ir[0], y:ir[1]};
+        renderArena();
+      }},`▶ Resume Match (${saved.mode==='quick'?'Quick':'Classic'} · ${saved.nPlayers}P)`);
       lob.appendChild(rBtn);
     }
+
+    // Play Against Selector (Friends Pass & Play vs Computer AI)
+    const activeSeats = SEAT_SETS[cfg.nPlayers] || [0,1,2,3];
+    const allHumans = activeSeats.every(p=>!cfg.isBot[p]);
+    const pType = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Play With</span></div>
+      <div class="rl-seg c2">
+        <button class="rl-opt ${allHumans?'on':''}" data-mt="friends">👥 Friends<small>Everyone rolls own die</small></button>
+        <button class="rl-opt ${!allHumans?'on':''}" data-mt="ai">🤖 Computer<small>Smart AI opponents</small></button>
+      </div>`);
+    pType.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      sfx.tap(); applyMatchPreset(b.dataset.mt); renderLobby();
+    });
+    lob.appendChild(pType);
 
     // Mode Panel
     const pMode = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Game Mode</span></div>
@@ -1371,32 +1649,32 @@ HANDLERS.ludo = (root)=>{
         <button class="rl-opt ${cfg.mode==='quick'?'on':''}" data-m="quick">Quick Blitz<small>2 pawns · fast win</small></button>
       </div>`);
     pMode.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-      cfg.mode=b.dataset.m; lsSet('ludo_cfg',cfg); renderLobby();
+      sfx.tap(); cfg.mode=b.dataset.m; lsSet('ludo_cfg',cfg); renderLobby();
     });
     lob.appendChild(pMode);
 
     // Players Count Panel
-    const pCnt = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Players</span><span>Tap Human/AI below</span></div>
+    const pCnt = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Players</span><span>2–4 Offline</span></div>
       <div class="rl-seg c3">
         ${[2,3,4].map(n=>`<button class="rl-opt ${cfg.nPlayers===n?'on':''}" data-np="${n}">${n} Players<small>${n===2?'Diagonal':'Board'}</small></button>`).join('')}
       </div>`);
     pCnt.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-      cfg.nPlayers=+b.dataset.np; lsSet('ludo_cfg',cfg); renderLobby();
+      sfx.tap(); cfg.nPlayers=+b.dataset.np; lsSet('ludo_cfg',cfg); renderLobby();
     });
     lob.appendChild(pCnt);
 
-    // Player Slots (Name + Human/AI toggle)
+    // Player Slots (Fixed overflow, clean compact cards + Human/AI toggle)
     const seats = SEAT_SETS[cfg.nPlayers];
-    const pSlots = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Lineup</span><span>Editable Names</span></div>`);
+    const pSlots = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Players</span><span>Tap 👤 / 🤖</span></div>`);
     const slotGrid = el('div',{class:'rl-slots'});
     seats.forEach(p=>{
       const card = el('div',{class:'rl-slot',style:`--sc:${th.cols[p]}`});
       card.appendChild(el('span',{class:'rl-sdot'}));
-      const inp = el('input',{type:'text',maxlength:'12',value:cfg.names[p]||DEFAULT_NAMES[p]});
+      const inp = el('input',{type:'text',maxlength:'10',value:cfg.names[p]||DEFAULT_NAMES[p]});
       inp.oninput = ()=>{ cfg.names[p]=inp.value.trim()||DEFAULT_NAMES[p]; lsSet('ludo_cfg',cfg); };
       const bbtn = el('button',{class:`rl-botbtn ${cfg.isBot[p]?'ai':''}`,onclick:()=>{
-        cfg.isBot[p]=!cfg.isBot[p]; lsSet('ludo_cfg',cfg); renderLobby();
-      }}, cfg.isBot[p]?'AI':'YOU');
+        sfx.tap(); cfg.isBot[p]=!cfg.isBot[p]; lsSet('ludo_cfg',cfg); renderLobby();
+      }}, cfg.isBot[p]?'🤖 AI':'👤');
       card.appendChild(inp);
       card.appendChild(bbtn);
       slotGrid.appendChild(card);
@@ -1409,20 +1687,25 @@ HANDLERS.ludo = (root)=>{
     const thGrid = el('div',{class:'rl-themes'});
     Object.entries(THEMES).forEach(([k,t])=>{
       const b = el('button',{class:`rl-th ${cfg.theme===k?'on':''}`,onclick:()=>{
-        cfg.theme=k; lsSet('ludo_cfg',cfg); renderLobby();
+        sfx.tap(); cfg.theme=k; lsSet('ludo_cfg',cfg); renderLobby();
       }},`<div class="rl-swatch" style="background:${t.swatch}"></div><span>${t.name}</span>`);
       thGrid.appendChild(b);
     });
     pTh.appendChild(thGrid);
     lob.appendChild(pTh);
 
+    lob.appendChild(el('div',{class:'rl-fair-badge'},'✓ 100% Fair Unbiased Crypto Dice · Zero Color Bias'));
+
     // Start CTA
     const playBtn = el('button',{class:'rl-play',onclick:()=>{
       getAudio();
-      // Keep at least one human or allow bot watch!
+      sfx.tap();
       st = makeNewState(cfg);
       saveMatch();
-      anims=[]; particles=[]; rollingDie=false; animating=false;
+      anims=[]; particles=[]; popups=[]; ripples=[]; rollingDie=false; animating=false;
+      // Sync initial cube rotation to match starting die face
+      const initRot = CUBE_ROT[st.dice] || [0,0];
+      for(let i=0;i<4;i++) cubeAngles[i] = {x:initRot[0], y:initRot[1]};
       renderArena();
     }},'👑 PLAY ROYAL LUDO');
     lob.appendChild(playBtn);
