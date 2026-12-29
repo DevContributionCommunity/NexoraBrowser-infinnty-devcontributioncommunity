@@ -109,6 +109,7 @@ export function generateAndroidProjectFiles(
     .join(',\n');
 
   const workflowYaml = workflowRaw
+    .replaceAll('com/nexora/superapp', pkgPath)
     .replaceAll('Build Nexora APK', `Build ${appName} APK`)
     .replaceAll('Upload Nexora v1.0 APK', `Upload ${appName} v1.0 APK`)
     .replaceAll('Nexora-v1.0-apk', `${safeSlug}-v1.0-apk`)

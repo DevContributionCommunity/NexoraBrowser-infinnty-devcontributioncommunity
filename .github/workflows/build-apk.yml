@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: infinity-apk-${{ github.ref }}
+  group: nexora-apk-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -36,10 +36,11 @@ jobs:
         run: |
           grep -E "namespace|applicationId|versionCode|versionName|aria2c" android-project/app/build.gradle.kts
           cat android-project/app/src/main/res/values/strings.xml
-          grep -n "READ_MEDIA_AUDIO" android-project/app/src/main/AndroidManifest.xml
-          grep -n "PickMultipleVisualMedia\|LiveCricketWidget\|REQUEST_READ_AUDIO" android-project/app/src/main/java/com/infinity/browser/MainActivity.kt
-          grep -n "openStoryMusicPicker\|confirmResetForNextStory\|downloadAndAttachOnlineTrack" android-project/app/src/main/java/com/infinity/browser/InstaStoryController.kt
-          ls -lh android-project/app/src/main/java/com/infinity/browser/InstaStoryMusicUi.kt android-project/app/src/main/java/com/infinity/browser/LiveCricketWidget.kt android-project/app/src/main/java/com/infinity/browser/InstaStoryGpuExporter.kt
+          grep -n "READ_MEDIA_AUDIO\|ACCESS_FINE_LOCATION" android-project/app/src/main/AndroidManifest.xml
+          grep -n "PickMultipleVisualMedia\|LiveCricketWidget\|REQUEST_READ_AUDIO\|openExploreHub" android-project/app/src/main/java/com/nexora/superapp/MainActivity.kt
+          grep -n "openStoryMusicPicker\|confirmResetForNextStory\|downloadAndAttachOnlineTrack" android-project/app/src/main/java/com/nexora/superapp/InstaStoryController.kt
+          ls -lh android-project/app/src/main/java/com/nexora/superapp/InstaStoryMusicUi.kt android-project/app/src/main/java/com/nexora/superapp/LiveCricketWidget.kt android-project/app/src/main/java/com/nexora/superapp/InstaStoryGpuExporter.kt
+          ls -lh android-project/app/src/main/assets/nexora_hub.html
           ls -lh android-project/app/src/main/res/drawable-nodpi/
 
       - name: Build Debug APK

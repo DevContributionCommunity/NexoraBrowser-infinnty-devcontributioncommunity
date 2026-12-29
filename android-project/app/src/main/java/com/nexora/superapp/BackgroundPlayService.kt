@@ -212,7 +212,7 @@ class BackgroundPlayService : Service() {
     }
 
     companion object {
-        const val CHANNEL_ID = "infinity_bg_audio"
+        const val CHANNEL_ID = "nexora_bg_audio"
         const val NOTIFICATION_ID = 1042
         const val ACTION_PREV = "com.nexora.superapp.ACTION_MEDIA_PREV"
         const val ACTION_TOGGLE = "com.nexora.superapp.ACTION_MEDIA_TOGGLE"

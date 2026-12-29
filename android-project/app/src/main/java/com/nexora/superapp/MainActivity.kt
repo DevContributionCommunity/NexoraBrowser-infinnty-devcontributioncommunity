@@ -5385,7 +5385,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun destroyExploreWebView() {
         try {
-            pendingGeoCallback?.invoke(pendingGeoOrigin, false, false)
+            val origin = pendingGeoOrigin
+            if (origin != null) {
+                pendingGeoCallback?.invoke(origin, false, false)
+            }
         } catch (_: Exception) {}
         pendingGeoCallback = null
         pendingGeoOrigin = null

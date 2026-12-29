@@ -668,7 +668,7 @@ class AppLockService : Service() {
     }
 
     companion object {
-        private const val CHANNEL_ID = "infinity_applock"
+        private const val CHANNEL_ID = "nexora_applock"
         private const val NOTIFICATION_ID = 2042
         private const val POLL_INTERVAL_MS = 250L
         private const val JUST_UNLOCKED_GRACE_MS = 1_000L

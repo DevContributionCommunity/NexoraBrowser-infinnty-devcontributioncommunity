@@ -49,7 +49,7 @@ data class MusicTrack(
 )
 
 class BrowserStore(context: Context) {
-    private val prefs = context.getSharedPreferences("infinity_store", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("nexora_store", Context.MODE_PRIVATE)
 
     var searchEngineUrl: String
         get() = prefs.getString("search_engine", "https://www.google.com/search?q=") ?: "https://www.google.com/search?q="
