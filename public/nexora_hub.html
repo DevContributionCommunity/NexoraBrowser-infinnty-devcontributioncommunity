@@ -85,27 +85,27 @@
   .rl-root[data-theme="ocean"]{background:radial-gradient(92% 48% at 50% 0%,rgba(56,189,248,.2),transparent 62%),radial-gradient(105% 60% at 50% 100%,rgba(14,116,144,.42),transparent 64%),linear-gradient(180deg,#08202e 0%,#061822 58%,#041118 100%)}
   .rl-root[data-theme="classic_bright"]{background:radial-gradient(95% 45% at 50% -5%,rgba(251,191,36,.32),transparent 60%),radial-gradient(110% 55% at 50% 105%,rgba(120,53,15,.48),transparent 60%),linear-gradient(180deg,#30190f 0%,#1d100a 52%,#140b08 100%)}
   .rl-topbar{display:flex;align-items:center;gap:7px;padding:8px 10px 4px;flex-shrink:0;z-index:4}
-  .rl-nav-toggle{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:10px;z-index:16;width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(12,18,32,.56);backdrop-filter:blur(8px);color:#fef3c7;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.38);transition:transform .14s,opacity .14s,background .14s;opacity:.78;-webkit-tap-highlight-color:transparent}
+  .rl-nav-toggle{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:10px;z-index:16;width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(12,18,32,.9);color:#fef3c7;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.36);transition:transform .14s,opacity .14s,background .14s;opacity:.86;-webkit-tap-highlight-color:transparent;transform:translateZ(0)}
   .rl-nav-toggle:active{transform:scale(.9);opacity:1}
   .rl-nav-toggle.open{opacity:0;pointer-events:none;transform:scale(.8)}
-  .rl-nav-scrim{position:absolute;inset:0;z-index:18;background:rgba(2,6,14,.32);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .16s ease}
+  .rl-nav-scrim{position:absolute;inset:0;z-index:18;background:rgba(2,6,14,.42);opacity:0;pointer-events:none;transition:opacity .15s ease}
   .rl-nav-scrim.open{opacity:1;pointer-events:auto}
-  .rl-nav-drop{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;z-index:19;display:flex;align-items:center;gap:6px;padding:6px;border-radius:15px;background:rgba(10,15,28,.92);border:1.5px solid rgba(251,191,36,.34);backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(0,0,0,.68);transform:translateY(-14px) scale(.96);opacity:0;pointer-events:none;transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .16s ease}
+  .rl-nav-drop{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;z-index:19;display:flex;align-items:center;gap:6px;padding:6px;border-radius:15px;background:rgba(10,15,28,.96);border:1.5px solid rgba(251,191,36,.36);box-shadow:0 14px 36px rgba(0,0,0,.68);transform:translateY(-14px) scale(.96);opacity:0;pointer-events:none;transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .16s ease;will-change:transform,opacity}
   .rl-nav-drop.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
-  .rl-icbtn{width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(15,23,42,.58);backdrop-filter:blur(10px);color:#f8fafc;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .rl-icbtn{width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(15,23,42,.9);color:#f8fafc;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.3)}
   .rl-icbtn:active{transform:scale(.91)}
   .rl-nav-drop .rl-icbtn{width:34px;height:34px;font-size:15px;border-radius:10px}
-  .rl-midpill{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(251,191,36,.32);backdrop-filter:blur(10px);font-size:12px;font-weight:800;letter-spacing:.03em;color:#fef3c7;white-space:nowrap;overflow:hidden}
+  .rl-midpill{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:rgba(15,23,42,.88);border:1px solid rgba(251,191,36,.32);font-size:12px;font-weight:800;letter-spacing:.03em;color:#fef3c7;white-space:nowrap;overflow:hidden}
   .rl-nav-drop .rl-midpill{height:34px;font-size:11px;padding:0 8px}
   .rl-arena{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:22px;padding:18px 10px 18px;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
   .rl-pods-row{display:flex;align-items:center;justify-content:space-between;width:min(100%,calc(100dvh - 205px),520px);margin:0 auto;padding:0 4px;flex-shrink:0}
-  .rl-pod{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;border-radius:19px;background:rgba(10,14,26,.55);border:2px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);transition:transform .2s,border-color .2s,box-shadow .2s,opacity .2s;position:relative}
+  .rl-pod{width:70px;height:70px;flex:0 0 70px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:6px;border-radius:19px;background:rgba(10,14,26,.86);border:2px solid rgba(255,255,255,.14);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,opacity .16s ease;position:relative;contain:layout style;will-change:transform}
   .rl-pod.right{flex-direction:row-reverse}
   .rl-pod.inactive{visibility:hidden;pointer-events:none}
-  .rl-pod.active{transform:translateY(-2px);border-color:var(--pc);background:rgba(10,14,26,.82);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 26px var(--pglow),0 10px 24px rgba(0,0,0,.5)}
+  .rl-pod.active{transform:translateY(-2px);border-color:var(--pc);background:rgba(10,14,26,.94);box-shadow:0 0 0 1px rgba(255,255,255,.26),0 0 18px var(--pglow),0 8px 18px rgba(0,0,0,.44)}
   .rl-ranktag{position:absolute;top:-7px;right:-7px;background:#fbbf24;color:#1e1300;font-size:10px;font-weight:900;padding:1px 6px;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.5);z-index:3}
-  .rl-mini-streak{display:flex;flex-direction:column;gap:4px;align-items:center;padding:0 2px}
-  .rl-mini-streak i{width:6px;height:6px;border-radius:50%;background:var(--pc);box-shadow:0 0 8px var(--pglow);display:block}
+  .rl-mini-streak{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);display:flex;flex-direction:row;gap:4px;align-items:center;pointer-events:none;z-index:4;padding:0}
+  .rl-mini-streak i{width:6px;height:6px;border-radius:50%;background:var(--pc);border:1px solid #fff;box-shadow:0 0 6px var(--pglow);display:block}
   /* True 3D tumbling dice cube */
   .rl-die-btn{width:54px;height:54px;border-radius:15px;border:none;padding:0;background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;perspective:420px;-webkit-tap-highlight-color:transparent}
   .rl-die-btn:disabled{cursor:default}
@@ -128,16 +128,16 @@
   .rl-dot{width:7.5px;height:7.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#475569,#0f172a);box-shadow:inset 0 1px 1.5px rgba(0,0,0,.6)}
   .rl-dot.one{width:11.5px;height:11.5px;background:radial-gradient(circle at 35% 30%,#fb7185,#dc2626)}
   .rl-dot.six{background:radial-gradient(circle at 35% 30%,#22c55e,#15803d)}
-  .rl-board-shell{position:relative;width:min(100%,calc(100dvh - 205px),520px);margin:0 auto;aspect-ratio:1/1;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:width .22s ease}
+  .rl-board-shell{position:relative;width:min(100%,calc(100dvh - 205px),520px);margin:0 auto;aspect-ratio:1/1;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:width .22s ease;contain:layout style}
   .rl-board-shell.shake{animation:rlShake .34s ease}
-  canvas.rl-canvas{width:100%;height:100%;display:block;border-radius:16px;touch-action:none;box-shadow:0 18px 42px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.12);transition:border-radius .2s,box-shadow .25s}
+  canvas.rl-canvas{width:100%;height:100%;display:block;border-radius:16px;touch-action:none;box-shadow:0 16px 34px rgba(0,0,0,.56),0 0 0 1px rgba(255,255,255,.12);transition:border-radius .2s,box-shadow .25s;will-change:transform;transform:translateZ(0)}
   /* Screen Layout Mode 2: Max XL (edge-to-edge extra-large board) */
   .rl-root[data-layout="max"] .rl-topbar{padding:4px 6px 2px;gap:5px}
   .rl-root[data-layout="max"] .rl-icbtn{width:32px;height:32px;font-size:14px;border-radius:10px}
   .rl-root[data-layout="max"] .rl-midpill{height:32px;font-size:11px;padding:0 10px}
   .rl-root[data-layout="max"] .rl-arena{gap:8px;padding:2px 2px 6px}
   .rl-root[data-layout="max"] .rl-pods-row{width:min(100vw - 4px,calc(100dvh - 178px),640px);padding:0 4px}
-  .rl-root[data-layout="max"] .rl-pod{padding:4px;border-radius:15px}
+  .rl-root[data-layout="max"] .rl-pod{width:58px;height:58px;flex:0 0 58px;padding:4px;border-radius:15px}
   .rl-root[data-layout="max"] .rl-die-btn{width:46px;height:46px}
   .rl-root[data-layout="max"] .rl-die-toss,.rl-root[data-layout="max"] .rl-cube,.rl-root[data-layout="max"] .rl-face{width:38px;height:38px}
   .rl-root[data-layout="max"] .rl-face{padding:4.5px;border-radius:8px}
@@ -148,21 +148,21 @@
   .rl-root[data-layout="max"] .rl-face.f5{transform:rotateX(90deg) translateZ(19px)}
   .rl-root[data-layout="max"] .rl-face.f2{transform:rotateX(-90deg) translateZ(19px)}
   .rl-root[data-layout="max"] .rl-board-shell{width:min(100vw - 4px,calc(100dvh - 178px),640px)}
-  .rl-root[data-layout="max"] canvas.rl-canvas{border-radius:11px;box-shadow:0 10px 28px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16)}
+  .rl-root[data-layout="max"] canvas.rl-canvas{border-radius:11px;box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.16)}
   /* Screen Layout Mode 3: Unique (Royal Aura + orbital circular dice pods) */
   .rl-root[data-layout="unique"]::before{content:"";position:absolute;inset:0;background:radial-gradient(85% 48% at 50% 50%,var(--turn-aura,rgba(251,191,36,.2)),transparent 72%);pointer-events:none;z-index:0;transition:background .35s ease}
   .rl-root[data-layout="unique"] .rl-topbar,.rl-root[data-layout="unique"] .rl-arena{position:relative;z-index:1}
   .rl-root[data-layout="unique"] .rl-arena{gap:18px;padding:6px 10px 16px}
   .rl-root[data-layout="unique"] .rl-pods-row{width:min(100%,calc(100dvh - 208px),530px);padding:0 10px}
-  .rl-root[data-layout="unique"] .rl-pod{border-radius:999px;padding:7px;background:conic-gradient(var(--pc) var(--pct,0%),rgba(255,255,255,.14) 0);border:none;box-shadow:0 10px 26px rgba(0,0,0,.52)}
-  .rl-root[data-layout="unique"] .rl-pod-inner{display:flex;align-items:center;justify-content:center;gap:4px;background:rgba(9,13,24,.9);border-radius:999px;padding:5px}
-  .rl-root[data-layout="unique"] .rl-pod.active{transform:scale(1.06);box-shadow:0 0 30px var(--pglow),0 12px 28px rgba(0,0,0,.62)}
-  .rl-root[data-layout="unique"] .rl-die-btn.ready::before{border-radius:999px;inset:-8px;border-color:var(--pc);box-shadow:0 0 18px var(--pglow)}
+  .rl-root[data-layout="unique"] .rl-pod{width:76px;height:76px;flex:0 0 76px;border-radius:999px;padding:6px;background:conic-gradient(var(--pc) var(--pct,0%),rgba(255,255,255,.14) 0);border:none;box-shadow:0 10px 22px rgba(0,0,0,.48)}
+  .rl-root[data-layout="unique"] .rl-pod-inner{width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:rgba(9,13,24,.94);border-radius:999px;padding:4px;box-sizing:border-box}
+  .rl-root[data-layout="unique"] .rl-pod.active{transform:scale(1.05);box-shadow:0 0 22px var(--pglow),0 10px 22px rgba(0,0,0,.56)}
+  .rl-root[data-layout="unique"] .rl-die-btn.ready::before{border-radius:999px;inset:-8px;border-color:var(--pc);box-shadow:0 0 14px var(--pglow)}
   .rl-root[data-layout="unique"] .rl-board-shell{width:min(100%,calc(100dvh - 208px),530px)}
-  .rl-root[data-layout="unique"] canvas.rl-canvas{border-radius:22px;box-shadow:0 0 0 2px rgba(251,191,36,.42),0 0 36px var(--turn-aura,rgba(251,191,36,.22)),0 22px 52px rgba(0,0,0,.72)}
-  .rl-toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);padding:9px 18px;border-radius:999px;font-size:14px;font-weight:900;letter-spacing:.03em;color:#fff;background:rgba(9,13,24,.9);border:2px solid #fde047;box-shadow:0 10px 28px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;z-index:8;white-space:nowrap}
+  .rl-root[data-layout="unique"] canvas.rl-canvas{border-radius:22px;box-shadow:0 0 0 2px rgba(251,191,36,.42),0 0 26px var(--turn-aura,rgba(251,191,36,.22)),0 18px 38px rgba(0,0,0,.64)}
+  .rl-toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);padding:9px 18px;border-radius:999px;font-size:14px;font-weight:900;letter-spacing:.03em;color:#fff;background:rgba(9,13,24,.94);border:2px solid #fde047;box-shadow:0 10px 24px rgba(0,0,0,.56);pointer-events:none;opacity:0;transition:opacity .16s,transform .16s;z-index:8;white-space:nowrap}
   .rl-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  .rl-status-bar{margin:0 4px;padding:8px 12px;border-radius:18px;background:rgba(10,14,26,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+  .rl-status-bar{margin:0 4px;padding:8px 12px;border-radius:18px;background:rgba(10,14,26,.9);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
   .rl-turn-pill{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
   .rl-turn-dot{width:24px;height:24px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 12px var(--tc);background:var(--tc);flex-shrink:0}
   .rl-turn-hint{font-size:12.5px;font-weight:800;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -179,7 +179,7 @@
   .rl-crown{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:18px;font-size:28px;background:linear-gradient(145deg,#fbbf24,#d97706);box-shadow:0 10px 26px rgba(245,158,11,.42),inset 0 2px 3px rgba(255,255,255,.65);margin-bottom:6px}
   .rl-hero h2{margin:0;font-size:23px;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#fef3c7,#fbbf24,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
   .rl-hero p{margin:3px 0 0;font-size:11px;color:#cbd5e1;font-weight:600}
-  .rl-panel{flex-shrink:0;background:rgba(12,18,32,.78);border:1px solid rgba(255,255,255,.11);border-radius:17px;padding:11px 12px;backdrop-filter:blur(12px)}
+  .rl-panel{flex-shrink:0;background:rgba(12,18,32,.92);border:1px solid rgba(255,255,255,.11);border-radius:17px;padding:11px 12px}
   .rl-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fde68a;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
   .rl-seg{display:grid;gap:7px}
   .rl-seg.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -207,18 +207,18 @@
   .rl-th.on small{color:#fde68a}
   .rl-mini-board{width:46px;height:46px;border-radius:8px;padding:3px;box-sizing:border-box;display:grid;grid-template-columns:1fr .65fr 1fr;grid-template-rows:1fr .65fr 1fr;gap:1px;border:1.5px solid rgba(255,255,255,.22);box-shadow:0 4px 10px rgba(0,0,0,.4);flex-shrink:0}
   .rl-mb-y{border-radius:3px;display:flex;align-items:center;justify-content:center;position:relative}
-  .rl-mb-y i{width:6px;height:6px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.5)}
+  .rl-mb-y i{width:6px;height:6px;border-radius:50%;display:block;border:none}
   .rl-mb-c{border-radius:2px;display:flex;align-items:center;justify-content:center}
   .rl-mb-t{border-radius:1px}
-  .rl-th-picker{position:fixed;inset:0;z-index:40;background:rgba(2,6,14,.74);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .rl-th-picker{position:fixed;inset:0;z-index:40;background:rgba(2,6,14,.84);display:flex;align-items:center;justify-content:center;padding:16px}
   .rl-th-sheet{width:100%;max-width:348px;max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#162033,#0b111e);border:1.5px solid rgba(251,191,36,.42);border-radius:22px;padding:15px;box-shadow:0 24px 60px rgba(0,0,0,.72);display:flex;flex-direction:column;gap:11px}
-  .rl-cta-bar{flex-shrink:0;padding:10px 13px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(8,12,22,.35) 0%,rgba(8,12,22,.92) 38%);border-top:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);z-index:5}
+  .rl-cta-bar{flex-shrink:0;padding:10px 13px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(8,12,22,.65) 0%,rgba(8,12,22,.96) 40%);border-top:1px solid rgba(255,255,255,.08);z-index:5}
   .rl-play{width:100%;border:none;border-radius:16px;padding:14px;font-size:15.5px;font-weight:900;letter-spacing:.04em;color:#2b1600;background:linear-gradient(180deg,#fde68a 0%,#fbbf24 52%,#d97706 100%);box-shadow:0 8px 24px rgba(245,158,11,.38),inset 0 2px 2px rgba(255,255,255,.75);cursor:pointer;flex-shrink:0}
   .rl-play:active{transform:scale(.97)}
   .rl-resume{width:100%;flex-shrink:0;border:1px solid rgba(16,185,129,.55);border-radius:14px;padding:11px;font-size:13px;font-weight:800;color:#d1fae5;background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(6,95,70,.35));cursor:pointer}
   .rl-fair-badge{flex-shrink:0;text-align:center;font-size:10.5px;color:#a7f3d0;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);align-self:center}
   /* Winner Overlay */
-  .rl-modal-bg{position:absolute;inset:0;background:rgba(2,6,14,.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+  .rl-modal-bg{position:absolute;inset:0;background:rgba(2,6,14,.86);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
   .rl-modal{width:100%;max-width:348px;background:linear-gradient(180deg,#172036,#0c1220);border:1.5px solid rgba(251,191,36,.5);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:12px;text-align:center}
   .rl-rankrow{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
   @keyframes rlPulseRing{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.1);opacity:.38}}
@@ -347,17 +347,17 @@ HANDLERS.ludo = (root)=>{
       frameOuter:'#4e2812', frameInner:'#2f1608', trim:'#c48a28',
       boardBg:'#ece8de', cell:'#f3f0e8', cellStroke:'#cfc6b4',
       yardBg:'#f0ece3', star:'#b08030', starHalo:'rgba(176,128,48,.12)',
-      cols:['#e11d48','#16a34a','#eab308','#2563eb'],
-      colsDark:['#9f1239','#166534','#a16207','#1e40af'],
-      yardCols:['#d96b7c','#52ad78','#dcb84e','#5b8cd1'],
-      yardDark:['#bf5062','#3a9160','#c29d32','#4272b8'],
-      laneCols:['#e28694','#72bf92','#e4c76e','#7aa3db'],
-      pawnCols:['#b31212','#0f6e32','#a87804','#153fc2'],
-      pawnDark:['#5e0606','#053618','#593c01','#0a1e61'],
-      pawnHi:['#d94646','#2a9c54','#d9aa21','#3e6be0'],
-      pawnRim:'#1f110b',
-      colsLite:['rgba(179,18,18,.12)','rgba(15,110,50,.12)','rgba(168,120,4,.14)','rgba(21,63,194,.12)'],
-      glows:['rgba(179,18,18,.48)','rgba(15,110,50,.48)','rgba(168,120,4,.48)','rgba(21,63,194,.5)'],
+      cols:['#c2185b','#15803d','#e5a800','#1d4ed8'],
+      colsDark:['#9d144a','#166534','#b58300','#1e40af'],
+      yardCols:['#dc749e','#52ad78','#e5cb68','#5b8cd1'],
+      yardDark:['#be4a79','#3a9160','#c9ad40','#4272b8'],
+      laneCols:['#e592b3','#72bf92','#ecd782','#7aa3db'],
+      pawnCols:['#c2185b','#15803d','#e5a800','#1d4ed8'],
+      pawnDark:['#c2185b','#15803d','#e5a800','#1d4ed8'],
+      pawnHi:['#c2185b','#15803d','#e5a800','#1d4ed8'],
+      pawnRim:'#c2185b',
+      colsLite:['rgba(194,24,91,.12)','rgba(21,128,61,.12)','rgba(229,168,0,.15)','rgba(29,78,216,.12)'],
+      glows:['rgba(194,24,91,.48)','rgba(21,128,61,.48)','rgba(229,168,0,.5)','rgba(29,78,216,.5)'],
       crownBg:'#f3eee2'
     },
     emerald: {
@@ -365,17 +365,17 @@ HANDLERS.ludo = (root)=>{
       frameOuter:'#114232', frameInner:'#07241a', trim:'#c99a2e',
       boardBg:'#e4ebe6', cell:'#edf2ee', cellStroke:'#bdd0c3',
       yardBg:'#e8eee9', star:'#a17935', starHalo:'rgba(161,121,53,.11)',
-      cols:['#ef4444','#10b981','#f59e0b','#3b82f6'],
-      colsDark:['#b91c1c','#047857','#b45309','#1d4ed8'],
-      yardCols:['#d66d6d','#3fa884','#dbb84e','#588fd1'],
-      yardDark:['#ba5252','#2b8c6b','#c29e34','#3f74b5'],
-      laneCols:['#df8a8a','#64bb9e','#e3c76e','#78a6db'],
-      pawnCols:['#b31212','#046648','#a67505','#153fc2'],
-      pawnDark:['#5e0606','#023022','#543801','#0a1e61'],
-      pawnHi:['#d94646','#1e9e77','#d9a823','#3e6be0'],
-      pawnRim:'#102119',
-      colsLite:['rgba(179,18,18,.12)','rgba(4,102,72,.12)','rgba(166,117,5,.14)','rgba(21,63,194,.12)'],
-      glows:['rgba(179,18,18,.48)','rgba(4,102,72,.48)','rgba(166,117,5,.48)','rgba(21,63,194,.5)'],
+      cols:['#c2185b','#059669','#e5a800','#1d4ed8'],
+      colsDark:['#9d144a','#047857','#b58300','#1e40af'],
+      yardCols:['#d9729a','#3fa884','#e5cb68','#588fd1'],
+      yardDark:['#bd4a78','#2b8c6b','#c9ad40','#3f74b5'],
+      laneCols:['#e390b0','#64bb9e','#ecd782','#78a6db'],
+      pawnCols:['#c2185b','#059669','#e5a800','#1d4ed8'],
+      pawnDark:['#c2185b','#059669','#e5a800','#1d4ed8'],
+      pawnHi:['#c2185b','#059669','#e5a800','#1d4ed8'],
+      pawnRim:'#c2185b',
+      colsLite:['rgba(194,24,91,.12)','rgba(5,150,105,.12)','rgba(229,168,0,.15)','rgba(29,78,216,.12)'],
+      glows:['rgba(194,24,91,.48)','rgba(5,150,105,.48)','rgba(229,168,0,.5)','rgba(29,78,216,.5)'],
       crownBg:'#edf2ee'
     },
     wood: {
@@ -383,17 +383,17 @@ HANDLERS.ludo = (root)=>{
       frameOuter:'#472512', frameInner:'#271207', trim:'#b87a3d',
       boardBg:'#dfd3c3', cell:'#e8dfd2', cellStroke:'#bda68a',
       yardBg:'#e2d7c7', star:'#946d3a', starHalo:'rgba(148,109,58,.12)',
-      cols:['#dc2626','#15803d','#ca8a04','#1d4ed8'],
-      colsDark:['#991b1b','#14532d','#854d0e','#1e3a8a'],
-      yardCols:['#c96561','#4d9968','#cfa64a','#547fb8'],
-      yardDark:['#ab4c48','#387d51','#b38c34','#3f679c'],
-      laneCols:['#d4837f','#6fad84','#d9b96c','#7499c7'],
-      pawnCols:['#a11515','#0e632d','#a37205','#143aa8'],
-      pawnDark:['#520505','#042e13','#523401','#091b52'],
-      pawnHi:['#d14545','#2b9652','#d9a524','#3f6ad6'],
-      pawnRim:'#1c0f06',
-      colsLite:['rgba(161,21,21,.13)','rgba(14,99,45,.13)','rgba(163,114,5,.15)','rgba(20,58,168,.13)'],
-      glows:['rgba(161,21,21,.48)','rgba(14,99,45,.48)','rgba(163,114,5,.48)','rgba(20,58,168,.5)'],
+      cols:['#c2185b','#15803d','#e5a800','#1d4ed8'],
+      colsDark:['#9d144a','#14532d','#b58300','#1e3a8a'],
+      yardCols:['#cf6c92','#4d9968','#dec15b','#547fb8'],
+      yardDark:['#b34570','#387d51','#c2a43c','#3f679c'],
+      laneCols:['#db8eae','#6fad84','#e5ce7a','#7499c7'],
+      pawnCols:['#c2185b','#15803d','#e5a800','#1d4ed8'],
+      pawnDark:['#c2185b','#15803d','#e5a800','#1d4ed8'],
+      pawnHi:['#c2185b','#15803d','#e5a800','#1d4ed8'],
+      pawnRim:'#c2185b',
+      colsLite:['rgba(194,24,91,.13)','rgba(21,128,61,.13)','rgba(229,168,0,.16)','rgba(29,78,216,.13)'],
+      glows:['rgba(194,24,91,.48)','rgba(21,128,61,.48)','rgba(229,168,0,.5)','rgba(29,78,216,.5)'],
       crownBg:'#e6dccd'
     },
     marble: {
@@ -401,17 +401,17 @@ HANDLERS.ludo = (root)=>{
       frameOuter:'#475569', frameInner:'#1e293b', trim:'#cbd5e1',
       boardBg:'#e5e9ef', cell:'#eef1f5', cellStroke:'#c6ceda',
       yardBg:'#eaeef3', star:'#64748b', starHalo:'rgba(100,116,139,.11)',
-      cols:['#be123c','#047857','#ca8a04','#1d4ed8'],
-      colsDark:['#881337','#065f46','#854d0e','#1e3a8a'],
-      yardCols:['#cf6d86','#4c9e8d','#d1b254','#5b85bf'],
-      yardDark:['#b3526a','#388273','#b5973b','#426aa3'],
-      laneCols:['#db8ba0','#70b3a5','#dcc478','#7ba0cf'],
-      pawnCols:['#991035','#05543e','#9c5d05','#17389e'],
-      pawnDark:['#470417','#02261c','#4f2f01','#0d1f59'],
-      pawnHi:['#d63c65','#1f9473','#cf9122','#4069d9'],
-      pawnRim:'#141a26',
-      colsLite:['rgba(153,16,53,.12)','rgba(5,84,62,.12)','rgba(156,93,5,.14)','rgba(23,56,158,.12)'],
-      glows:['rgba(153,16,53,.48)','rgba(5,84,62,.48)','rgba(156,93,5,.48)','rgba(23,56,158,.5)'],
+      cols:['#c2185b','#047857','#e5a800','#1d4ed8'],
+      colsDark:['#9d144a','#065f46','#b58300','#1e3a8a'],
+      yardCols:['#d4749c','#4c9e8d','#dfc466','#5b85bf'],
+      yardDark:['#b54d78','#388273','#c4a845','#426aa3'],
+      laneCols:['#df93b3','#70b3a5','#e8d386','#7ba0cf'],
+      pawnCols:['#c2185b','#047857','#e5a800','#1d4ed8'],
+      pawnDark:['#c2185b','#047857','#e5a800','#1d4ed8'],
+      pawnHi:['#c2185b','#047857','#e5a800','#1d4ed8'],
+      pawnRim:'#c2185b',
+      colsLite:['rgba(194,24,91,.12)','rgba(4,120,87,.12)','rgba(229,168,0,.15)','rgba(29,78,216,.12)'],
+      glows:['rgba(194,24,91,.48)','rgba(4,120,87,.48)','rgba(229,168,0,.5)','rgba(29,78,216,.5)'],
       crownBg:'#eff2f6'
     },
     ocean: {
@@ -419,17 +419,17 @@ HANDLERS.ludo = (root)=>{
       frameOuter:'#12384c', frameInner:'#071f2b', trim:'#6fa8bf',
       boardBg:'#dbe7ec', cell:'#e5eff2', cellStroke:'#aec5ce',
       yardBg:'#dfe9ed', star:'#477285', starHalo:'rgba(71,114,133,.12)',
-      cols:['#e11d48','#0f766e','#ca8a04','#1d4ed8'],
-      colsDark:['#9f1239','#115e59','#854d0e','#1e3a8a'],
-      yardCols:['#d15e76','#379690','#cfa948','#4a85c7'],
-      yardDark:['#b3445c','#267873','#b38f30','#366aa8'],
-      laneCols:['#dc7e92','#5cabaa','#dac070','#6d9fd4'],
-      pawnCols:['#a80f32','#09524c','#a37205','#1235a3'],
-      pawnDark:['#520416','#032b28','#523401','#081b54'],
-      pawnHi:['#de3f64','#248c84','#d9a628','#3d68de'],
-      pawnRim:'#0a1a24',
-      colsLite:['rgba(168,15,50,.12)','rgba(9,82,76,.12)','rgba(163,114,5,.14)','rgba(18,53,163,.12)'],
-      glows:['rgba(168,15,50,.48)','rgba(9,82,76,.48)','rgba(163,114,5,.48)','rgba(18,53,163,.5)'],
+      cols:['#c2185b','#0d9488','#e5a800','#1d4ed8'],
+      colsDark:['#9d144a','#0f766e','#b58300','#1e3a8a'],
+      yardCols:['#d66a94','#3ea69d','#dfc35e','#4a85c7'],
+      yardDark:['#b54572','#28857d','#c4a63c','#366aa8'],
+      laneCols:['#e28dae','#63bab3','#e8d380','#6d9fd4'],
+      pawnCols:['#c2185b','#0d9488','#e5a800','#1d4ed8'],
+      pawnDark:['#c2185b','#0d9488','#e5a800','#1d4ed8'],
+      pawnHi:['#c2185b','#0d9488','#e5a800','#1d4ed8'],
+      pawnRim:'#c2185b',
+      colsLite:['rgba(194,24,91,.12)','rgba(13,148,136,.12)','rgba(229,168,0,.15)','rgba(29,78,216,.12)'],
+      glows:['rgba(194,24,91,.48)','rgba(13,148,136,.48)','rgba(229,168,0,.5)','rgba(29,78,216,.5)'],
       crownBg:'#e8f1f4'
     },
     cyber: {
@@ -437,17 +437,17 @@ HANDLERS.ludo = (root)=>{
       frameOuter:'#1a2436', frameInner:'#0a101d', trim:'#2f8ab8',
       boardBg:'#101828', cell:'#172236', cellStroke:'#283956',
       yardBg:'#121b2c', star:'#b89b44', starHalo:'rgba(184,155,68,.12)',
-      cols:['#fb7185','#34d399','#fbbf24','#60a5fa'],
-      colsDark:['#be123c','#059669','#b45309','#1d4ed8'],
-      yardCols:['#8f2d43','#1d6e55','#8a691b','#26528f'],
-      yardDark:['#661e2e','#134d3b','#634a11','#1a3a66'],
-      laneCols:['#a33a51','#268567','#a17c24','#3266ad'],
-      pawnCols:['#e11d48','#10b981','#eab308','#3b82f6'],
-      pawnDark:['#7f0c27','#065f46','#854d0e','#1e3a8a'],
-      pawnHi:['#fb7185','#6ee7b7','#fde047','#93c5fd'],
-      pawnRim:'rgba(255,255,255,.78)',
-      colsLite:['rgba(225,29,72,.14)','rgba(16,185,129,.14)','rgba(234,179,8,.14)','rgba(59,130,246,.14)'],
-      glows:['rgba(225,29,72,.52)','rgba(16,185,129,.5)','rgba(234,179,8,.52)','rgba(59,130,246,.54)'],
+      cols:['#ec4899','#10b981','#eab308','#3b82f6'],
+      colsDark:['#be185d','#059669','#ca8a04','#2563eb'],
+      yardCols:['#9d2d66','#1d6e55','#8a691b','#26528f'],
+      yardDark:['#7a1e4d','#134d3b','#634a11','#1a3a66'],
+      laneCols:['#b8407c','#268567','#a17c24','#3266ad'],
+      pawnCols:['#ec4899','#10b981','#eab308','#3b82f6'],
+      pawnDark:['#ec4899','#10b981','#eab308','#3b82f6'],
+      pawnHi:['#ec4899','#10b981','#eab308','#3b82f6'],
+      pawnRim:'#ec4899',
+      colsLite:['rgba(236,72,153,.14)','rgba(16,185,129,.14)','rgba(234,179,8,.14)','rgba(59,130,246,.14)'],
+      glows:['rgba(236,72,153,.52)','rgba(16,185,129,.5)','rgba(234,179,8,.52)','rgba(59,130,246,.54)'],
       crownBg:'#1b263b'
     },
     classic_bright: {
@@ -455,21 +455,21 @@ HANDLERS.ludo = (root)=>{
       frameOuter:'#5b2c12', frameInner:'#3b1b0a', trim:'#f59e0b',
       boardBg:'#fff9ec', cell:'#fffdf7', cellStroke:'#cbb793',
       yardBg:'#fffaf0', star:'#d97706', starHalo:'rgba(245,158,11,.18)',
-      cols:['#e11d48','#16a34a','#eab308','#2563eb'],
-      colsDark:['#9f1239','#166534','#a16207','#1e40af'],
-      yardCols:['#e11d48','#16a34a','#eab308','#2563eb'],
-      yardDark:['#9f1239','#166534','#a16207','#1e40af'],
-      laneCols:['#e11d48','#16a34a','#eab308','#2563eb'],
-      pawnCols:['#e11d48','#16a34a','#eab308','#2563eb'],
-      pawnDark:['#9f1239','#166534','#a16207','#1e40af'],
-      pawnHi:['#ffe4e6','#dcfce7','#fef9c3','#dbeafe'],
-      pawnRim:'#ffffff',
-      colsLite:['#ffe4e6','#dcfce7','#fef9c3','#dbeafe'],
-      glows:['rgba(225,29,72,.52)','rgba(22,163,74,.5)','rgba(234,179,8,.52)','rgba(37,99,235,.55)'],
+      cols:['#d81b60','#16a34a','#eab308','#2563eb'],
+      colsDark:['#ad1457','#15803d','#ca8a04','#1d4ed8'],
+      yardCols:['#e91e63','#16a34a','#eab308','#2563eb'],
+      yardDark:['#c2185b','#15803d','#ca8a04','#1d4ed8'],
+      laneCols:['#e91e63','#16a34a','#eab308','#2563eb'],
+      pawnCols:['#d81b60','#16a34a','#eab308','#2563eb'],
+      pawnDark:['#d81b60','#16a34a','#eab308','#2563eb'],
+      pawnHi:['#d81b60','#16a34a','#eab308','#2563eb'],
+      pawnRim:'#d81b60',
+      colsLite:['#fce7f3','#dcfce7','#fef9c3','#dbeafe'],
+      glows:['rgba(216,27,96,.52)','rgba(22,163,74,.5)','rgba(234,179,8,.52)','rgba(37,99,235,.55)'],
       crownBg:'#fff7d6'
     }
   };
-  const DEFAULT_NAMES = ['Red','Green','Yellow','Blue'];
+  const DEFAULT_NAMES = ['Pink','Green','Yellow','Blue'];
   const AVATARS = ['👑','🦁','🐯','🦅'];
   // Exact classic 52-tile clockwise loop (row, col) on 15x15 grid
   // 0=Red(TL exit 6,1), 13=Green(TR exit 1,8), 26=Yellow(BR exit 8,13), 39=Blue(BL exit 13,6)
@@ -673,11 +673,17 @@ HANDLERS.ludo = (root)=>{
     {x:0, y:180}, {x:0, y:180}, {x:0, y:180}, {x:0, y:180}
   ];
 
-  // Game Config & State
+  // Game Config & State (default Seat 0 color is Dark Pink; user can toggle to Red)
   let cfg = Object.assign({
     theme:'ivory', layout:'classic', nPlayers:4, mode:'classic', matchType:'friends',
+    p0Color:'pink',
     names:[...DEFAULT_NAMES], isBot:[false,true,true,true]
   }, lsGet('ludo_cfg', {}));
+  if(cfg.p0Color !== 'red') cfg.p0Color = 'pink';
+  if(cfg.p0Color === 'pink' && (!cfg.names || cfg.names[0] === 'Red')){
+    cfg.names = [...(cfg.names || DEFAULT_NAMES)];
+    cfg.names[0] = 'Pink';
+  }
   const LAYOUTS = {
     classic:{name:'Classic', icon:'⊞', desc:'Balanced'},
     max:{name:'Max XL', icon:'⛶', desc:'Extra big'},
@@ -692,18 +698,29 @@ HANDLERS.ludo = (root)=>{
   let popups = []; // floating canvas text popups (+CUT!, 6!, HOME!, SAFE ★)
   let ripples = []; // expanding tile ripple rings
   let tileStains = []; // localized crimson splatter marks on Danger-Zone kills only (max 8)
+  let slashFx = [];    // pure visual kill FX: zone 1 snap slash, zone 2 X-slash+shards, zone 3 brutal crimson claw+fracture
   function spawnCrimsonStain(gx, gy){
     const drops = [];
-    for(let i=0;i<9;i++){
-      const ang = (Math.PI*2*i/9) + (Math.random()-0.5)*0.55;
-      const dist = 0.18 + Math.random()*0.46;
+    for(let i=0;i<11;i++){
+      const ang = (Math.PI*2*i/11) + (Math.random()-0.5)*0.58;
+      const dist = 0.16 + Math.random()*0.48;
       drops.push({
         dx: Math.cos(ang)*dist, dy: Math.sin(ang)*dist,
-        r: 0.07 + Math.random()*0.13
+        r: 0.055 + Math.random()*0.135,
+        c: i%4===0 ? '#450a0a' : i%2===0 ? '#dc2626' : '#ef4444'
       });
     }
-    tileStains.push({x:gx, y:gy, r:0.46, life:1, decay:0.004, drops});
+    tileStains.push({x:gx, y:gy, r:0.46, life:1, decay:0.0038, drops});
     if(tileStains.length > 8) tileStains.splice(0, tileStains.length - 8);
+  }
+  function spawnKillFx(gx, gy, zone, vicCol, atkCol){
+    slashFx.push({
+      x:gx, y:gy, zone, vicCol, atkCol,
+      life:1,
+      decay: zone===3 ? 0.022 : zone===2 ? 0.032 : 0.045,
+      rot: -0.68 + (Math.random()-0.5)*0.35
+    });
+    if(slashFx.length > 8) slashFx.splice(0, slashFx.length - 8);
   }
   let hitZones = []; // rendered clickable pawns [{p,ti,x,y,r}]
   let toastTimer = null;
@@ -734,7 +751,7 @@ HANDLERS.ludo = (root)=>{
     // Start with a fresh fair die face for each new match
     const initDie = fairDieRoll();
     return {
-      seats, nPlayers:c.nPlayers, mode:c.mode, tp,
+      seats, nPlayers:c.nPlayers, mode:c.mode, tp, p0Color:c.p0Color || 'pink',
       names:[...c.names], isBot:[...c.isBot],
       pos, turn:seats[0], dice:initDie, rolled:false, sixStreak:0,
       dryBaseRolls:[0,0,0,0],
@@ -766,7 +783,33 @@ HANDLERS.ludo = (root)=>{
   window.addEventListener('pagehide', autoSaveHook);
   window.addEventListener('beforeunload', autoSaveHook);
 
-  function themeObj(){ return THEMES[cfg.theme] || THEMES.ivory; }
+  function themeObj(forceColor){
+    const base = THEMES[cfg.theme] || THEMES.ivory;
+    const p0 = forceColor || (view==='game' && st && st.p0Color) || cfg.p0Color || 'pink';
+    if(p0 !== 'red') return base;
+    const isNeon = base.style === 'neon';
+    const isLeg = base.style === 'legacy';
+    const rCol = isNeon ? '#ef4444' : '#dc2626';
+    const rDark = isNeon ? '#b91c1c' : '#b91c1c';
+    const rYard = isNeon ? '#992b2b' : isLeg ? '#dc2626' : '#e07676';
+    const rYDark = isNeon ? '#751d1d' : isLeg ? '#b91c1c' : '#c44f4f';
+    const rLane = isNeon ? '#b83c3c' : isLeg ? '#dc2626' : '#e89696';
+    const rLite = isLeg ? '#ffe4e6' : isNeon ? 'rgba(239,68,68,.14)' : 'rgba(220,38,38,.12)';
+    const rGlow = isNeon ? 'rgba(239,68,68,.52)' : 'rgba(220,38,38,.5)';
+    return Object.assign({}, base, {
+      cols:[rCol, ...base.cols.slice(1)],
+      colsDark:[rDark, ...base.colsDark.slice(1)],
+      yardCols:[rYard, ...base.yardCols.slice(1)],
+      yardDark:[rYDark, ...base.yardDark.slice(1)],
+      laneCols:[rLane, ...base.laneCols.slice(1)],
+      pawnCols:[rCol, ...base.pawnCols.slice(1)],
+      pawnDark:[rCol, ...base.pawnDark.slice(1)],
+      pawnHi:[rCol, ...base.pawnHi.slice(1)],
+      pawnRim:rCol,
+      colsLite:[rLite, ...base.colsLite.slice(1)],
+      glows:[rGlow, ...base.glows.slice(1)]
+    });
+  }
   function seatActive(p){ return st && st.seats.includes(p); }
   function finishedCount(p){
     let c=0; for(let i=0;i<4;i++) if(st.pos[p][i]===56) c++; return c;
@@ -834,9 +877,9 @@ HANDLERS.ludo = (root)=>{
         color, shape:i%3===0?'sq':'cir'
       });
     }
-    if(particles.length > 140) particles.splice(0, particles.length - 140);
+    if(particles.length > 90) particles.splice(0, particles.length - 90);
   }
-  function spawnConfetti(count=90){
+  function spawnConfetti(count=72){
     const pal=['#fbbf24','#f43f5e','#22c55e','#3b82f6','#a855f7','#ffffff'];
     for(let i=0;i<count;i++){
       particles.push({
@@ -846,7 +889,7 @@ HANDLERS.ludo = (root)=>{
         color:pal[i%pal.length], shape:'conf', rot:fairRand01()*6, vr:(fairRand01()-0.5)*0.25
       });
     }
-    if(particles.length > 140) particles.splice(0, particles.length - 140);
+    if(particles.length > 90) particles.splice(0, particles.length - 90);
   }
   function spawnPopup(gx, gy, text, color='#fde047'){
     popups.push({x:gx, y:gy, text, color, life:1, decay:0.017});
@@ -936,8 +979,7 @@ HANDLERS.ludo = (root)=>{
     const activeShadow = rootWrap.querySelector(`.rl-die-shadow[data-p="${p}"]`);
     if(activeToss){
       activeToss.classList.remove('tossing');
-      void activeToss.offsetWidth;
-      activeToss.classList.add('tossing');
+      requestAnimationFrame(()=>{ if(activeToss) activeToss.classList.add('tossing'); });
     }
     if(activeShadow){
       activeShadow.style.transform = 'translateX(-50%) scale(0.5)';
@@ -948,9 +990,8 @@ HANDLERS.ludo = (root)=>{
       }, 420);
     }
     if(activeCube){
-      activeCube.style.transition = 'transform 640ms cubic-bezier(.16,.84,.28,1.02)';
-      void activeCube.offsetWidth;
-      activeCube.style.transform = `rotateX(${exactX}deg) rotateY(${exactY}deg)`;
+      activeCube.style.transition = 'transform 620ms cubic-bezier(.16,.84,.28,1.02)';
+      requestAnimationFrame(()=>{ if(activeCube) activeCube.style.transform = `rotateX(${exactX}deg) rotateY(${exactY}deg)`; });
     }
 
     later(()=>{
@@ -1065,7 +1106,7 @@ HANDLERS.ludo = (root)=>{
           spawnRipple(landed[1]+0.5, landed[0]+0.5, themeObj().cols[p], 0.9);
         }
         if(!SAFE.has(gIdx)){
-          let maxZone = 0; // 1 = early/base, 2 = mid-track, 3 = DANGER ZONE (last 7 steps before home lane!)
+          let maxZone = 0; // 1 = early/base snap, 2 = mid-track X-slash, 3 = DANGER ZONE (last 7 steps: brutal crimson!)
           for(const op of st.seats) if(op!==p){
             for(let ot=0;ot<4;ot++){
               const ov = st.pos[op][ot];
@@ -1077,31 +1118,36 @@ HANDLERS.ludo = (root)=>{
                 const fromC = TRACK[gIdx];
                 const toC = BASES[op][ot];
                 const cxT = fromC[1]+0.5, cyT = fromC[0]+0.5;
+                const vicCol = (themeObj().pawnCols || themeObj().cols)[op];
+                const atkCol = (themeObj().pawnCols || themeObj().cols)[p];
                 st.pos[op][ot] = -1;
-                const flyAnim = { p:op, ti:ot, path:[{x:cxT,y:cyT},{x:toC[1],y:toC[0]}], startT:performance.now(), hopMs: zone===3 ? 480 : zone===1 ? 360 : 420, hops:1, lastStep:0, captured:true };
+                const flyDelay = zone===3 ? 75 : 0; // tiny crisp hit-stop on brutal Danger-Zone collision!
+                const flyDur = zone===3 ? 500 : zone===1 ? 340 : 420;
+                const flyAnim = { p:op, ti:ot, path:[{x:cxT,y:cyT},{x:toC[1],y:toC[0]}], startT:performance.now()+flyDelay, hopMs:flyDur, hops:1, lastStep:0, captured:true };
                 anims.push(flyAnim);
-                later(()=>{ anims = anims.filter(a=>a!==flyAnim); }, 500);
+                later(()=>{ anims = anims.filter(a=>a!==flyAnim); }, flyDur + flyDelay + 30);
+
+                // Pure visual + sound capture design (ZERO text clutter anywhere!)
+                spawnKillFx(cxT, cyT, zone, vicCol, atkCol);
                 if(zone === 3){
-                  // DANGER ZONE (last 7 steps before entering home lane): localized crimson "khoon-khoon" on that single tile ONLY!
+                  // DANGER ZONE (last 7 steps before home lane): localized crimson "khoon-khoon" splatter ONLY on that tile!
                   spawnCrimsonStain(cxT, cyT);
-                  spawnBurst(cxT, cyT, '#dc2626', 26, 2.5);
-                  spawnBurst(cxT, cyT, '#7f1d1d', 18, 1.9);
-                  spawnBurst(cxT, cyT, '#ef4444', 12, 3.0);
-                  spawnBurst(cxT, cyT, themeObj().cols[op], 10, 2.1);
-                  spawnRipple(cxT, cyT, '#dc2626', 1.25);
-                  spawnPopup(cxT, fromC[0]-0.1, '💔 HEARTBREAK!', '#ff4d6d');
+                  spawnBurst(cxT, cyT, '#dc2626', 28, 2.7);
+                  spawnBurst(cxT, cyT, '#7f1d1d', 18, 2.0);
+                  spawnBurst(cxT, cyT, '#450a0a', 10, 1.5);
+                  spawnBurst(cxT, cyT, '#ef4444', 12, 3.3);
+                  spawnBurst(cxT, cyT, vicCol, 10, 2.3);
+                  spawnRipple(cxT, cyT, '#dc2626', 1.38);
                 } else if(zone === 1){
-                  // Early / near victim's base: quick light hit
-                  spawnBurst(cxT, cyT, themeObj().cols[op], 14, 2.0);
-                  spawnBurst(cxT, cyT, themeObj().cols[p], 8, 1.5);
-                  spawnRipple(cxT, cyT, themeObj().cols[op], 0.9);
-                  spawnPopup(cxT, fromC[0], 'CUT!', '#f8fafc');
+                  // Early / near victim's base: clean quick single spark snap
+                  spawnBurst(cxT, cyT, vicCol, 12, 1.9);
+                  spawnBurst(cxT, cyT, atkCol, 6, 1.4);
+                  spawnRipple(cxT, cyT, vicCol, 0.88);
                 } else {
-                  // Mid-track: solid battle capture
-                  spawnBurst(cxT, cyT, themeObj().cols[op], 28, 3.0);
-                  spawnBurst(cxT, cyT, themeObj().cols[p], 14, 2.3);
-                  spawnRipple(cxT, cyT, themeObj().cols[op], 1.4);
-                  spawnPopup(cxT, fromC[0], '⚔ CUT!', '#ffffff');
+                  // Mid-track: bold double X-cross slash + dual shatter burst
+                  spawnBurst(cxT, cyT, vicCol, 26, 3.0);
+                  spawnBurst(cxT, cyT, atkCol, 16, 2.4);
+                  spawnRipple(cxT, cyT, atkCol, 1.28);
                 }
                 if(zone >= 2){
                   const shell = rootWrap.querySelector('.rl-board-shell');
@@ -1113,13 +1159,10 @@ HANDLERS.ludo = (root)=>{
           if(captured){
             if(maxZone === 3){
               sfx.brutalCut();
-              showToast('☠️ DANGER ZONE CUT!', '#dc2626');
             } else if(maxZone === 1){
               sfx.cutLight();
-              showToast('⚔️ Early Cut!', themeObj().cols[p]);
             } else {
               sfx.cut();
-              showToast('⚔️ GOTI CUT!', themeObj().cols[p]);
             }
           }
         }
@@ -1219,19 +1262,16 @@ HANDLERS.ludo = (root)=>{
   function drawPawn(c, x, y, r, p, movable, badgeCnt, now, isFlying){
     const th = themeObj();
     const baseCol = (th.pawnCols || th.cols)[p];
-    const darkCol = (th.pawnDark || th.colsDark)[p];
-    const hiCol   = (th.pawnHi || th.cols)[p];
-    const rimCol  = th.pawnRim || '#1e1b18';
     const bounce = movable ? Math.abs(Math.sin(now/180))*r*0.36 : 0;
 
-    // Movable selection halo matched to the pawn's OWN deep color (zero confusion with Yellow!)
+    // Movable selection halo matched strictly to the pawn's own pure color
     if(movable){
       const pulse = 1 + Math.sin(now/160)*0.11;
       c.save();
       c.beginPath();
       c.arc(x, y, r*1.32*pulse, 0, Math.PI*2);
       c.fillStyle = th.glows[p];
-      c.globalAlpha = 0.22 + Math.sin(now/160)*0.1;
+      c.globalAlpha = 0.2 + Math.sin(now/160)*0.08;
       c.fill();
       c.globalAlpha = 0.96;
       c.strokeStyle = baseCol;
@@ -1242,23 +1282,16 @@ HANDLERS.ludo = (root)=>{
       c.restore();
     }
 
-    // Ground shadow (heavier so dark pawns anchor sharply on the muted board)
+    // Soft flat contact shadow strictly beneath the pawn base (never darkens edges/top!)
     c.save();
-    c.fillStyle = 'rgba(0,0,0,.46)';
+    c.fillStyle = 'rgba(0,0,0,.22)';
     c.beginPath();
-    c.ellipse(x, y+r*0.54, r*(isFlying?0.64:0.9), r*0.38, 0, 0, Math.PI*2);
+    c.ellipse(x, y+r*0.56, r*(isFlying?0.58:0.84), r*0.32, 0, 0, Math.PI*2);
     c.fill();
 
-    // 3D teardrop / chess-pawn silhouette shifted up for bounce
+    // Clean pure single-color teardrop/chess-pawn silhouette (ZERO blackness or dark rim!)
     const py = y - bounce;
     const headY = py - r*0.36;
-    const grad = c.createRadialGradient(x-r*0.26, headY-r*0.26, r*0.06, x, py, r*1.25);
-    grad.addColorStop(0, hiCol);
-    grad.addColorStop(0.24, baseCol);
-    grad.addColorStop(0.76, baseCol);
-    grad.addColorStop(1, darkCol);
-
-    // Rich dark body + crisp dark silhouette rim (no glaring white outline on light boards)
     c.beginPath();
     c.moveTo(x - r*0.78, py + r*0.34);
     c.quadraticCurveTo(x - r*0.65, py - r*0.1, x - r*0.49, headY + r*0.1);
@@ -1266,29 +1299,27 @@ HANDLERS.ludo = (root)=>{
     c.quadraticCurveTo(x + r*0.65, py - r*0.1, x + r*0.78, py + r*0.34);
     c.ellipse(x, py + r*0.34, r*0.78, r*0.31, 0, 0, Math.PI);
     c.closePath();
-    c.fillStyle = grad;
+    c.fillStyle = baseCol;
     c.fill();
-    c.lineWidth = Math.max(1.5, r*0.15);
-    c.strokeStyle = rimCol;
+    c.lineWidth = Math.max(0.9, r*0.08);
+    c.strokeStyle = baseCol;
     c.stroke();
 
-    // Deep glossy crown jewel cap (keeps pawn saturated & dark)
-    const jg = c.createRadialGradient(x-r*0.18, headY-r*0.2, 0, x, headY, r*0.46);
-    jg.addColorStop(0, hiCol);
-    jg.addColorStop(0.45, baseCol);
-    jg.addColorStop(1, darkCol);
-    c.beginPath(); c.arc(x, headY, r*0.43, 0, Math.PI*2);
-    c.fillStyle = jg; c.fill();
-    c.lineWidth = Math.max(0.9, r*0.09); c.strokeStyle = darkCol; c.stroke();
+    // Pure matching-color crown cap with crisp delicate white hairline (zero black shade)
+    c.beginPath(); c.arc(x, headY, r*0.42, 0, Math.PI*2);
+    c.fillStyle = baseCol; c.fill();
+    c.lineWidth = Math.max(0.85, r*0.08);
+    c.strokeStyle = 'rgba(255,255,255,.36)';
+    c.stroke();
 
-    // Subtle crisp specular glint (tiny, never washes out the pawn color)
-    c.beginPath(); c.ellipse(x-r*0.18, headY-r*0.2, r*0.15, r*0.08, -0.5, 0, Math.PI*2);
-    c.fillStyle = 'rgba(255,255,255,.38)'; c.fill();
+    // Tiny subtle white dot glint for tactile finish (never darkens or shifts hue)
+    c.beginPath(); c.ellipse(x-r*0.16, headY-r*0.16, r*0.13, r*0.07, -0.5, 0, Math.PI*2);
+    c.fillStyle = 'rgba(255,255,255,.32)'; c.fill();
 
-    // Stack count pill when multiple pawns share a tile
+    // Stack count pill matched cleanly to the pawn's own pure color
     if(badgeCnt && badgeCnt > 1){
-      c.fillStyle = '#0f172a';
-      c.strokeStyle = baseCol;
+      c.fillStyle = baseCol;
+      c.strokeStyle = '#ffffff';
       c.lineWidth = 1.6;
       c.beginPath(); c.arc(x+r*0.58, headY-r*0.48, r*0.42, 0, Math.PI*2);
       c.fill(); c.stroke();
@@ -1527,15 +1558,33 @@ HANDLERS.ludo = (root)=>{
     bc.restore();
   }
 
+  let cachedCssSize = 0;
+  let cachedDpr = 1;
+  let boardRO = null;
+  let lastFrameT = 0;
+  function measureBoard(){
+    if(!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const s = Math.max(240, Math.floor(Math.min(rect.width, rect.height)));
+    if(s > 0){
+      cachedCssSize = s;
+      cachedDpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    }
+  }
+  const onWinResize = ()=>{ measureBoard(); boardCacheKey = ''; };
+
   function renderBoard(now){
     if(!canvas || !ctx || !st) return;
+    const dtScale = lastFrameT ? Math.min(2.5, Math.max(0.25, (now - lastFrameT) / 16.6667)) : 1;
+    lastFrameT = now;
     const th = themeObj();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
-    const rect = canvas.getBoundingClientRect();
-    const cssSize = Math.max(240, Math.floor(Math.min(rect.width, rect.height)));
-    if(canvas.width !== Math.round(cssSize*dpr) || canvas.height !== Math.round(cssSize*dpr)){
-      canvas.width = Math.round(cssSize*dpr);
-      canvas.height = Math.round(cssSize*dpr);
+    if(!cachedCssSize) measureBoard();
+    const dpr = cachedDpr;
+    const cssSize = cachedCssSize || 300;
+    const targetPx = Math.round(cssSize*dpr);
+    if(canvas.width !== targetPx || canvas.height !== targetPx){
+      canvas.width = targetPx;
+      canvas.height = targetPx;
     }
     boardPx = cssSize;
     const pad = Math.round(cssSize * 0.022);
@@ -1543,8 +1592,9 @@ HANDLERS.ludo = (root)=>{
     cellPx = inner / 15;
     const ox = pad, oy = pad, cs = cellPx;
 
-    // Rebuild static board layer only when theme, board size, DPR, or player seats change
-    const key = `${cfg.theme}|${cssSize}|${dpr}|${st.seats.join(',')}`;
+    // Rebuild static board layer only when theme, p0Color, board size, DPR, or player seats change
+    const activeP0 = (st && st.p0Color) || cfg.p0Color || 'pink';
+    const key = `${cfg.theme}|${activeP0}|${cssSize}|${dpr}|${st.seats.join(',')}`;
     if(boardCacheKey !== key || !boardCacheCanvas){
       buildStaticBoardCache(cssSize, dpr, th, pad, inner, cs);
       boardCacheKey = key;
@@ -1620,42 +1670,23 @@ HANDLERS.ludo = (root)=>{
       });
     });
 
-    // 7.5 Subtle clean destination glow dot for active human player's movable pawns
-    if(!st.done && st.rolled && !rollingDie && !animating && !st.isBot[st.turn]){
-      const mov = getMovable(st.turn);
-      mov.forEach(ti=>{
-        const cur = st.pos[st.turn][ti];
-        const dest = cur===-1 ? 0 : cur + st.dice;
-        if(dest > 56) return;
-        const cc = stepCoord(st.turn, dest);
-        const dx = ox + (dest>=56 ? cc[1] : cc[1]+0.5) * cs;
-        const dy = oy + (dest>=56 ? cc[0] : cc[0]+0.5) * cs;
-        const pulse = 0.16 + Math.sin(now/220)*0.035;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(dx, dy, cs*pulse, 0, Math.PI*2);
-        ctx.fillStyle = (th.pawnCols || th.cols)[st.turn];
-        ctx.globalAlpha = 0.68;
-        ctx.fill();
-        ctx.restore();
-      });
-    }
+    // No forward landing dot suggestion — player chooses pawns directly without hints.
 
     // 7.7 Localized crimson splatter marks for Danger-Zone kills (ONLY on that exact tile, never full screen!)
     tileStains.forEach(sn=>{
       ctx.save();
       const sx = ox + sn.x*cs, sy = oy + sn.y*cs;
-      ctx.globalAlpha = Math.max(0, sn.life * 0.72);
+      ctx.globalAlpha = Math.max(0, sn.life * 0.78);
       ctx.fillStyle = '#991b1b';
       ctx.beginPath(); ctx.arc(sx, sy, sn.r*cs, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = '#dc2626';
       sn.drops.forEach(dr=>{
+        ctx.fillStyle = dr.c || '#dc2626';
         ctx.beginPath();
         ctx.arc(sx + dr.dx*cs, sy + dr.dy*cs, dr.r*cs, 0, Math.PI*2);
         ctx.fill();
       });
       ctx.fillStyle = '#450a0a';
-      ctx.globalAlpha = Math.max(0, sn.life * 0.5);
+      ctx.globalAlpha = Math.max(0, sn.life * 0.56);
       ctx.beginPath(); ctx.arc(sx, sy, sn.r*0.52*cs, 0, Math.PI*2); ctx.fill();
       ctx.restore();
     });
@@ -1712,6 +1743,84 @@ HANDLERS.ludo = (root)=>{
       ctx.restore();
     });
 
+    // 9.5 Pure visual 3-Zone Slash / Shatter / Brutal Crimson Claw FX (ZERO text clutter!)
+    slashFx.forEach(fx=>{
+      const sx = ox + fx.x*cs, sy = oy + fx.y*cs;
+      const t = 1 - fx.life; // 0 -> 1 progress
+      const drawBlade = (ang, len, thick, glowCol, coreCol, offX=0, offY=0)=>{
+        ctx.save();
+        ctx.translate(sx+offX, sy+offY);
+        ctx.rotate(ang);
+        const curL = len * Math.min(1, t*3.8);
+        const w = Math.max(0.8, thick * fx.life);
+        ctx.fillStyle = glowCol;
+        ctx.beginPath();
+        ctx.moveTo(-curL, 0);
+        ctx.quadraticCurveTo(0, -w*1.65, curL, 0);
+        ctx.quadraticCurveTo(0, w*1.65, -curL, 0);
+        ctx.fill();
+        ctx.fillStyle = coreCol;
+        ctx.beginPath();
+        ctx.moveTo(-curL*0.86, 0);
+        ctx.quadraticCurveTo(0, -w*0.62, curL*0.86, 0);
+        ctx.quadraticCurveTo(0, w*0.62, -curL*0.86, 0);
+        ctx.fill();
+        ctx.restore();
+      };
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, fx.life);
+      if(fx.zone === 1){
+        // Early Cut: crisp single spark slash + tight clean ring
+        const ringR = cs*(0.35 + t*0.55);
+        ctx.strokeStyle = fx.vicCol; ctx.lineWidth = Math.max(1, 2.2*fx.life);
+        ctx.beginPath(); ctx.arc(sx, sy, ringR, 0, Math.PI*2); ctx.stroke();
+        drawBlade(fx.rot, cs*0.88, cs*0.14, fx.vicCol, '#ffffff');
+      } else if(fx.zone === 2){
+        // Mid-Track: bold X-cross double slash + 8 radial battle shards
+        const ringR = cs*(0.38 + t*0.82);
+        ctx.strokeStyle = fx.atkCol; ctx.lineWidth = Math.max(1, 3*fx.life);
+        ctx.beginPath(); ctx.arc(sx, sy, ringR, 0, Math.PI*2); ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(0.8, 1.5*fx.life);
+        for(let i=0;i<8;i++){
+          const a = i*Math.PI/4 + t*0.4;
+          const r0 = ringR*0.68, r1 = ringR*1.08;
+          ctx.beginPath(); ctx.moveTo(sx+Math.cos(a)*r0, sy+Math.sin(a)*r0); ctx.lineTo(sx+Math.cos(a)*r1, sy+Math.sin(a)*r1); ctx.stroke();
+        }
+        drawBlade(fx.rot, cs*1.08, cs*0.19, fx.atkCol, '#ffffff');
+        drawBlade(fx.rot + Math.PI/2, cs*1.08, cs*0.19, fx.vicCol, '#ffffff');
+      } else {
+        // DANGER ZONE: brutal triple crimson claw marks + jagged fracture starburst + tight crimson halo
+        const burstR = cs*(0.42 + t*1.05);
+        // Tight localized flash right on the killed tile (never floods full screen!)
+        if(fx.life > 0.72){
+          ctx.save();
+          ctx.globalAlpha = (fx.life - 0.72) * 2.2;
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath(); ctx.arc(sx, sy, cs*0.82, 0, Math.PI*2); ctx.fill();
+          ctx.restore();
+        }
+        // Jagged 12-spike crimson fracture starburst
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = Math.max(1.2, 3.2*fx.life);
+        ctx.beginPath();
+        for(let i=0;i<24;i++){
+          const a = (i/24)*Math.PI*2 + 0.15;
+          const rr = i%2===0 ? burstR : burstR*0.58;
+          const px = sx + Math.cos(a)*rr, py = sy + Math.sin(a)*rr;
+          if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        }
+        ctx.closePath(); ctx.stroke();
+        // Outer dark-crimson shock ring
+        ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = Math.max(1, 2.4*fx.life);
+        ctx.beginPath(); ctx.arc(sx, sy, burstR*1.08, 0, Math.PI*2); ctx.stroke();
+        // Triple parallel crimson claw/blade slashes tearing across the tile
+        const nx = -Math.sin(fx.rot)*cs*0.28, ny = Math.cos(fx.rot)*cs*0.28;
+        drawBlade(fx.rot, cs*1.28, cs*0.2, '#7f1d1d', '#fca5a5', -nx, -ny);
+        drawBlade(fx.rot, cs*1.42, cs*0.25, '#dc2626', '#ffffff', 0, 0);
+        drawBlade(fx.rot, cs*1.28, cs*0.2, '#7f1d1d', '#fca5a5', nx, ny);
+      }
+      ctx.restore();
+    });
+
     // 10. Floating action popups (6!, CUT!, SAFE ★, HOME!)
     popups.forEach(pp=>{
       ctx.save();
@@ -1731,39 +1840,56 @@ HANDLERS.ludo = (root)=>{
     ctx.restore(); // inner clip
     ctx.restore(); // dpr scale
 
-    // Update particles, ripples & popups
+    // Delta-time normalized FX updates (silky identical speed on 60/90/120Hz!)
+    const stepDt = dtScale;
     for(let i=particles.length-1;i>=0;i--){
       const pt = particles[i];
-      pt.x += pt.vx*0.032; pt.y += pt.vy*0.032;
-      if(pt.shape==='conf') pt.rot = (pt.rot||0) + pt.vr;
-      else pt.vy += 0.14;
-      pt.life -= pt.decay;
+      pt.x += pt.vx*0.032*stepDt; pt.y += pt.vy*0.032*stepDt;
+      if(pt.shape==='conf') pt.rot = (pt.rot||0) + pt.vr*stepDt;
+      else pt.vy += 0.14*stepDt;
+      pt.life -= pt.decay*stepDt;
       if(pt.life<=0) particles.splice(i,1);
     }
     for(let i=ripples.length-1;i>=0;i--){
       const rp = ripples[i];
-      rp.r += (rp.maxR - rp.r)*0.16;
-      rp.life -= rp.decay;
+      rp.r += (rp.maxR - rp.r)*(1 - Math.pow(0.84, stepDt));
+      rp.life -= rp.decay*stepDt;
       if(rp.life<=0) ripples.splice(i,1);
     }
     for(let i=tileStains.length-1;i>=0;i--){
       const sn = tileStains[i];
-      sn.life -= sn.decay;
+      sn.life -= sn.decay*stepDt;
       if(sn.life<=0) tileStains.splice(i,1);
+    }
+    for(let i=slashFx.length-1;i>=0;i--){
+      const fx = slashFx[i];
+      fx.life -= fx.decay*stepDt;
+      if(fx.life<=0) slashFx.splice(i,1);
     }
     for(let i=popups.length-1;i>=0;i--){
       const pp = popups[i];
-      pp.y -= 0.025;
-      pp.life -= pp.decay;
+      pp.y -= 0.025*stepDt;
+      pp.life -= pp.decay*stepDt;
       if(pp.life<=0) popups.splice(i,1);
     }
   }
 
+  let forceRender = true;
   function startLoop(){
     if(rafId) cancelAnimationFrame(rafId);
+    lastFrameT = 0;
+    let lastIdleDraw = 0;
     const frame = (now)=>{
       if(disposed) return;
-      if(view==='game' && !document.hidden) renderBoard(now);
+      if(view==='game' && !document.hidden){
+        const hasFastFx = anims.length>0 || particles.length>0 || ripples.length>0 || slashFx.length>0 || popups.length>0 || rollingDie;
+        const humanChoosing = st && !st.done && st.rolled && !animating && !rollingDie && !st.isBot[st.turn];
+        if(hasFastFx || humanChoosing || forceRender || (now - lastIdleDraw >= 66)){
+          forceRender = false;
+          lastIdleDraw = now;
+          renderBoard(now);
+        }
+      }
       rafId = requestAnimationFrame(frame);
     };
     rafId = requestAnimationFrame(frame);
@@ -1843,11 +1969,12 @@ HANDLERS.ludo = (root)=>{
     if(!isTurn) dieBtn.style.opacity = '0.38';
     const host = (cfg.layout==='unique') ? el('div',{class:'rl-pod-inner'}) : pod;
     host.appendChild(dieBtn);
+    if(host !== pod) pod.appendChild(host);
+    // Floating streak dots outside flex flow so rolling 6 NEVER expands the dice box!
     if(isTurn && st.sixStreak > 0){
-      host.appendChild(el('div',{class:'rl-mini-streak'},
+      pod.appendChild(el('div',{class:'rl-mini-streak'},
         Array.from({length:st.sixStreak},()=>'<i></i>').join('')));
     }
-    if(host !== pod) pod.appendChild(host);
     if(readyRoll){
       pod.style.cursor='pointer';
       pod.onclick=(ev)=>{ if(ev.target!==dieBtn && !dieBtn.contains(ev.target)) doRoll(false); };
@@ -1872,6 +1999,7 @@ HANDLERS.ludo = (root)=>{
       botPods.appendChild(buildPod(3,false)); // Blue BL
       botPods.appendChild(buildPod(2,true));  // Yellow BR
     }
+    forceRender = true;
   }
 
   function cycleLayout(){
@@ -1882,6 +2010,8 @@ HANDLERS.ludo = (root)=>{
     rootWrap.setAttribute('data-layout', cfg.layout);
     const lb = rootWrap.querySelector('#rlLayoutBtn');
     if(lb) lb.textContent = LAYOUTS[cfg.layout].icon;
+    measureBoard();
+    boardCacheKey = '';
     if(view==='game'){
       syncArenaUi();
       showToast(`${LAYOUTS[cfg.layout].icon} ${LAYOUTS[cfg.layout].name}`, '#fbbf24');
@@ -1889,8 +2019,13 @@ HANDLERS.ludo = (root)=>{
   }
 
   function miniBoardHtml(t){
-    const y = t.yardCols || t.cols;
-    const p = t.pawnCols || t.cols;
+    const y = [...(t.yardCols || t.cols)];
+    const p = [...(t.pawnCols || t.cols)];
+    const p0 = (view==='game' && st && st.p0Color) || cfg.p0Color || 'pink';
+    if(p0 === 'red'){
+      p[0] = t.style==='neon' ? '#ef4444' : '#dc2626';
+      y[0] = t.style==='neon' ? '#992b2b' : t.style==='legacy' ? '#dc2626' : '#e07676';
+    }
     const br = t.style==='ocean' ? '50%' : t.style==='marble' ? '2px' : t.style==='neon' ? '1px' : '3px';
     return `<div class="rl-mini-board" style="background:${t.frameOuter};border-color:${t.trim}">
       <div class="rl-mb-y" style="background:${y[0]};border-radius:${br}"><i style="background:${p[0]}"></i></div>
@@ -1962,7 +2097,7 @@ HANDLERS.ludo = (root)=>{
     modal.querySelector('#rlCYes').onclick = ()=>{
       sfx.tap();
       bg.remove();
-      clearTimers(); anims=[]; particles=[]; popups=[]; ripples=[]; tileStains=[]; rollingDie=false; animating=false;
+      clearTimers(); anims=[]; particles=[]; popups=[]; ripples=[]; tileStains=[]; slashFx=[]; rollingDie=false; animating=false;
       st = makeNewState(cfg); saveMatch(); dieDisplay=st.dice;
       const ir = CUBE_ROT[st.dice] || [0,0];
       for(let i=0;i<4;i++) cubeAngles[i] = {x:ir[0], y:ir[1]};
@@ -2073,6 +2208,15 @@ HANDLERS.ludo = (root)=>{
     arena.appendChild(el('div',{class:'rl-pods-row',id:'rlBotPods'}));
     rootWrap.appendChild(arena);
 
+    if(boardRO){ try{ boardRO.disconnect(); }catch{} boardRO = null; }
+    if(window.ResizeObserver){
+      boardRO = new ResizeObserver(()=>{ measureBoard(); forceRender = true; });
+      boardRO.observe(shell);
+    }
+    window.addEventListener('resize', onWinResize);
+    cachedCssSize = 0;
+    requestAnimationFrame(()=>{ measureBoard(); forceRender = true; });
+
     dieDisplay = st.dice || 6;
     syncArenaUi();
     startLoop();
@@ -2118,7 +2262,7 @@ HANDLERS.ludo = (root)=>{
     rootWrap.appendChild(bg);
     modal.querySelector('#rlAgain').onclick = ()=>{
       sfx.tap();
-      clearTimers(); anims=[]; particles=[]; popups=[]; ripples=[]; tileStains=[]; rollingDie=false; animating=false;
+      clearTimers(); anims=[]; particles=[]; popups=[]; ripples=[]; tileStains=[]; slashFx=[]; rollingDie=false; animating=false;
       st = makeNewState(cfg); saveMatch(); dieDisplay=st.dice;
       const ir = CUBE_ROT[st.dice] || [0,0];
       for(let i=0;i<4;i++) cubeAngles[i] = {x:ir[0], y:ir[1]};
@@ -2126,7 +2270,7 @@ HANDLERS.ludo = (root)=>{
     };
     modal.querySelector('#rlSetup').onclick = ()=>{
       sfx.tap();
-      clearTimers(); anims=[]; particles=[]; popups=[]; ripples=[]; tileStains=[]; renderLobby();
+      clearTimers(); anims=[]; particles=[]; popups=[]; ripples=[]; tileStains=[]; slashFx=[]; renderLobby();
     };
   }
 
@@ -2217,6 +2361,33 @@ HANDLERS.ludo = (root)=>{
     });
     lob.appendChild(pCnt);
 
+    // First Pawn Color Picker (Dark Pink selected by default, user can switch to Red)
+    const curP0 = cfg.p0Color === 'red' ? 'red' : 'pink';
+    const pinkHex = themeObj('pink').pawnCols[0];
+    const redHex = themeObj('red').pawnCols[0];
+    const pColor = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Goti Color</span><span>Default: Dark Pink</span></div>
+      <div class="rl-seg c2">
+        <button class="rl-opt ${curP0==='pink'?'on':''}" data-p0c="pink" style="flex-direction:row;justify-content:center;gap:8px;padding:10px 8px">
+          <span style="width:16px;height:16px;border-radius:50%;background:${pinkHex};border:2px solid #fff;flex-shrink:0"></span>
+          <span>Dark Pink</span>
+        </button>
+        <button class="rl-opt ${curP0==='red'?'on':''}" data-p0c="red" style="flex-direction:row;justify-content:center;gap:8px;padding:10px 8px">
+          <span style="width:16px;height:16px;border-radius:50%;background:${redHex};border:2px solid #fff;flex-shrink:0"></span>
+          <span>Red</span>
+        </button>
+      </div>`);
+    pColor.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      sfx.tap();
+      const next = b.dataset.p0c === 'red' ? 'red' : 'pink';
+      cfg.p0Color = next;
+      if(next==='pink' && cfg.names[0]==='Red') cfg.names[0] = 'Pink';
+      if(next==='red' && cfg.names[0]==='Pink') cfg.names[0] = 'Red';
+      boardCacheKey = '';
+      lsSet('ludo_cfg', cfg);
+      renderLobby();
+    });
+    lob.appendChild(pColor);
+
     // Player Seats (Fixed overflow, clean compact cards + Human/AI toggle)
     const seats = SEAT_SETS[cfg.nPlayers];
     const pSlots = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Player Seats</span><span>Tap 👤 / 🤖</span></div>`);
@@ -2268,7 +2439,7 @@ HANDLERS.ludo = (root)=>{
       sfx.tap();
       st = makeNewState(cfg);
       saveMatch();
-      anims=[]; particles=[]; popups=[]; ripples=[]; tileStains=[]; rollingDie=false; animating=false;
+      anims=[]; particles=[]; popups=[]; ripples=[]; tileStains=[]; slashFx=[]; rollingDie=false; animating=false;
       // Sync initial cube rotation to match starting die face
       const initRot = CUBE_ROT[st.dice] || [0,0];
       for(let i=0;i<4;i++) cubeAngles[i] = {x:initRot[0], y:initRot[1]};
@@ -2288,6 +2459,8 @@ HANDLERS.ludo = (root)=>{
     disposed = true;
     clearTimers();
     if(rafId) cancelAnimationFrame(rafId);
+    if(boardRO){ try{ boardRO.disconnect(); }catch{} boardRO = null; }
+    window.removeEventListener('resize', onWinResize);
     document.removeEventListener('visibilitychange', autoSaveHook);
     window.removeEventListener('pagehide', autoSaveHook);
     window.removeEventListener('beforeunload', autoSaveHook);
