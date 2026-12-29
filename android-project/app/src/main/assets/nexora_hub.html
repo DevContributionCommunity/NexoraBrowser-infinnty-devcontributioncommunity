@@ -77,9 +77,12 @@
   .rl-root{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;color:#f8fafc;
     background:radial-gradient(90% 45% at 50% 0%,rgba(251,191,36,.16),transparent 62%),radial-gradient(100% 55% at 15% 100%,rgba(59,130,246,.16),transparent 60%),radial-gradient(100% 55% at 88% 95%,rgba(239,68,68,.14),transparent 58%),#070b14;
     padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-  .rl-root[data-theme="ivory"]{background:radial-gradient(95% 45% at 50% -5%,rgba(251,191,36,.28),transparent 60%),radial-gradient(110% 55% at 50% 105%,rgba(120,53,15,.45),transparent 60%),linear-gradient(180deg,#2c1810 0%,#1b100b 52%,#140b08 100%)}
-  .rl-root[data-theme="emerald"]{background:radial-gradient(90% 48% at 50% 5%,rgba(16,185,129,.26),transparent 60%),radial-gradient(100% 60% at 50% 95%,rgba(6,78,59,.65),transparent 65%),#041a14}
-  .rl-root[data-theme="cyber"]{background:radial-gradient(90% 48% at 50% 0%,rgba(6,182,212,.24),transparent 62%),radial-gradient(100% 55% at 90% 100%,rgba(236,72,153,.18),transparent 60%),#05070f}
+  .rl-root[data-theme="ivory"]{background:radial-gradient(95% 45% at 50% -5%,rgba(251,191,36,.24),transparent 60%),radial-gradient(110% 55% at 50% 105%,rgba(120,53,15,.42),transparent 60%),linear-gradient(180deg,#2c1810 0%,#1b100b 52%,#140b08 100%)}
+  .rl-root[data-theme="emerald"]{background:radial-gradient(90% 48% at 50% 5%,rgba(16,185,129,.24),transparent 60%),radial-gradient(100% 60% at 50% 95%,rgba(6,78,59,.6),transparent 65%),#041a14}
+  .rl-root[data-theme="cyber"]{background:radial-gradient(90% 48% at 50% 0%,rgba(6,182,212,.22),transparent 62%),radial-gradient(100% 55% at 90% 100%,rgba(236,72,153,.16),transparent 60%),#05070f}
+  .rl-root[data-theme="wood"]{background:radial-gradient(95% 46% at 50% 0%,rgba(217,119,6,.24),transparent 62%),radial-gradient(105% 60% at 50% 100%,rgba(92,45,16,.55),transparent 64%),linear-gradient(180deg,#2a180d 0%,#1c0f08 55%,#120905 100%)}
+  .rl-root[data-theme="marble"]{background:radial-gradient(92% 48% at 50% 0%,rgba(203,213,225,.2),transparent 62%),radial-gradient(100% 55% at 50% 100%,rgba(71,85,105,.38),transparent 65%),linear-gradient(180deg,#1e2530 0%,#131822 58%,#0d1119 100%)}
+  .rl-root[data-theme="ocean"]{background:radial-gradient(92% 48% at 50% 0%,rgba(56,189,248,.2),transparent 62%),radial-gradient(105% 60% at 50% 100%,rgba(14,116,144,.42),transparent 64%),linear-gradient(180deg,#08202e 0%,#061822 58%,#041118 100%)}
   .rl-topbar{display:flex;align-items:center;gap:7px;padding:8px 10px 4px;flex-shrink:0;z-index:4}
   .rl-icbtn{width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(15,23,42,.58);backdrop-filter:blur(10px);color:#f8fafc;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
   .rl-icbtn:active{transform:scale(.91)}
@@ -180,10 +183,20 @@
   .rl-sdot{width:16px;height:16px;border-radius:50%;background:var(--sc);border:2px solid #fff;flex-shrink:0}
   .rl-botbtn{border:none;border-radius:8px;padding:4px 7px;font-size:10px;font-weight:800;cursor:pointer;background:rgba(34,197,94,.24);color:#bbf7d0;flex-shrink:0;white-space:nowrap}
   .rl-botbtn.ai{background:#38bdf8;color:#041a28}
-  .rl-themes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:7px}
-  .rl-th{border:1.5px solid rgba(255,255,255,.13);border-radius:13px;padding:7px;background:rgba(0,0,0,.28);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;color:#e2e8f0;font-size:10.5px;font-weight:800;min-width:0}
-  .rl-th.on{border-color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.32)}
-  .rl-swatch{width:100%;height:20px;border-radius:7px;border:1px solid rgba(255,255,255,.25)}
+  .rl-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .rl-th{border:1.5px solid rgba(255,255,255,.12);border-radius:14px;padding:7px 5px 6px;background:rgba(0,0,0,.32);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#e2e8f0;font-size:10px;font-weight:800;min-width:0;overflow:hidden;transition:border-color .15s,transform .12s,box-shadow .15s}
+  .rl-th:active{transform:scale(.95)}
+  .rl-th.on{border-color:#fbbf24;background:rgba(251,191,36,.12);box-shadow:0 0 14px rgba(251,191,36,.28);color:#fef3c7}
+  .rl-th span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.15}
+  .rl-th small{font-size:8.5px;font-weight:600;color:#94a3b8;line-height:1}
+  .rl-th.on small{color:#fde68a}
+  .rl-mini-board{width:46px;height:46px;border-radius:8px;padding:3px;box-sizing:border-box;display:grid;grid-template-columns:1fr .65fr 1fr;grid-template-rows:1fr .65fr 1fr;gap:1px;border:1.5px solid rgba(255,255,255,.22);box-shadow:0 4px 10px rgba(0,0,0,.4);flex-shrink:0}
+  .rl-mb-y{border-radius:3px;display:flex;align-items:center;justify-content:center;position:relative}
+  .rl-mb-y i{width:6px;height:6px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.5)}
+  .rl-mb-c{border-radius:2px;display:flex;align-items:center;justify-content:center}
+  .rl-mb-t{border-radius:1px}
+  .rl-th-picker{position:fixed;inset:0;z-index:40;background:rgba(2,6,14,.74);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .rl-th-sheet{width:100%;max-width:346px;background:linear-gradient(180deg,#162033,#0b111e);border:1.5px solid rgba(251,191,36,.42);border-radius:22px;padding:15px;box-shadow:0 24px 60px rgba(0,0,0,.72);display:flex;flex-direction:column;gap:11px}
   .rl-play{width:100%;border:none;border-radius:16px;padding:15px;font-size:16px;font-weight:900;letter-spacing:.04em;color:#2b1600;background:linear-gradient(180deg,#fde68a 0%,#fbbf24 52%,#d97706 100%);box-shadow:0 10px 28px rgba(245,158,11,.4),inset 0 2px 2px rgba(255,255,255,.75);cursor:pointer}
   .rl-play:active{transform:scale(.97)}
   .rl-resume{width:100%;border:1px solid rgba(16,185,129,.55);border-radius:14px;padding:11px;font-size:13px;font-weight:800;color:#d1fae5;background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(6,95,70,.35));cursor:pointer}
@@ -314,37 +327,112 @@ HANDLERS.ludo = (root)=>{
   const SAVE_KEY = 'royal_ludo_v2';
   const THEMES = {
     ivory: {
-      name:'Royal Ivory', swatch:'linear-gradient(90deg,#7c2d12,#fef3c7,#b45309)',
-      frameOuter:'#5b2c12', frameInner:'#3b1b0a', trim:'#f59e0b',
-      boardBg:'#fff9ec', cell:'#fffdf7', cellStroke:'#cbb793',
-      yardBg:'#fffaf0', star:'#d97706', starHalo:'rgba(245,158,11,.18)',
+      name:'Royal Ivory', desc:'Classic', style:'classic',
+      frameOuter:'#4e2812', frameInner:'#2f1608', trim:'#c48a28',
+      boardBg:'#ccc5b8', cell:'#d2ccc0', cellStroke:'#bcb4a3',
+      yardBg:'#cdc7ba', star:'#8f754c', starHalo:'rgba(143,117,76,.08)',
       cols:['#e11d48','#16a34a','#eab308','#2563eb'],
       colsDark:['#9f1239','#166534','#a16207','#1e40af'],
-      colsLite:['#ffe4e6','#dcfce7','#fef9c3','#dbeafe'],
-      glows:['rgba(225,29,72,.52)','rgba(22,163,74,.5)','rgba(234,179,8,.52)','rgba(37,99,235,.55)'],
-      crownBg:'#fff7d6'
+      yardCols:['#cc9299','#93b79f','#cfc088','#92a8cc'],
+      yardDark:['#b57b82','#7ca088','#b8a871','#7a90b4'],
+      laneCols:['#d2a1a7','#a1c0ab','#d6c998','#a0b4d4'],
+      pawnCols:['#b91c1c','#15803d','#b8860b','#1d4ed8'],
+      pawnDark:['#660909','#06401d','#634202','#0d2366'],
+      pawnHi:['#d94646','#2d9e57','#deaf28','#4270e0'],
+      pawnRim:'#22130d',
+      colsLite:['rgba(185,28,28,.11)','rgba(21,128,61,.11)','rgba(184,134,11,.13)','rgba(29,78,216,.11)'],
+      glows:['rgba(185,28,28,.45)','rgba(21,128,61,.45)','rgba(184,134,11,.45)','rgba(29,78,216,.48)'],
+      crownBg:'#d3ccc0'
     },
     emerald: {
-      name:'Emerald Felt', swatch:'linear-gradient(90deg,#064e3b,#10b981,#fbbf24)',
-      frameOuter:'#114232', frameInner:'#07241a', trim:'#fbbf24',
-      boardBg:'#ecfdf5', cell:'#f6fef9', cellStroke:'#86b89e',
-      yardBg:'#f2fdf7', star:'#b45309', starHalo:'rgba(217,119,6,.16)',
+      name:'Emerald Felt', desc:'Casino Felt', style:'felt',
+      frameOuter:'#114232', frameInner:'#07241a', trim:'#c99a2e',
+      boardBg:'#becac2', cell:'#c5d1c9', cellStroke:'#adbcb2',
+      yardBg:'#c0ccc4', star:'#856e46', starHalo:'rgba(133,110,70,.08)',
       cols:['#ef4444','#10b981','#f59e0b','#3b82f6'],
       colsDark:['#b91c1c','#047857','#b45309','#1d4ed8'],
-      colsLite:['#fee2e2','#d1fae5','#fef3c7','#dbeafe'],
-      glows:['rgba(239,68,68,.55)','rgba(16,185,129,.55)','rgba(245,158,11,.55)','rgba(59,130,246,.55)'],
-      crownBg:'#fffbeb'
+      yardCols:['#c89494','#8bb3a0','#ccc08a','#90a8c9'],
+      yardDark:['#b17d7d','#739b88','#b5a973','#7890b1'],
+      laneCols:['#cfa2a2','#9cbeae','#d4c99b','#a0b5d2'],
+      pawnCols:['#b91c1c','#047857','#b48208','#1d4ed8'],
+      pawnDark:['#660909','#023828','#5e3e01','#0d2366'],
+      pawnHi:['#d94646','#1fa37b','#d9ab26','#4270e0'],
+      pawnRim:'#12241c',
+      colsLite:['rgba(185,28,28,.11)','rgba(4,120,87,.11)','rgba(180,130,8,.13)','rgba(29,78,216,.11)'],
+      glows:['rgba(185,28,28,.45)','rgba(4,120,87,.45)','rgba(180,130,8,.45)','rgba(29,78,216,.48)'],
+      crownBg:'#cbd5ce'
+    },
+    wood: {
+      name:'Carved Wood', desc:'Wood Grain', style:'wood',
+      frameOuter:'#472512', frameInner:'#271207', trim:'#b87a3d',
+      boardBg:'#c6b29a', cell:'#ccb9a2', cellStroke:'#ae967a',
+      yardBg:'#c3ae95', star:'#7d5d36', starHalo:'rgba(125,93,54,.09)',
+      cols:['#dc2626','#15803d','#ca8a04','#1d4ed8'],
+      colsDark:['#991b1b','#14532d','#854d0e','#1e3a8a'],
+      yardCols:['#b8827e','#81a186','#bfa773','#7e94b5'],
+      yardDark:['#9f6a66','#69896e','#a68e5b','#677d9e'],
+      laneCols:['#c2928e','#92ad96','#cbb687','#90a3c0'],
+      pawnCols:['#a81919','#126e34','#ad7a07','#1843b8'],
+      pawnDark:['#590707','#053618','#5c3b01','#0b1e59'],
+      pawnHi:['#d14545','#2b9652','#d9a524','#3f6ad6'],
+      pawnRim:'#1f1108',
+      colsLite:['rgba(168,25,25,.12)','rgba(18,110,52,.12)','rgba(173,122,7,.14)','rgba(24,67,184,.12)'],
+      glows:['rgba(168,25,25,.46)','rgba(18,110,52,.46)','rgba(173,122,7,.46)','rgba(24,67,184,.48)'],
+      crownBg:'#cbb79f'
+    },
+    marble: {
+      name:'Soft Marble', desc:'Veined Stone', style:'marble',
+      frameOuter:'#475569', frameInner:'#1e293b', trim:'#cbd5e1',
+      boardBg:'#cdd2d9', cell:'#d4d8df', cellStroke:'#b9c0ca',
+      yardBg:'#cfd4db', star:'#64748b', starHalo:'rgba(100,116,139,.08)',
+      cols:['#be123c','#047857','#ca8a04','#1d4ed8'],
+      colsDark:['#881337','#065f46','#854d0e','#1e3a8a'],
+      yardCols:['#c59aa6','#96b2aa','#cbbd92','#95a8c4'],
+      yardDark:['#ad818e','#7e9a92','#b3a47a','#7d90ac'],
+      laneCols:['#cfa9b4','#a5beb7','#d4c8a2','#a6b7d0'],
+      pawnCols:['#9f1239','#065f46','#a16207','#1e40af'],
+      pawnDark:['#4c0519','#022c22','#543302','#172554'],
+      pawnHi:['#d63c65','#1f9473','#cf9122','#4069d9'],
+      pawnRim:'#171d29',
+      colsLite:['rgba(159,18,57,.11)','rgba(6,95,70,.11)','rgba(161,98,7,.13)','rgba(30,64,175,.11)'],
+      glows:['rgba(159,18,57,.45)','rgba(6,95,70,.45)','rgba(161,98,7,.45)','rgba(30,64,175,.48)'],
+      crownBg:'#d2d7de'
+    },
+    ocean: {
+      name:'Deep Ocean', desc:'Wave Ring', style:'ocean',
+      frameOuter:'#12384c', frameInner:'#071f2b', trim:'#6fa8bf',
+      boardBg:'#b5c9d0', cell:'#bfd2d8', cellStroke:'#9db6bf',
+      yardBg:'#b8cbd2', star:'#4d7282', starHalo:'rgba(77,114,130,.09)',
+      cols:['#e11d48','#0f766e','#ca8a04','#1d4ed8'],
+      colsDark:['#9f1239','#115e59','#854d0e','#1e3a8a'],
+      yardCols:['#c28f9d','#7eaaa8','#c4b686','#7f9fc2'],
+      yardDark:['#a87483','#65918f','#ab9d6d','#6686a9'],
+      laneCols:['#cca0ac','#91b7b5','#cfc399','#92aecb'],
+      pawnCols:['#b31237','#0b5e58','#b07c07','#163eb5'],
+      pawnDark:['#59061b','#043330','#593b01','#0b1f5e'],
+      pawnHi:['#de3f64','#248c84','#d9a628','#3d68de'],
+      pawnRim:'#0c1e29',
+      colsLite:['rgba(179,18,55,.11)','rgba(11,94,88,.11)','rgba(176,124,7,.13)','rgba(22,62,181,.11)'],
+      glows:['rgba(179,18,55,.45)','rgba(11,94,88,.45)','rgba(176,124,7,.45)','rgba(22,62,181,.48)'],
+      crownBg:'#bfd2d8'
     },
     cyber: {
-      name:'Neon Night', swatch:'linear-gradient(90deg,#0f172a,#06b6d4,#ec4899)',
-      frameOuter:'#1e293b', frameInner:'#0b1120', trim:'#38bdf8',
-      boardBg:'#0f172a', cell:'#17223a', cellStroke:'#2e4066',
-      yardBg:'#0c1324', star:'#fde047', starHalo:'rgba(253,224,71,.16)',
+      name:'Neon Night', desc:'Dark Slate', style:'neon',
+      frameOuter:'#1a2436', frameInner:'#0a101d', trim:'#2f8ab8',
+      boardBg:'#0d1421', cell:'#131c2e', cellStroke:'#1c2840',
+      yardBg:'#0e1523', star:'#85743f', starHalo:'rgba(133,116,63,.08)',
       cols:['#fb7185','#34d399','#fbbf24','#60a5fa'],
       colsDark:['#be123c','#059669','#b45309','#1d4ed8'],
-      colsLite:['rgba(251,113,133,.2)','rgba(52,211,153,.2)','rgba(251,191,36,.2)','rgba(96,165,250,.22)'],
-      glows:['rgba(251,113,133,.58)','rgba(52,211,153,.55)','rgba(251,191,36,.58)','rgba(96,165,250,.58)'],
-      crownBg:'#1e293b'
+      yardCols:['#592634','#174738','#574318','#1c365e'],
+      yardDark:['#411a25','#103328','#3e3010','#132642'],
+      laneCols:['#662d3c','#1d5745','#634d1d','#224170'],
+      pawnCols:['#e11d48','#10b981','#eab308','#3b82f6'],
+      pawnDark:['#7f0c27','#065f46','#854d0e','#1e3a8a'],
+      pawnHi:['#fb7185','#6ee7b7','#fde047','#93c5fd'],
+      pawnRim:'rgba(255,255,255,.72)',
+      colsLite:['rgba(225,29,72,.12)','rgba(16,185,129,.12)','rgba(234,179,8,.12)','rgba(59,130,246,.12)'],
+      glows:['rgba(225,29,72,.5)','rgba(16,185,129,.48)','rgba(234,179,8,.5)','rgba(59,130,246,.52)'],
+      crownBg:'#182235'
     }
   };
   const DEFAULT_NAMES = ['Red','Green','Yellow','Blue'];
@@ -1023,76 +1111,72 @@ HANDLERS.ludo = (root)=>{
 
   function drawPawn(c, x, y, r, p, movable, badgeCnt, now, isFlying){
     const th = themeObj();
-    const baseCol = th.cols[p], darkCol = th.colsDark[p];
-    const bounce = movable ? Math.abs(Math.sin(now/180))*r*0.38 : 0;
+    const baseCol = (th.pawnCols || th.cols)[p];
+    const darkCol = (th.pawnDark || th.colsDark)[p];
+    const hiCol   = (th.pawnHi || th.cols)[p];
+    const rimCol  = th.pawnRim || '#1e1b18';
+    const bounce = movable ? Math.abs(Math.sin(now/180))*r*0.36 : 0;
 
-    // Movable selection halo matched to the pawn's OWN color (zero confusion with Yellow!)
+    // Movable selection halo matched to the pawn's OWN deep color (zero confusion with Yellow!)
     if(movable){
-      const pulse = 1 + Math.sin(now/160)*0.12;
+      const pulse = 1 + Math.sin(now/160)*0.11;
       c.save();
       c.beginPath();
       c.arc(x, y, r*1.32*pulse, 0, Math.PI*2);
       c.fillStyle = th.glows[p];
-      c.globalAlpha = 0.28 + Math.sin(now/160)*0.12;
+      c.globalAlpha = 0.22 + Math.sin(now/160)*0.1;
       c.fill();
       c.globalAlpha = 0.96;
       c.strokeStyle = baseCol;
-      c.lineWidth = Math.max(2.2, r*0.2);
+      c.lineWidth = Math.max(2.3, r*0.22);
       c.setLineDash([r*0.44, r*0.28]);
       c.lineDashOffset = -now/45;
-      c.stroke();
-      // Subtle crisp outer white rim for instant visibility on matching home yards
-      c.beginPath();
-      c.arc(x, y, r*1.32*pulse + Math.max(1.2, r*0.1), 0, Math.PI*2);
-      c.strokeStyle = 'rgba(255,255,255,.88)';
-      c.lineWidth = Math.max(1.1, r*0.09);
-      c.setLineDash([]);
       c.stroke();
       c.restore();
     }
 
-    // Ground shadow
+    // Ground shadow (heavier so dark pawns anchor sharply on the muted board)
     c.save();
-    c.fillStyle = 'rgba(0,0,0,.38)';
+    c.fillStyle = 'rgba(0,0,0,.46)';
     c.beginPath();
-    c.ellipse(x, y+r*0.52, r*(isFlying?0.62:0.86), r*0.36, 0, 0, Math.PI*2);
+    c.ellipse(x, y+r*0.54, r*(isFlying?0.64:0.9), r*0.38, 0, 0, Math.PI*2);
     c.fill();
 
     // 3D teardrop / chess-pawn silhouette shifted up for bounce
     const py = y - bounce;
     const headY = py - r*0.36;
-    const grad = c.createRadialGradient(x-r*0.28, headY-r*0.28, r*0.1, x, py, r*1.25);
-    grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.22, baseCol);
-    grad.addColorStop(0.82, baseCol);
+    const grad = c.createRadialGradient(x-r*0.26, headY-r*0.26, r*0.06, x, py, r*1.25);
+    grad.addColorStop(0, hiCol);
+    grad.addColorStop(0.24, baseCol);
+    grad.addColorStop(0.76, baseCol);
     grad.addColorStop(1, darkCol);
 
-    // Outer white rim + glossy body
+    // Rich dark body + crisp dark silhouette rim (no glaring white outline on light boards)
     c.beginPath();
-    c.moveTo(x - r*0.76, py + r*0.34);
-    c.quadraticCurveTo(x - r*0.64, py - r*0.1, x - r*0.48, headY + r*0.1);
-    c.arc(x, headY, r*0.72, Math.PI*0.84, Math.PI*0.16, false);
-    c.quadraticCurveTo(x + r*0.64, py - r*0.1, x + r*0.76, py + r*0.34);
-    c.ellipse(x, py + r*0.34, r*0.76, r*0.3, 0, 0, Math.PI);
+    c.moveTo(x - r*0.78, py + r*0.34);
+    c.quadraticCurveTo(x - r*0.65, py - r*0.1, x - r*0.49, headY + r*0.1);
+    c.arc(x, headY, r*0.73, Math.PI*0.84, Math.PI*0.16, false);
+    c.quadraticCurveTo(x + r*0.65, py - r*0.1, x + r*0.78, py + r*0.34);
+    c.ellipse(x, py + r*0.34, r*0.78, r*0.31, 0, 0, Math.PI);
     c.closePath();
     c.fillStyle = grad;
     c.fill();
-    c.lineWidth = Math.max(1.4, r*0.15);
-    c.strokeStyle = movable ? '#ffffff' : '#ffffff';
+    c.lineWidth = Math.max(1.5, r*0.15);
+    c.strokeStyle = rimCol;
     c.stroke();
 
-    // Top inner jewel circle
-    const jg = c.createRadialGradient(x-r*0.22, headY-r*0.24, 0, x, headY, r*0.44);
-    jg.addColorStop(0, 'rgba(255,255,255,.95)');
-    jg.addColorStop(0.55, baseCol);
+    // Deep glossy crown jewel cap (keeps pawn saturated & dark)
+    const jg = c.createRadialGradient(x-r*0.18, headY-r*0.2, 0, x, headY, r*0.46);
+    jg.addColorStop(0, hiCol);
+    jg.addColorStop(0.45, baseCol);
     jg.addColorStop(1, darkCol);
-    c.beginPath(); c.arc(x, headY, r*0.42, 0, Math.PI*2);
+    c.beginPath(); c.arc(x, headY, r*0.43, 0, Math.PI*2);
     c.fillStyle = jg; c.fill();
-    c.lineWidth = Math.max(1, r*0.09); c.strokeStyle = 'rgba(255,255,255,.85)'; c.stroke();
+    c.lineWidth = Math.max(0.9, r*0.09); c.strokeStyle = darkCol; c.stroke();
 
-    // Specular highlight dot
-    c.beginPath(); c.ellipse(x-r*0.18, headY-r*0.22, r*0.18, r*0.1, -0.5, 0, Math.PI*2);
-    c.fillStyle = 'rgba(255,255,255,.85)'; c.fill();
+    // Subtle crisp specular glint (tiny, never washes out the pawn color)
+    c.beginPath(); c.ellipse(x-r*0.18, headY-r*0.2, r*0.15, r*0.08, -0.5, 0, Math.PI*2);
+    c.fillStyle = 'rgba(255,255,255,.38)'; c.fill();
 
     // Stack count pill when multiple pawns share a tile
     if(badgeCnt && badgeCnt > 1){
@@ -1137,83 +1221,176 @@ HANDLERS.ludo = (root)=>{
 
     const ox = pad, oy = pad;
 
-    // 2. Track grid tiles (all white/obsidian crisp squares)
+    // 2. Track grid tiles + unique template surface texture (cached once for zero-lag!)
+    const style = th.style || 'classic';
     for(let r=0;r<15;r++) for(let c=0;c<15;c++){
       if((r<6&&c<6)||(r<6&&c>8)||(r>8&&c>8)||(r>8&&c<6)||(r>=6&&r<=8&&c>=6&&c<=8)) continue;
       bc.fillStyle = th.cell;
       bc.fillRect(ox+c*cs, oy+r*cs, cs, cs);
       bc.strokeStyle = th.cellStroke;
-      bc.lineWidth = 0.85;
+      bc.lineWidth = style==='neon' ? 0.95 : 0.8;
       bc.strokeRect(ox+c*cs+0.4, oy+r*cs+0.4, cs-0.8, cs-0.8);
+      if(style==='felt' && (r+c)%2===0){
+        bc.fillStyle = 'rgba(0,0,0,.028)';
+        bc.fillRect(ox+c*cs+1, oy+r*cs+1, cs-2, cs-2);
+      } else if(style==='neon'){
+        bc.fillStyle = 'rgba(56,189,248,.05)';
+        bc.fillRect(ox+c*cs+cs*0.42, oy+r*cs+cs*0.42, cs*0.16, cs*0.16);
+      }
+    }
+    // Template-specific subtle artistic textures (drawn softly behind yards/lanes/pawns)
+    if(style==='wood'){
+      bc.save();
+      bc.strokeStyle = 'rgba(72,40,18,.08)';
+      bc.lineWidth = 1.1;
+      for(let i=0;i<30;i++){
+        const y = oy + (i/30)*inner;
+        bc.beginPath();
+        bc.moveTo(ox, y);
+        bc.bezierCurveTo(ox+inner*0.33, y+((i%3)-1)*4, ox+inner*0.66, y+(((i+1)%3)-1)*4, ox+inner, y);
+        bc.stroke();
+      }
+      bc.restore();
+    } else if(style==='marble'){
+      bc.save();
+      bc.strokeStyle = 'rgba(71,85,105,.1)';
+      bc.lineWidth = 1.4;
+      for(let i=0;i<6;i++){
+        const sy = oy + inner*(0.12 + i*0.15);
+        bc.beginPath();
+        bc.moveTo(ox, sy);
+        bc.bezierCurveTo(ox+inner*0.3, sy-18+(i%2)*28, ox+inner*0.7, sy+18-(i%2)*24, ox+inner, sy-6);
+        bc.stroke();
+      }
+      bc.restore();
+    } else if(style==='ocean'){
+      bc.save();
+      bc.strokeStyle = 'rgba(18,86,112,.09)';
+      bc.lineWidth = 1.2;
+      for(let i=1;i<=6;i++){
+        bc.beginPath();
+        bc.arc(ox+7.5*cs, oy+7.5*cs, cs*(1.6+i*1.35), 0, Math.PI*2);
+        bc.stroke();
+      }
+      bc.restore();
     }
 
-    // 3. Colored Home Lanes + arrows
+    // 3. Soft muted Home Lanes + whisper arrows (keeps attention strictly on dark pawns)
+    const yCols = th.yardCols || th.cols;
+    const yDark = th.yardDark || th.colsDark;
+    const lCols = th.laneCols || th.cols;
     for(let p=0;p<4;p++){
       HOME_LANE[p].forEach(([r,c])=>{
-        bc.fillStyle = th.cols[p];
+        bc.fillStyle = lCols[p];
         bc.fillRect(ox+c*cs, oy+r*cs, cs, cs);
-        bc.strokeStyle = 'rgba(255,255,255,.45)';
-        bc.lineWidth = 0.9;
-        bc.strokeRect(ox+c*cs+0.5, oy+r*cs+0.5, cs-1, cs-1);
-        drawArrow(bc, ox+(c+0.5)*cs, oy+(r+0.5)*cs, p, cs*0.28, 'rgba(255,255,255,.45)');
+        bc.strokeStyle = 'rgba(0,0,0,.1)';
+        bc.lineWidth = 0.75;
+        bc.strokeRect(ox+c*cs+0.4, oy+r*cs+0.4, cs-0.8, cs-0.8);
+        drawArrow(bc, ox+(c+0.5)*cs, oy+(r+0.5)*cs, p, cs*0.26, 'rgba(255,255,255,.26)');
       });
       const [sr,sc] = TRACK[START[p]];
-      bc.fillStyle = th.cols[p];
+      bc.fillStyle = yCols[p];
       bc.fillRect(ox+sc*cs, oy+sr*cs, cs, cs);
-      bc.strokeStyle = 'rgba(255,255,255,.65)';
-      bc.lineWidth = 1;
-      bc.strokeRect(ox+sc*cs+0.5, oy+sr*cs+0.5, cs-1, cs-1);
-      drawArrow(bc, ox+(sc+0.5)*cs, oy+(sr+0.5)*cs, p, cs*0.33, '#ffffff');
+      bc.strokeStyle = 'rgba(0,0,0,.14)';
+      bc.lineWidth = 0.85;
+      bc.strokeRect(ox+sc*cs+0.4, oy+sr*cs+0.4, cs-0.8, cs-0.8);
+      drawArrow(bc, ox+(sc+0.5)*cs, oy+(sr+0.5)*cs, p, cs*0.31, 'rgba(255,255,255,.55)');
     }
     [[7,0,0],[0,7,1],[7,14,2],[14,7,3]].forEach(([r,c,p])=>{
-      drawArrow(bc, ox+(c+0.5)*cs, oy+(r+0.5)*cs, p, cs*0.34, th.cols[p]);
+      drawArrow(bc, ox+(c+0.5)*cs, oy+(r+0.5)*cs, p, cs*0.3, yDark[p]);
     });
 
-    // 4. Crisp 5-point Star Safe Zones
+    // 4. Subtle muted 5-point Star Safe Zones
     STAR_ONLY.forEach(idx=>{
       const [r,c] = TRACK[idx];
       const cx=ox+(c+0.5)*cs, cy=oy+(r+0.5)*cs;
       bc.fillStyle = th.starHalo;
-      bc.beginPath(); bc.arc(cx,cy,cs*0.42,0,Math.PI*2); bc.fill();
-      drawStar(bc, cx, cy, cs*0.34, cs*0.15, th.star, '#ffffff');
+      bc.beginPath(); bc.arc(cx,cy,cs*0.4,0,Math.PI*2); bc.fill();
+      drawStar(bc, cx, cy, cs*0.32, cs*0.14, th.star, 'rgba(255,255,255,.22)');
     });
 
-    // 5. Four Royal Home Yards (TL Red, TR Green, BR Yellow, BL Blue)
+    // 5. Four Soft Muted Home Yards (TL Red, TR Green, BR Yellow, BL Blue)
     const yardPos = [[0,0],[0,9],[9,9],[9,0]];
     for(let p=0;p<4;p++){
       const [yr,yc] = yardPos[p];
       const x = ox+yc*cs, y = oy+yr*cs, sz = 6*cs;
       const yg = bc.createLinearGradient(x,y,x+sz,y+sz);
-      yg.addColorStop(0, th.cols[p]);
-      yg.addColorStop(1, th.colsDark[p]);
+      yg.addColorStop(0, yCols[p]);
+      yg.addColorStop(1, yDark[p]);
       bc.fillStyle = yg;
       bc.fillRect(x,y,sz,sz);
 
       const ins = sz*0.15;
-      roundRect(bc, x+ins, y+ins, sz-ins*2, sz-ins*2, cs*0.65);
+      const yardR = style==='marble' ? cs*0.32 : style==='neon' ? cs*0.2 : style==='ocean' ? cs*0.9 : cs*0.62;
+      roundRect(bc, x+ins, y+ins, sz-ins*2, sz-ins*2, yardR);
       bc.fillStyle = th.yardBg;
       bc.fill();
-      bc.lineWidth = 2; bc.strokeStyle = 'rgba(255,255,255,.55)'; bc.stroke();
+      bc.lineWidth = style==='neon' ? 1.6 : 1.4;
+      bc.strokeStyle = style==='neon' ? yCols[p] : 'rgba(0,0,0,.12)';
+      bc.stroke();
+      if(style==='felt'){
+        roundRect(bc, x+ins+3, y+ins+3, sz-ins*2-6, sz-ins*2-6, Math.max(4, yardR-3));
+        bc.strokeStyle = 'rgba(255,255,255,.22)'; bc.lineWidth = 0.8; bc.stroke();
+      } else if(style==='wood'){
+        roundRect(bc, x+ins+2.5, y+ins+2.5, sz-ins*2-5, sz-ins*2-5, Math.max(4, yardR-2));
+        bc.strokeStyle = 'rgba(72,40,18,.18)'; bc.lineWidth = 1; bc.stroke();
+      } else if(style==='neon'){
+        // Crisp tech corner ticks
+        const bl = cs*0.42;
+        bc.strokeStyle = th.trim; bc.lineWidth = 1.4;
+        [[x+ins,y+ins,1,1],[x+sz-ins,y+ins,-1,1],[x+ins,y+sz-ins,1,-1],[x+sz-ins,y+sz-ins,-1,-1]].forEach(([cxp,cyp,dx,dy])=>{
+          bc.beginPath(); bc.moveTo(cxp, cyp+dy*bl); bc.lineTo(cxp, cyp); bc.lineTo(cxp+dx*bl, cyp); bc.stroke();
+        });
+      }
 
       BASES[p].forEach(([br,bcx])=>{
         const px=ox+bcx*cs, py=oy+br*cs;
-        bc.beginPath(); bc.arc(px,py,cs*0.68,0,Math.PI*2);
-        bc.fillStyle = th.colsLite[p]; bc.fill();
-        bc.lineWidth = 1.6;
-        bc.strokeStyle = th.cols[p];
-        bc.stroke();
-        bc.beginPath(); bc.arc(px,py,cs*0.5,0,Math.PI*2);
-        bc.fillStyle = th.yardBg; bc.fill();
-        bc.strokeStyle = 'rgba(0,0,0,.09)'; bc.lineWidth = 1; bc.stroke();
+        if(style==='marble'){
+          // Diamond pedestal ring for marble template
+          bc.save(); bc.translate(px,py); bc.rotate(Math.PI/4);
+          bc.fillStyle = th.colsLite[p]; bc.strokeStyle = yDark[p]; bc.lineWidth = 1.15;
+          bc.fillRect(-cs*0.5, -cs*0.5, cs, cs);
+          bc.strokeRect(-cs*0.5, -cs*0.5, cs, cs);
+          bc.restore();
+          bc.beginPath(); bc.arc(px,py,cs*0.44,0,Math.PI*2);
+          bc.fillStyle = th.yardBg; bc.fill();
+          bc.strokeStyle = 'rgba(0,0,0,.1)'; bc.lineWidth = 0.85; bc.stroke();
+        } else if(style==='wood'){
+          // Carved square-rounded wood socket
+          roundRect(bc, px-cs*0.62, py-cs*0.62, cs*1.24, cs*1.24, cs*0.36);
+          bc.fillStyle = th.colsLite[p]; bc.fill();
+          bc.lineWidth = 1.3; bc.strokeStyle = yDark[p]; bc.stroke();
+          bc.beginPath(); bc.arc(px,py,cs*0.46,0,Math.PI*2);
+          bc.fillStyle = 'rgba(58,32,14,.1)'; bc.fill();
+          bc.strokeStyle = 'rgba(58,32,14,.18)'; bc.lineWidth = 0.85; bc.stroke();
+        } else if(style==='ocean'){
+          // Concentric wave ripple socket
+          bc.beginPath(); bc.arc(px,py,cs*0.7,0,Math.PI*2);
+          bc.strokeStyle = 'rgba(18,86,112,.18)'; bc.lineWidth = 1; bc.stroke();
+          bc.beginPath(); bc.arc(px,py,cs*0.58,0,Math.PI*2);
+          bc.fillStyle = th.colsLite[p]; bc.fill();
+          bc.lineWidth = 1.15; bc.strokeStyle = yDark[p]; bc.stroke();
+          bc.beginPath(); bc.arc(px,py,cs*0.44,0,Math.PI*2);
+          bc.fillStyle = th.yardBg; bc.fill();
+        } else {
+          bc.beginPath(); bc.arc(px,py,cs*0.66,0,Math.PI*2);
+          bc.fillStyle = th.colsLite[p]; bc.fill();
+          bc.lineWidth = 1.2;
+          bc.strokeStyle = yDark[p];
+          bc.stroke();
+          bc.beginPath(); bc.arc(px,py,cs*0.48,0,Math.PI*2);
+          bc.fillStyle = th.yardBg; bc.fill();
+          bc.strokeStyle = 'rgba(0,0,0,.08)'; bc.lineWidth = 0.85; bc.stroke();
+        }
       });
 
       if(!seatActive(p)){
-        bc.fillStyle = 'rgba(0,0,0,.42)';
+        bc.fillStyle = 'rgba(0,0,0,.32)';
         bc.fillRect(x,y,sz,sz);
       }
     }
 
-    // 6. Center 4-Triangle Royal Finish Diamond + Crown
+    // 6. Center 4-Triangle Royal Finish Diamond + muted Crown
     const cx = ox+7.5*cs, cy = oy+7.5*cs;
     const x0 = ox+6*cs, y0 = oy+6*cs, x1 = ox+9*cs, y1 = oy+9*cs;
     const tris = [
@@ -1225,14 +1402,14 @@ HANDLERS.ludo = (root)=>{
     tris.forEach((pts,p)=>{
       bc.beginPath(); bc.moveTo(pts[0][0],pts[0][1]); bc.lineTo(pts[1][0],pts[1][1]); bc.lineTo(pts[2][0],pts[2][1]); bc.closePath();
       const tg = bc.createLinearGradient(pts[0][0],pts[0][1],cx,cy);
-      tg.addColorStop(0,th.cols[p]); tg.addColorStop(1,th.colsDark[p]);
+      tg.addColorStop(0,yCols[p]); tg.addColorStop(1,yDark[p]);
       bc.fillStyle=tg; bc.fill();
-      bc.strokeStyle='rgba(255,255,255,.72)'; bc.lineWidth=1.2; bc.stroke();
+      bc.strokeStyle='rgba(0,0,0,.16)'; bc.lineWidth=1; bc.stroke();
     });
     bc.beginPath(); bc.arc(cx,cy,cs*0.64,0,Math.PI*2);
     bc.fillStyle = th.crownBg; bc.fill();
-    bc.strokeStyle = '#fbbf24'; bc.lineWidth = 2; bc.stroke();
-    drawCrown(bc, cx, cy+cs*0.03, cs*0.38);
+    bc.strokeStyle = 'rgba(202,138,4,.65)'; bc.lineWidth = 1.6; bc.stroke();
+    drawCrown(bc, cx, cy+cs*0.03, cs*0.36);
 
     bc.restore();
     bc.restore();
@@ -1272,16 +1449,16 @@ HANDLERS.ludo = (root)=>{
     roundRect(ctx, pad, pad, inner, inner, 10);
     ctx.clip();
 
-    // Dynamic active-turn yard highlight border (crisp white)
+    // Dynamic active-turn yard highlight border (calm subtle accent, zero bright white glare)
     if(!st.done && seatActive(st.turn)){
       const yardPos = [[0,0],[0,9],[9,9],[9,0]];
       const [yr,yc] = yardPos[st.turn];
       const x = ox+yc*cs, y = oy+yr*cs, sz = 6*cs;
       ctx.save();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 3.2;
-      ctx.globalAlpha = 0.6 + Math.sin(now/190)*0.3;
-      ctx.strokeRect(x+1.6,y+1.6,sz-3.2,sz-3.2);
+      ctx.strokeStyle = (th.pawnCols || th.cols)[st.turn];
+      ctx.lineWidth = 2.6;
+      ctx.globalAlpha = 0.48 + Math.sin(now/190)*0.22;
+      ctx.strokeRect(x+1.3,y+1.3,sz-2.6,sz-2.6);
       ctx.restore();
     }
 
@@ -1345,7 +1522,7 @@ HANDLERS.ludo = (root)=>{
         ctx.save();
         ctx.beginPath();
         ctx.arc(dx, dy, cs*pulse, 0, Math.PI*2);
-        ctx.fillStyle = th.cols[st.turn];
+        ctx.fillStyle = (th.pawnCols || th.cols)[st.turn];
         ctx.globalAlpha = 0.68;
         ctx.fill();
         ctx.restore();
@@ -1570,13 +1747,59 @@ HANDLERS.ludo = (root)=>{
     } else renderLobby();
   }
 
-  function cycleTheme(){
-    const keys = Object.keys(THEMES);
-    cfg.theme = keys[(keys.indexOf(cfg.theme)+1)%keys.length];
+  function miniBoardHtml(t){
+    const y = t.yardCols || t.cols;
+    const p = t.pawnCols || t.cols;
+    const br = t.style==='ocean' ? '50%' : t.style==='marble' ? '2px' : t.style==='neon' ? '1px' : '3px';
+    return `<div class="rl-mini-board" style="background:${t.frameOuter};border-color:${t.trim}">
+      <div class="rl-mb-y" style="background:${y[0]};border-radius:${br}"><i style="background:${p[0]}"></i></div>
+      <div class="rl-mb-t" style="background:${t.cell}"></div>
+      <div class="rl-mb-y" style="background:${y[1]};border-radius:${br}"><i style="background:${p[1]}"></i></div>
+      <div class="rl-mb-t" style="background:${t.cell}"></div>
+      <div class="rl-mb-c" style="background:${t.crownBg};border:1px solid ${t.trim}"></div>
+      <div class="rl-mb-t" style="background:${t.cell}"></div>
+      <div class="rl-mb-y" style="background:${y[3]};border-radius:${br}"><i style="background:${p[3]}"></i></div>
+      <div class="rl-mb-t" style="background:${t.cell}"></div>
+      <div class="rl-mb-y" style="background:${y[2]};border-radius:${br}"><i style="background:${p[2]}"></i></div>
+    </div>`;
+  }
+
+  function applyTheme(k){
+    if(!THEMES[k]) return;
+    cfg.theme = k;
     lsSet('ludo_cfg', cfg);
-    rootWrap.setAttribute('data-theme', cfg.theme);
-    if(view==='game'){ syncArenaUi(); showToast(THEMES[cfg.theme].name, '#fbbf24'); }
+    rootWrap.setAttribute('data-theme', k);
+    boardCacheKey = '';
+    if(view==='game'){ syncArenaUi(); }
     else renderLobby();
+  }
+
+  function openThemePicker(){
+    sfx.tap();
+    const old = rootWrap.querySelector('.rl-th-picker');
+    if(old){ old.remove(); return; }
+    const bg = el('div',{class:'rl-th-picker'});
+    bg.addEventListener('click', (e)=>{ if(e.target===bg) bg.remove(); });
+    const sheet = el('div',{class:'rl-th-sheet'});
+    const hdr = el('div',{style:'display:flex;align-items:center;justify-content:space-between;gap:8px'},
+      `<b style="font-size:13px;color:#fef3c7;letter-spacing:.03em">🎨 Board Templates (6)</b>`);
+    const clsBtn = el('button',{class:'rl-icbtn',style:'width:30px;height:30px;font-size:13px',onclick:()=>bg.remove()},'✕');
+    hdr.appendChild(clsBtn);
+    sheet.appendChild(hdr);
+
+    const grid = el('div',{class:'rl-themes'});
+    Object.entries(THEMES).forEach(([k,t])=>{
+      const b = el('button',{class:`rl-th ${cfg.theme===k?'on':''}`,onclick:()=>{
+        sfx.tap();
+        applyTheme(k);
+        bg.remove();
+        showToast(t.name, t.trim);
+      }},`${miniBoardHtml(t)}<span>${t.name}</span><small>${t.desc||''}</small>`);
+      grid.appendChild(b);
+    });
+    sheet.appendChild(grid);
+    bg.appendChild(sheet);
+    rootWrap.appendChild(bg);
   }
 
   function renderArena(){
@@ -1589,7 +1812,7 @@ HANDLERS.ludo = (root)=>{
     tb.appendChild(el('button',{class:'rl-icbtn',title:'Lobby',onclick:()=>{clearTimers();saveMatch();renderLobby();}},'‹'));
     tb.appendChild(el('div',{class:'rl-midpill'},`👑 ${st.mode==='quick'?'QUICK':'CLASSIC'} · ${st.nPlayers}P`));
     tb.appendChild(el('button',{class:'rl-icbtn',id:'rlLayoutBtn',title:'Screen Layout',onclick:cycleLayout}, (LAYOUTS[cfg.layout]||LAYOUTS.classic).icon));
-    tb.appendChild(el('button',{class:'rl-icbtn',title:'Board Theme',onclick:cycleTheme},'🎨'));
+    tb.appendChild(el('button',{class:'rl-icbtn',title:'Board Templates',onclick:openThemePicker},'🎨'));
     const sndBtn = el('button',{class:'rl-icbtn',title:'Sound',onclick:()=>{
       soundOn=!soundOn; lsSet('ludo_snd',soundOn); sndBtn.textContent=soundOn?'🔊':'🔇';
     }}, soundOn?'🔊':'🔇');
@@ -1748,9 +1971,9 @@ HANDLERS.ludo = (root)=>{
     });
     lob.appendChild(pCnt);
 
-    // Player Slots (Fixed overflow, clean compact cards + Human/AI toggle)
+    // Player Seats (Fixed overflow, clean compact cards + Human/AI toggle)
     const seats = SEAT_SETS[cfg.nPlayers];
-    const pSlots = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Players</span><span>Tap 👤 / 🤖</span></div>`);
+    const pSlots = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Player Seats</span><span>Tap 👤 / 🤖</span></div>`);
     const slotGrid = el('div',{class:'rl-slots'});
     seats.forEach(p=>{
       const card = el('div',{class:'rl-slot',style:`--sc:${th.cols[p]}`});
@@ -1767,13 +1990,13 @@ HANDLERS.ludo = (root)=>{
     pSlots.appendChild(slotGrid);
     lob.appendChild(pSlots);
 
-    // Board Theme Picker
-    const pTh = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Board Theme</span></div>`);
+    // 6 Distinct Board Templates Picker (3×2 visual mini-board grid)
+    const pTh = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Board Template</span><span>6 Designs</span></div>`);
     const thGrid = el('div',{class:'rl-themes'});
     Object.entries(THEMES).forEach(([k,t])=>{
       const b = el('button',{class:`rl-th ${cfg.theme===k?'on':''}`,onclick:()=>{
-        sfx.tap(); cfg.theme=k; lsSet('ludo_cfg',cfg); renderLobby();
-      }},`<div class="rl-swatch" style="background:${t.swatch}"></div><span>${t.name}</span>`);
+        sfx.tap(); applyTheme(k);
+      }},`${miniBoardHtml(t)}<span>${t.name}</span><small>${t.desc||''}</small>`);
       thGrid.appendChild(b);
     });
     pTh.appendChild(thGrid);
