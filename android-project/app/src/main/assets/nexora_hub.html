@@ -84,44 +84,69 @@
   .rl-icbtn{width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(15,23,42,.58);backdrop-filter:blur(10px);color:#f8fafc;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
   .rl-icbtn:active{transform:scale(.91)}
   .rl-midpill{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(251,191,36,.32);backdrop-filter:blur(10px);font-size:12px;font-weight:800;letter-spacing:.03em;color:#fef3c7;white-space:nowrap;overflow:hidden}
-  .rl-arena{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:4px 6px 8px}
-  .rl-pods-row{display:flex;align-items:stretch;justify-content:space-between;gap:8px;padding:0 2px;flex-shrink:0}
-  .rl-pod{flex:1;max-width:49%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:18px;background:rgba(10,14,26,.68);border:1.5px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,box-shadow .2s,opacity .2s;position:relative}
+  .rl-arena{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:22px;padding:6px 10px 18px}
+  .rl-pods-row{display:flex;align-items:center;justify-content:space-between;width:min(100%,calc(100dvh - 205px),520px);margin:0 auto;padding:0 4px;flex-shrink:0}
+  .rl-pod{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;border-radius:19px;background:rgba(10,14,26,.55);border:2px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);transition:transform .2s,border-color .2s,box-shadow .2s,opacity .2s;position:relative}
   .rl-pod.right{flex-direction:row-reverse}
-  .rl-pod.inactive{opacity:.14;filter:grayscale(.85);pointer-events:none}
-  .rl-pod.active{transform:translateY(-1px);border-color:var(--pc);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 24px var(--pglow),0 8px 20px rgba(0,0,0,.45)}
-  .rl-av{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;flex-shrink:0;position:relative;border:2px solid rgba(255,255,255,.78);box-shadow:0 4px 12px rgba(0,0,0,.45)}
-  .rl-av .rl-ranktag{position:absolute;top:-6px;right:-6px;background:#fbbf24;color:#1e1300;font-size:9px;font-weight:900;padding:1px 5px;border-radius:6px;box-shadow:0 2px 5px rgba(0,0,0,.45)}
-  .rl-pips-wrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-  .rl-pips{display:flex;gap:5px;align-items:center;justify-content:center}
-  .rl-pip{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);transition:all .25s ease}
-  .rl-pip.done{background:var(--pc);box-shadow:0 0 9px var(--pc),inset 0 1px 2px rgba(255,255,255,.65);border-color:#fff;transform:scale(1.08)}
-  .rl-mode-chip{font-size:10px;opacity:.7;line-height:1;letter-spacing:.02em}
+  .rl-pod.inactive{visibility:hidden;pointer-events:none}
+  .rl-pod.active{transform:translateY(-2px);border-color:var(--pc);background:rgba(10,14,26,.82);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 26px var(--pglow),0 10px 24px rgba(0,0,0,.5)}
+  .rl-ranktag{position:absolute;top:-7px;right:-7px;background:#fbbf24;color:#1e1300;font-size:10px;font-weight:900;padding:1px 6px;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.5);z-index:3}
+  .rl-mini-streak{display:flex;flex-direction:column;gap:4px;align-items:center;padding:0 2px}
+  .rl-mini-streak i{width:6px;height:6px;border-radius:50%;background:var(--pc);box-shadow:0 0 8px var(--pglow);display:block}
   /* True 3D tumbling dice cube */
-  .rl-die-btn{width:48px;height:48px;border-radius:14px;border:none;padding:0;background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;perspective:380px;-webkit-tap-highlight-color:transparent}
+  .rl-die-btn{width:54px;height:54px;border-radius:15px;border:none;padding:0;background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;perspective:420px;-webkit-tap-highlight-color:transparent}
   .rl-die-btn:disabled{cursor:default}
-  .rl-die-btn.ready::before{content:"";position:absolute;inset:-4px;border-radius:16px;border:2px solid #fde047;box-shadow:0 0 12px rgba(253,224,71,.45);animation:rlPulseRing 1s ease-in-out infinite;pointer-events:none}
-  .rl-die-shadow{position:absolute;bottom:0;left:50%;width:32px;height:9px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 72%);transition:transform .25s ease,opacity .25s ease;pointer-events:none}
-  .rl-die-toss{width:40px;height:40px;position:relative;transform-style:preserve-3d;display:flex;align-items:center;justify-content:center}
+  .rl-die-btn.ready::before{content:"";position:absolute;inset:-5px;border-radius:18px;border:2.5px solid var(--pc);box-shadow:0 0 16px var(--pglow);animation:rlPulseRing 1s ease-in-out infinite;pointer-events:none}
+  .rl-die-shadow{position:absolute;bottom:1px;left:50%;width:36px;height:10px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.58),transparent 72%);transition:transform .25s ease,opacity .25s ease;pointer-events:none}
+  .rl-die-toss{width:44px;height:44px;position:relative;transform-style:preserve-3d;display:flex;align-items:center;justify-content:center}
   .rl-die-toss.tossing{animation:rlDieToss .66s cubic-bezier(.22,.8,.36,1) both}
-  .rl-cube{width:40px;height:40px;position:relative;transform-style:preserve-3d;will-change:transform}
-  .rl-face{position:absolute;inset:0;width:40px;height:40px;border-radius:9px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:5px;gap:1.5px;align-items:center;justify-items:center;
+  .rl-cube{width:44px;height:44px;position:relative;transform-style:preserve-3d;will-change:transform}
+  .rl-face{position:absolute;inset:0;width:44px;height:44px;border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:6px;gap:1.5px;align-items:center;justify-items:center;
     background:linear-gradient(145deg,#ffffff 0%,#f1f5f9 58%,#cbd5e1 100%);
-    border:1.5px solid rgba(255,255,255,.92);
+    border:1.5px solid rgba(255,255,255,.94);
     box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -3px 5px rgba(15,23,42,.24);
     backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  .rl-face.f1{transform:rotateY(0deg) translateZ(20px)}
-  .rl-face.f6{transform:rotateY(180deg) translateZ(20px)}
-  .rl-face.f3{transform:rotateY(90deg) translateZ(20px)}
-  .rl-face.f4{transform:rotateY(-90deg) translateZ(20px)}
-  .rl-face.f5{transform:rotateX(90deg) translateZ(20px)}
-  .rl-face.f2{transform:rotateX(-90deg) translateZ(20px)}
-  .rl-dot{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#475569,#0f172a);box-shadow:inset 0 1px 1.5px rgba(0,0,0,.6)}
-  .rl-dot.one{width:10.5px;height:10.5px;background:radial-gradient(circle at 35% 30%,#fb7185,#dc2626)}
+  .rl-face.f1{transform:rotateY(0deg) translateZ(22px)}
+  .rl-face.f6{transform:rotateY(180deg) translateZ(22px)}
+  .rl-face.f3{transform:rotateY(90deg) translateZ(22px)}
+  .rl-face.f4{transform:rotateY(-90deg) translateZ(22px)}
+  .rl-face.f5{transform:rotateX(90deg) translateZ(22px)}
+  .rl-face.f2{transform:rotateX(-90deg) translateZ(22px)}
+  .rl-dot{width:7.5px;height:7.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#475569,#0f172a);box-shadow:inset 0 1px 1.5px rgba(0,0,0,.6)}
+  .rl-dot.one{width:11.5px;height:11.5px;background:radial-gradient(circle at 35% 30%,#fb7185,#dc2626)}
   .rl-dot.six{background:radial-gradient(circle at 35% 30%,#22c55e,#15803d)}
-  .rl-board-shell{position:relative;width:min(100%,calc(100dvh - 235px),520px);margin:0 auto;aspect-ratio:1/1;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .rl-board-shell{position:relative;width:min(100%,calc(100dvh - 205px),520px);margin:0 auto;aspect-ratio:1/1;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:width .22s ease}
   .rl-board-shell.shake{animation:rlShake .34s ease}
-  canvas.rl-canvas{width:100%;height:100%;display:block;border-radius:16px;touch-action:none;box-shadow:0 18px 42px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.12)}
+  canvas.rl-canvas{width:100%;height:100%;display:block;border-radius:16px;touch-action:none;box-shadow:0 18px 42px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.12);transition:border-radius .2s,box-shadow .25s}
+  /* Screen Layout Mode 2: Max XL (edge-to-edge extra-large board) */
+  .rl-root[data-layout="max"] .rl-topbar{padding:4px 6px 2px;gap:5px}
+  .rl-root[data-layout="max"] .rl-icbtn{width:32px;height:32px;font-size:14px;border-radius:10px}
+  .rl-root[data-layout="max"] .rl-midpill{height:32px;font-size:11px;padding:0 10px}
+  .rl-root[data-layout="max"] .rl-arena{gap:8px;padding:2px 2px 6px}
+  .rl-root[data-layout="max"] .rl-pods-row{width:min(100vw - 4px,calc(100dvh - 178px),640px);padding:0 4px}
+  .rl-root[data-layout="max"] .rl-pod{padding:4px;border-radius:15px}
+  .rl-root[data-layout="max"] .rl-die-btn{width:46px;height:46px}
+  .rl-root[data-layout="max"] .rl-die-toss,.rl-root[data-layout="max"] .rl-cube,.rl-root[data-layout="max"] .rl-face{width:38px;height:38px}
+  .rl-root[data-layout="max"] .rl-face{padding:4.5px;border-radius:8px}
+  .rl-root[data-layout="max"] .rl-face.f1{transform:rotateY(0deg) translateZ(19px)}
+  .rl-root[data-layout="max"] .rl-face.f6{transform:rotateY(180deg) translateZ(19px)}
+  .rl-root[data-layout="max"] .rl-face.f3{transform:rotateY(90deg) translateZ(19px)}
+  .rl-root[data-layout="max"] .rl-face.f4{transform:rotateY(-90deg) translateZ(19px)}
+  .rl-root[data-layout="max"] .rl-face.f5{transform:rotateX(90deg) translateZ(19px)}
+  .rl-root[data-layout="max"] .rl-face.f2{transform:rotateX(-90deg) translateZ(19px)}
+  .rl-root[data-layout="max"] .rl-board-shell{width:min(100vw - 4px,calc(100dvh - 178px),640px)}
+  .rl-root[data-layout="max"] canvas.rl-canvas{border-radius:11px;box-shadow:0 10px 28px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16)}
+  /* Screen Layout Mode 3: Unique (Royal Aura + orbital circular dice pods) */
+  .rl-root[data-layout="unique"]::before{content:"";position:absolute;inset:0;background:radial-gradient(85% 48% at 50% 50%,var(--turn-aura,rgba(251,191,36,.2)),transparent 72%);pointer-events:none;z-index:0;transition:background .35s ease}
+  .rl-root[data-layout="unique"] .rl-topbar,.rl-root[data-layout="unique"] .rl-arena{position:relative;z-index:1}
+  .rl-root[data-layout="unique"] .rl-arena{gap:18px;padding:6px 10px 16px}
+  .rl-root[data-layout="unique"] .rl-pods-row{width:min(100%,calc(100dvh - 208px),530px);padding:0 10px}
+  .rl-root[data-layout="unique"] .rl-pod{border-radius:999px;padding:7px;background:conic-gradient(var(--pc) var(--pct,0%),rgba(255,255,255,.14) 0);border:none;box-shadow:0 10px 26px rgba(0,0,0,.52)}
+  .rl-root[data-layout="unique"] .rl-pod-inner{display:flex;align-items:center;justify-content:center;gap:4px;background:rgba(9,13,24,.9);border-radius:999px;padding:5px}
+  .rl-root[data-layout="unique"] .rl-pod.active{transform:scale(1.06);box-shadow:0 0 30px var(--pglow),0 12px 28px rgba(0,0,0,.62)}
+  .rl-root[data-layout="unique"] .rl-die-btn.ready::before{border-radius:999px;inset:-8px;border-color:var(--pc);box-shadow:0 0 18px var(--pglow)}
+  .rl-root[data-layout="unique"] .rl-board-shell{width:min(100%,calc(100dvh - 208px),530px)}
+  .rl-root[data-layout="unique"] canvas.rl-canvas{border-radius:22px;box-shadow:0 0 0 2px rgba(251,191,36,.42),0 0 36px var(--turn-aura,rgba(251,191,36,.22)),0 22px 52px rgba(0,0,0,.72)}
   .rl-toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);padding:9px 18px;border-radius:999px;font-size:14px;font-weight:900;letter-spacing:.03em;color:#fff;background:rgba(9,13,24,.9);border:2px solid #fde047;box-shadow:0 10px 28px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;z-index:8;white-space:nowrap}
   .rl-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
   .rl-status-bar{margin:0 4px;padding:8px 12px;border-radius:18px;background:rgba(10,14,26,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
@@ -467,17 +492,36 @@ HANDLERS.ludo = (root)=>{
     }catch{}
     return Math.random();
   }
-  function fairDieRoll(){
-    try{
-      if(window.crypto && window.crypto.getRandomValues){
-        const buf = new Uint32Array(1);
-        const limit = 4294967292; // largest multiple of 6 <= 2^32 (exact uniform 1/6!)
-        let x;
-        do { window.crypto.getRandomValues(buf); x = buf[0]; } while(x >= limit);
-        return 1 + (x % 6);
-      }
-    }catch{}
-    return 1 + Math.floor(Math.random()*6);
+  // Weighted draw using cryptographic uniform RNG (identical weights for EVERY player & color!)
+  function weightedDie(weights){
+    let total = 0;
+    for(let i=0;i<6;i++) total += weights[i];
+    let r = fairRand01() * total;
+    for(let i=0;i<6;i++){
+      r -= weights[i];
+      if(r < 0) return i + 1;
+    }
+    return 6;
+  }
+  // Balanced Fast-Fun Dice: small rolls (1-3) stay active (~37%) while brisk pace (4-6) moves matches smoothly for ALL players equally!
+  const FAST_FAIR_WEIGHTS = [11, 12, 14, 18, 21, 24]; // avg ≈ 3.98 (vs sluggish 3.50)
+  const UNIFORM_WEIGHTS   = [1, 1, 1, 1, 1, 1];
+  const UNSTUCK_1_WEIGHTS = [13, 13, 13, 13, 14, 34]; // 1 missed turn trapped at home (34% six)
+  const UNSTUCK_2_WEIGHTS = [7, 7, 8, 8, 8, 62];      // 2 missed turns trapped at home (62% six)
+  function fairDieRoll(p){
+    if(p == null || !st) return weightedDie(UNIFORM_WEIGHTS);
+    // If already on a 2-six streak, keep strictly uniform so triple-six penalty stays rare & fair
+    if((st.sixStreak || 0) >= 2) return weightedDie(UNIFORM_WEIGHTS);
+    // Symmetric progressive anti-stuck: applies identically to Red, Green, Yellow, Blue, Human & AI
+    const onBoard = st.pos[p].some(v => v >= 0 && v < 56);
+    const inBase = st.pos[p].some(v => v === -1);
+    const dry = (st.dryBaseRolls && st.dryBaseRolls[p]) || 0;
+    if(!onBoard && inBase){
+      if(dry >= 3) return 6; // Never leave ANY player trapped inside base watching others race ahead!
+      if(dry === 2) return weightedDie(UNSTUCK_2_WEIGHTS);
+      if(dry === 1) return weightedDie(UNSTUCK_1_WEIGHTS);
+    }
+    return weightedDie(FAST_FAIR_WEIGHTS);
   }
   // Exact 3D cube face orientations (opposite faces sum to 7: 1↔6, 2↔5, 3↔4)
   const CUBE_ROT = {
@@ -495,9 +539,14 @@ HANDLERS.ludo = (root)=>{
 
   // Game Config & State
   let cfg = Object.assign({
-    theme:'ivory', nPlayers:4, mode:'classic', matchType:'friends',
+    theme:'ivory', layout:'classic', nPlayers:4, mode:'classic', matchType:'friends',
     names:[...DEFAULT_NAMES], isBot:[false,true,true,true]
   }, lsGet('ludo_cfg', {}));
+  const LAYOUTS = {
+    classic:{name:'Classic', icon:'⊞', desc:'Balanced'},
+    max:{name:'Max XL', icon:'⛶', desc:'Extra big'},
+    unique:{name:'Aura', icon:'✦', desc:'Orbital UI'}
+  };
   let view = 'lobby'; // 'lobby' | 'game'
   let st = null;
   let timers = [];
@@ -538,6 +587,7 @@ HANDLERS.ludo = (root)=>{
       seats, nPlayers:c.nPlayers, mode:c.mode, tp,
       names:[...c.names], isBot:[...c.isBot],
       pos, turn:seats[0], dice:initDie, rolled:false, sixStreak:0,
+      dryBaseRolls:[0,0,0,0],
       rankings:[], stats:Array.from({length:4},()=>({cuts:0,sixes:0,moves:0,rolls:0,rollSum:0})),
       done:false, lastMsg:'Roll'
     };
@@ -595,7 +645,7 @@ HANDLERS.ludo = (root)=>{
     saveMatch();
     syncArenaUi();
     if(st.isBot[st.turn] && !st.done){
-      later(()=>doRoll(true), 560);
+      later(()=>doRoll(true), 360);
     }
   }
 
@@ -619,6 +669,7 @@ HANDLERS.ludo = (root)=>{
         color, shape:i%3===0?'sq':'cir'
       });
     }
+    if(particles.length > 140) particles.splice(0, particles.length - 140);
   }
   function spawnConfetti(count=90){
     const pal=['#fbbf24','#f43f5e','#22c55e','#3b82f6','#a855f7','#ffffff'];
@@ -630,6 +681,7 @@ HANDLERS.ludo = (root)=>{
         color:pal[i%pal.length], shape:'conf', rot:fairRand01()*6, vr:(fairRand01()-0.5)*0.25
       });
     }
+    if(particles.length > 140) particles.splice(0, particles.length - 140);
   }
   function spawnPopup(gx, gy, text, color='#fde047'){
     popups.push({x:gx, y:gy, text, color, life:1, decay:0.017});
@@ -701,7 +753,7 @@ HANDLERS.ludo = (root)=>{
     buzz(22);
 
     const p = st.turn;
-    const val = fairDieRoll();
+    const val = fairDieRoll(p);
     // Compute exact realistic multi-axis 3D spin ending squarely on `val`
     const target = CUBE_ROT[val] || [0,0];
     const cur = cubeAngles[p];
@@ -750,22 +802,29 @@ HANDLERS.ludo = (root)=>{
       } else {
         st.sixStreak = 0;
       }
+      // Track symmetric dry rolls when trapped in base (zero pawns on track)
+      if(!st.dryBaseRolls) st.dryBaseRolls = [0,0,0,0];
+      const hasTrackPawn = st.pos[p].some(v => v >= 0 && v < 56);
+      const hasBasePawn = st.pos[p].some(v => v === -1);
+      if(!hasTrackPawn && hasBasePawn && val !== 6){
+        st.dryBaseRolls[p] = (st.dryBaseRolls[p] || 0) + 1;
+      } else {
+        st.dryBaseRolls[p] = 0;
+      }
       sfx.land(val);
       if(val===6){
         const bc = BASES[p][0];
-        spawnPopup(bc[1], bc[0], '6!', '#fde047');
-        spawnBurst(bc[1], bc[0], '#fde047', 14, 1.8);
+        spawnBurst(bc[1], bc[0], themeObj().cols[p], 12, 1.6);
       }
       syncArenaUi();
 
-      // Authentic 3 consecutive sixes penalty
+      // Authentic 3 consecutive sixes penalty (sound + turn skip, no text spam)
       if(st.sixStreak >= 3){
         sfx.foul();
-        showToast('3 Sixes!', '#f43f5e');
         st.lastMsg = '3×6';
         st.sixStreak = 0;
         syncArenaUi();
-        later(()=>nextTurn(false), 950);
+        later(()=>nextTurn(false), 700);
         return;
       }
 
@@ -773,18 +832,17 @@ HANDLERS.ludo = (root)=>{
       if(!movable.length){
         st.lastMsg = 'No move';
         syncArenaUi();
-        later(()=>nextTurn(false), 680);
+        later(()=>nextTurn(false), 540);
         return;
       }
       if(st.isBot[st.turn]){
         const chosen = pickAiMove(st.turn, movable);
-        later(()=>executeMove(st.turn, chosen, true), 460);
+        later(()=>executeMove(st.turn, chosen, true), 320);
       } else if(movable.length===1){
         // Auto-move single legal pawn for silky-fast flow!
-        later(()=>executeMove(st.turn, movable[0], false), 340);
+        later(()=>executeMove(st.turn, movable[0], false), 260);
       } else {
         st.lastMsg = 'Tap pawn';
-        if(val===6) showToast('6! Bonus', '#fbbf24');
         syncArenaUi();
       }
     }, 670);
@@ -816,7 +874,7 @@ HANDLERS.ludo = (root)=>{
     }
 
     const hops = Math.max(1, path.length-1);
-    const hopMs = oldPos===-1 ? 220 : 115;
+    const hopMs = oldPos===-1 ? 185 : 95;
     const animObj = { p, ti, path, startT:performance.now(), hopMs, hops, lastStep:0 };
     anims.push(animObj);
 
@@ -831,35 +889,34 @@ HANDLERS.ludo = (root)=>{
         sfx.home();
         if(landed){
           spawnBurst(landed[1]+0.5, landed[0]+0.5, themeObj().cols[p], 32, 2.9);
-          spawnRipple(landed[1], landed[0], '#fde047', 2.2);
-          spawnPopup(landed[1], landed[0]-0.2, 'HOME!', '#4ade80');
+          spawnRipple(landed[1], landed[0], themeObj().cols[p], 1.2);
         }
         spawnConfetti(48);
-        showToast('HOME! Bonus', '#22c55e');
       } else if(targetPos<51){
         const gIdx = (START[p]+targetPos)%52;
         if(SAFE.has(gIdx) && oldPos!==-1 && landed){
           sfx.safe();
-          spawnRipple(landed[1]+0.5, landed[0]+0.5, '#fde047', 1.4);
-          spawnPopup(landed[1]+0.5, landed[0], 'SAFE ★', '#fde047');
+          spawnRipple(landed[1]+0.5, landed[0]+0.5, themeObj().cols[p], 0.9);
         }
         if(!SAFE.has(gIdx)){
           for(const op of st.seats) if(op!==p){
             for(let ot=0;ot<4;ot++){
               const ov = st.pos[op][ot];
               if(ov>=0 && ov<51 && (START[op]+ov)%52===gIdx){
-                // Capture! Fly opponent pawn back to base with explosion
+                // Capture! Dramatic impact explosion & send opponent pawn flying home
                 captured = true; bonus = true;
                 st.stats[p].cuts++;
                 const fromC = TRACK[gIdx];
                 const toC = BASES[op][ot];
                 st.pos[op][ot] = -1;
-                const flyAnim = { p:op, ti:ot, path:[{x:fromC[1]+0.5,y:fromC[0]+0.5},{x:toC[1],y:toC[0]}], startT:performance.now(), hopMs:360, hops:1, lastStep:0, captured:true };
+                const flyAnim = { p:op, ti:ot, path:[{x:fromC[1]+0.5,y:fromC[0]+0.5},{x:toC[1],y:toC[0]}], startT:performance.now(), hopMs:420, hops:1, lastStep:0, captured:true };
                 anims.push(flyAnim);
-                later(()=>{ anims = anims.filter(a=>a!==flyAnim); }, 380);
-                spawnBurst(fromC[1]+0.5, fromC[0]+0.5, themeObj().cols[op], 28, 2.8);
-                spawnRipple(fromC[1]+0.5, fromC[0]+0.5, '#fb7185', 2.0);
-                spawnPopup(fromC[1]+0.5, fromC[0], 'CUT!', '#fb7185');
+                later(()=>{ anims = anims.filter(a=>a!==flyAnim); }, 440);
+                // Dual-color shatter burst (victim + attacker!)
+                spawnBurst(fromC[1]+0.5, fromC[0]+0.5, themeObj().cols[op], 34, 3.4);
+                spawnBurst(fromC[1]+0.5, fromC[0]+0.5, themeObj().cols[p], 18, 2.6);
+                spawnRipple(fromC[1]+0.5, fromC[0]+0.5, themeObj().cols[op], 1.6);
+                spawnPopup(fromC[1]+0.5, fromC[0], '⚔ CUT!', '#ffffff');
                 const shell = rootWrap.querySelector('.rl-board-shell');
                 if(shell){ shell.classList.remove('shake'); void shell.offsetWidth; shell.classList.add('shake'); }
               }
@@ -867,7 +924,8 @@ HANDLERS.ludo = (root)=>{
           }
           if(captured){
             sfx.cut();
-            showToast('CUT! +1 Roll', '#fb7185');
+            buzz([55, 35, 90]);
+            showToast('⚔️ GOTI CUT!', themeObj().cols[p]);
           }
         }
       }
@@ -900,8 +958,6 @@ HANDLERS.ludo = (root)=>{
       if(step > animObj.lastStep){
         animObj.lastStep = step;
         sfx.hop(step);
-        const pt = path[Math.min(step, path.length-1)];
-        if(pt) spawnRipple(pt.x, pt.y, themeObj().cols[p], 0.95);
       }
       if(elapsed >= hops*hopMs + 35) checkFinish();
       else later(tickHop, 30);
@@ -970,20 +1026,27 @@ HANDLERS.ludo = (root)=>{
     const baseCol = th.cols[p], darkCol = th.colsDark[p];
     const bounce = movable ? Math.abs(Math.sin(now/180))*r*0.38 : 0;
 
-    // Movable golden selection halo
+    // Movable selection halo matched to the pawn's OWN color (zero confusion with Yellow!)
     if(movable){
-      const pulse = 1 + Math.sin(now/160)*0.14;
+      const pulse = 1 + Math.sin(now/160)*0.12;
       c.save();
       c.beginPath();
       c.arc(x, y, r*1.32*pulse, 0, Math.PI*2);
       c.fillStyle = th.glows[p];
       c.globalAlpha = 0.28 + Math.sin(now/160)*0.12;
       c.fill();
-      c.globalAlpha = 0.95;
-      c.strokeStyle = '#fde047';
-      c.lineWidth = Math.max(1.8, r*0.18);
-      c.setLineDash([r*0.42, r*0.3]);
+      c.globalAlpha = 0.96;
+      c.strokeStyle = baseCol;
+      c.lineWidth = Math.max(2.2, r*0.2);
+      c.setLineDash([r*0.44, r*0.28]);
       c.lineDashOffset = -now/45;
+      c.stroke();
+      // Subtle crisp outer white rim for instant visibility on matching home yards
+      c.beginPath();
+      c.arc(x, y, r*1.32*pulse + Math.max(1.2, r*0.1), 0, Math.PI*2);
+      c.strokeStyle = 'rgba(255,255,255,.88)';
+      c.lineWidth = Math.max(1.1, r*0.09);
+      c.setLineDash([]);
       c.stroke();
       c.restore();
     }
@@ -1015,7 +1078,7 @@ HANDLERS.ludo = (root)=>{
     c.fillStyle = grad;
     c.fill();
     c.lineWidth = Math.max(1.4, r*0.15);
-    c.strokeStyle = movable ? '#fef08a' : '#ffffff';
+    c.strokeStyle = movable ? '#ffffff' : '#ffffff';
     c.stroke();
 
     // Top inner jewel circle
@@ -1034,8 +1097,8 @@ HANDLERS.ludo = (root)=>{
     // Stack count pill when multiple pawns share a tile
     if(badgeCnt && badgeCnt > 1){
       c.fillStyle = '#0f172a';
-      c.strokeStyle = '#fde047';
-      c.lineWidth = 1.4;
+      c.strokeStyle = baseCol;
+      c.lineWidth = 1.6;
       c.beginPath(); c.arc(x+r*0.58, headY-r*0.48, r*0.42, 0, Math.PI*2);
       c.fill(); c.stroke();
       c.fillStyle = '#fff'; c.font = `900 ${Math.max(8,Math.round(r*0.58))}px system-ui`;
@@ -1045,10 +1108,140 @@ HANDLERS.ludo = (root)=>{
     c.restore();
   }
 
+  // Offscreen static board cache for zero-lag 60fps mobile Canvas rendering
+  let boardCacheCanvas = null;
+  let boardCacheKey = '';
+
+  function buildStaticBoardCache(cssSize, dpr, th, pad, inner, cs){
+    if(!boardCacheCanvas) boardCacheCanvas = document.createElement('canvas');
+    const pw = Math.round(cssSize*dpr);
+    boardCacheCanvas.width = pw;
+    boardCacheCanvas.height = pw;
+    const bc = boardCacheCanvas.getContext('2d');
+    bc.save();
+    bc.scale(dpr, dpr);
+
+    // 1. Luxury chamfered wood/brass outer frame
+    const fg = bc.createLinearGradient(0,0,cssSize,cssSize);
+    fg.addColorStop(0, th.trim);
+    fg.addColorStop(0.5, th.frameOuter);
+    fg.addColorStop(1, th.frameInner);
+    roundRect(bc, 0, 0, cssSize, cssSize, 16);
+    bc.fillStyle = fg; bc.fill();
+
+    // Inner board surface
+    bc.save();
+    roundRect(bc, pad, pad, inner, inner, 10);
+    bc.fillStyle = th.boardBg; bc.fill();
+    bc.clip();
+
+    const ox = pad, oy = pad;
+
+    // 2. Track grid tiles (all white/obsidian crisp squares)
+    for(let r=0;r<15;r++) for(let c=0;c<15;c++){
+      if((r<6&&c<6)||(r<6&&c>8)||(r>8&&c>8)||(r>8&&c<6)||(r>=6&&r<=8&&c>=6&&c<=8)) continue;
+      bc.fillStyle = th.cell;
+      bc.fillRect(ox+c*cs, oy+r*cs, cs, cs);
+      bc.strokeStyle = th.cellStroke;
+      bc.lineWidth = 0.85;
+      bc.strokeRect(ox+c*cs+0.4, oy+r*cs+0.4, cs-0.8, cs-0.8);
+    }
+
+    // 3. Colored Home Lanes + arrows
+    for(let p=0;p<4;p++){
+      HOME_LANE[p].forEach(([r,c])=>{
+        bc.fillStyle = th.cols[p];
+        bc.fillRect(ox+c*cs, oy+r*cs, cs, cs);
+        bc.strokeStyle = 'rgba(255,255,255,.45)';
+        bc.lineWidth = 0.9;
+        bc.strokeRect(ox+c*cs+0.5, oy+r*cs+0.5, cs-1, cs-1);
+        drawArrow(bc, ox+(c+0.5)*cs, oy+(r+0.5)*cs, p, cs*0.28, 'rgba(255,255,255,.45)');
+      });
+      const [sr,sc] = TRACK[START[p]];
+      bc.fillStyle = th.cols[p];
+      bc.fillRect(ox+sc*cs, oy+sr*cs, cs, cs);
+      bc.strokeStyle = 'rgba(255,255,255,.65)';
+      bc.lineWidth = 1;
+      bc.strokeRect(ox+sc*cs+0.5, oy+sr*cs+0.5, cs-1, cs-1);
+      drawArrow(bc, ox+(sc+0.5)*cs, oy+(sr+0.5)*cs, p, cs*0.33, '#ffffff');
+    }
+    [[7,0,0],[0,7,1],[7,14,2],[14,7,3]].forEach(([r,c,p])=>{
+      drawArrow(bc, ox+(c+0.5)*cs, oy+(r+0.5)*cs, p, cs*0.34, th.cols[p]);
+    });
+
+    // 4. Crisp 5-point Star Safe Zones
+    STAR_ONLY.forEach(idx=>{
+      const [r,c] = TRACK[idx];
+      const cx=ox+(c+0.5)*cs, cy=oy+(r+0.5)*cs;
+      bc.fillStyle = th.starHalo;
+      bc.beginPath(); bc.arc(cx,cy,cs*0.42,0,Math.PI*2); bc.fill();
+      drawStar(bc, cx, cy, cs*0.34, cs*0.15, th.star, '#ffffff');
+    });
+
+    // 5. Four Royal Home Yards (TL Red, TR Green, BR Yellow, BL Blue)
+    const yardPos = [[0,0],[0,9],[9,9],[9,0]];
+    for(let p=0;p<4;p++){
+      const [yr,yc] = yardPos[p];
+      const x = ox+yc*cs, y = oy+yr*cs, sz = 6*cs;
+      const yg = bc.createLinearGradient(x,y,x+sz,y+sz);
+      yg.addColorStop(0, th.cols[p]);
+      yg.addColorStop(1, th.colsDark[p]);
+      bc.fillStyle = yg;
+      bc.fillRect(x,y,sz,sz);
+
+      const ins = sz*0.15;
+      roundRect(bc, x+ins, y+ins, sz-ins*2, sz-ins*2, cs*0.65);
+      bc.fillStyle = th.yardBg;
+      bc.fill();
+      bc.lineWidth = 2; bc.strokeStyle = 'rgba(255,255,255,.55)'; bc.stroke();
+
+      BASES[p].forEach(([br,bcx])=>{
+        const px=ox+bcx*cs, py=oy+br*cs;
+        bc.beginPath(); bc.arc(px,py,cs*0.68,0,Math.PI*2);
+        bc.fillStyle = th.colsLite[p]; bc.fill();
+        bc.lineWidth = 1.6;
+        bc.strokeStyle = th.cols[p];
+        bc.stroke();
+        bc.beginPath(); bc.arc(px,py,cs*0.5,0,Math.PI*2);
+        bc.fillStyle = th.yardBg; bc.fill();
+        bc.strokeStyle = 'rgba(0,0,0,.09)'; bc.lineWidth = 1; bc.stroke();
+      });
+
+      if(!seatActive(p)){
+        bc.fillStyle = 'rgba(0,0,0,.42)';
+        bc.fillRect(x,y,sz,sz);
+      }
+    }
+
+    // 6. Center 4-Triangle Royal Finish Diamond + Crown
+    const cx = ox+7.5*cs, cy = oy+7.5*cs;
+    const x0 = ox+6*cs, y0 = oy+6*cs, x1 = ox+9*cs, y1 = oy+9*cs;
+    const tris = [
+      [[x0,y0],[x0,y1],[cx,cy]],
+      [[x0,y0],[x1,y0],[cx,cy]],
+      [[x1,y0],[x1,y1],[cx,cy]],
+      [[x0,y1],[x1,y1],[cx,cy]]
+    ];
+    tris.forEach((pts,p)=>{
+      bc.beginPath(); bc.moveTo(pts[0][0],pts[0][1]); bc.lineTo(pts[1][0],pts[1][1]); bc.lineTo(pts[2][0],pts[2][1]); bc.closePath();
+      const tg = bc.createLinearGradient(pts[0][0],pts[0][1],cx,cy);
+      tg.addColorStop(0,th.cols[p]); tg.addColorStop(1,th.colsDark[p]);
+      bc.fillStyle=tg; bc.fill();
+      bc.strokeStyle='rgba(255,255,255,.72)'; bc.lineWidth=1.2; bc.stroke();
+    });
+    bc.beginPath(); bc.arc(cx,cy,cs*0.64,0,Math.PI*2);
+    bc.fillStyle = th.crownBg; bc.fill();
+    bc.strokeStyle = '#fbbf24'; bc.lineWidth = 2; bc.stroke();
+    drawCrown(bc, cx, cy+cs*0.03, cs*0.38);
+
+    bc.restore();
+    bc.restore();
+  }
+
   function renderBoard(now){
     if(!canvas || !ctx || !st) return;
     const th = themeObj();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
     const rect = canvas.getBoundingClientRect();
     const cssSize = Math.max(240, Math.floor(Math.min(rect.width, rect.height)));
     if(canvas.width !== Math.round(cssSize*dpr) || canvas.height !== Math.round(cssSize*dpr)){
@@ -1059,140 +1252,38 @@ HANDLERS.ludo = (root)=>{
     const pad = Math.round(cssSize * 0.022);
     const inner = cssSize - pad*2;
     cellPx = inner / 15;
+    const ox = pad, oy = pad, cs = cellPx;
+
+    // Rebuild static board layer only when theme, board size, DPR, or player seats change
+    const key = `${cfg.theme}|${cssSize}|${dpr}|${st.seats.join(',')}`;
+    if(boardCacheKey !== key || !boardCacheCanvas){
+      buildStaticBoardCache(cssSize, dpr, th, pad, inner, cs);
+      boardCacheKey = key;
+    }
+
+    // Single fast GPU blit of the cached static board!
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(boardCacheCanvas, 0, 0);
 
     ctx.save();
     ctx.scale(dpr, dpr);
-
-    // 1. Luxury chamfered wood/brass outer frame
-    const fg = ctx.createLinearGradient(0,0,cssSize,cssSize);
-    fg.addColorStop(0, th.trim);
-    fg.addColorStop(0.5, th.frameOuter);
-    fg.addColorStop(1, th.frameInner);
-    roundRect(ctx, 0, 0, cssSize, cssSize, 16);
-    ctx.fillStyle = fg; ctx.fill();
-
-    // Inner board surface
     ctx.save();
     roundRect(ctx, pad, pad, inner, inner, 10);
-    ctx.fillStyle = th.boardBg; ctx.fill();
     ctx.clip();
 
-    const ox = pad, oy = pad, cs = cellPx;
-
-    // 2. Track grid tiles (all white/obsidian crisp squares)
-    for(let r=0;r<15;r++) for(let c=0;c<15;c++){
-      if((r<6&&c<6)||(r<6&&c>8)||(r>8&&c>8)||(r>8&&c<6)||(r>=6&&r<=8&&c>=6&&c<=8)) continue;
-      ctx.fillStyle = th.cell;
-      ctx.fillRect(ox+c*cs, oy+r*cs, cs, cs);
-      ctx.strokeStyle = th.cellStroke;
-      ctx.lineWidth = 0.85;
-      ctx.strokeRect(ox+c*cs+0.4, oy+r*cs+0.4, cs-0.8, cs-0.8);
-    }
-
-    // 3. Colored Home Lanes + arrows
-    for(let p=0;p<4;p++){
-      HOME_LANE[p].forEach(([r,c])=>{
-        ctx.fillStyle = th.cols[p];
-        ctx.fillRect(ox+c*cs, oy+r*cs, cs, cs);
-        ctx.strokeStyle = 'rgba(255,255,255,.45)';
-        ctx.lineWidth = 0.9;
-        ctx.strokeRect(ox+c*cs+0.5, oy+r*cs+0.5, cs-1, cs-1);
-        drawArrow(ctx, ox+(c+0.5)*cs, oy+(r+0.5)*cs, p, cs*0.28, 'rgba(255,255,255,.45)');
-      });
-      // Colored Start Tile + crisp arrow
-      const [sr,sc] = TRACK[START[p]];
-      ctx.fillStyle = th.cols[p];
-      ctx.fillRect(ox+sc*cs, oy+sr*cs, cs, cs);
-      ctx.strokeStyle = 'rgba(255,255,255,.65)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(ox+sc*cs+0.5, oy+sr*cs+0.5, cs-1, cs-1);
-      drawArrow(ctx, ox+(sc+0.5)*cs, oy+(sr+0.5)*cs, p, cs*0.33, '#ffffff');
-    }
-    // Entry chevron on tile before each home lane
-    [[7,0,0],[0,7,1],[7,14,2],[14,7,3]].forEach(([r,c,p])=>{
-      drawArrow(ctx, ox+(c+0.5)*cs, oy+(r+0.5)*cs, p, cs*0.34, th.cols[p]);
-    });
-
-    // 4. Crisp 5-point Star Safe Zones
-    STAR_ONLY.forEach(idx=>{
-      const [r,c] = TRACK[idx];
-      const cx=ox+(c+0.5)*cs, cy=oy+(r+0.5)*cs;
-      ctx.fillStyle = th.starHalo;
-      ctx.beginPath(); ctx.arc(cx,cy,cs*0.42,0,Math.PI*2); ctx.fill();
-      drawStar(ctx, cx, cy, cs*0.34, cs*0.15, th.star, '#ffffff');
-    });
-
-    // 5. Four Royal Home Yards (TL Red, TR Green, BR Yellow, BL Blue)
-    const yardPos = [[0,0],[0,9],[9,9],[9,0]];
-    for(let p=0;p<4;p++){
-      const [yr,yc] = yardPos[p];
+    // Dynamic active-turn yard highlight border (crisp white)
+    if(!st.done && seatActive(st.turn)){
+      const yardPos = [[0,0],[0,9],[9,9],[9,0]];
+      const [yr,yc] = yardPos[st.turn];
       const x = ox+yc*cs, y = oy+yr*cs, sz = 6*cs;
-      const isActTurn = seatActive(p) && st.turn===p && !st.done;
-      const yg = ctx.createLinearGradient(x,y,x+sz,y+sz);
-      yg.addColorStop(0, th.cols[p]);
-      yg.addColorStop(1, th.colsDark[p]);
-      ctx.fillStyle = yg;
-      ctx.fillRect(x,y,sz,sz);
-
-      // Subtle glowing border when this yard's player is rolling
-      if(isActTurn){
-        ctx.save();
-        ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 3.2;
-        ctx.globalAlpha = 0.65 + Math.sin(now/190)*0.3;
-        ctx.strokeRect(x+1.6,y+1.6,sz-3.2,sz-3.2);
-        ctx.restore();
-      }
-
-      // Inner rounded white/dark card
-      const ins = sz*0.15;
-      roundRect(ctx, x+ins, y+ins, sz-ins*2, sz-ins*2, cs*0.65);
-      ctx.fillStyle = th.yardBg;
-      ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.stroke();
-
-      // 4 circular pawn pedestals
-      const waitSix = isActTurn && st.rolled && st.dice===6 && st.pos[p].includes(-1);
-      BASES[p].forEach(([br,bc],bi)=>{
-        const px=ox+bc*cs, py=oy+br*cs;
-        ctx.beginPath(); ctx.arc(px,py,cs*0.68,0,Math.PI*2);
-        ctx.fillStyle = th.colsLite[p]; ctx.fill();
-        ctx.lineWidth = waitSix && st.pos[p][bi]===-1 ? 2.5 : 1.6;
-        ctx.strokeStyle = waitSix && st.pos[p][bi]===-1 ? '#fbbf24' : th.cols[p];
-        ctx.stroke();
-        ctx.beginPath(); ctx.arc(px,py,cs*0.5,0,Math.PI*2);
-        ctx.fillStyle = th.yardBg; ctx.fill();
-        ctx.strokeStyle = 'rgba(0,0,0,.09)'; ctx.lineWidth = 1; ctx.stroke();
-      });
-
-      // Tiny diagonal watermark for inactive seats
-      if(!seatActive(p)){
-        ctx.fillStyle = 'rgba(0,0,0,.42)';
-        ctx.fillRect(x,y,sz,sz);
-      }
+      ctx.save();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3.2;
+      ctx.globalAlpha = 0.6 + Math.sin(now/190)*0.3;
+      ctx.strokeRect(x+1.6,y+1.6,sz-3.2,sz-3.2);
+      ctx.restore();
     }
-
-    // 6. Center 4-Triangle Royal Finish Diamond + Crown
-    const cx = ox+7.5*cs, cy = oy+7.5*cs;
-    const x0 = ox+6*cs, y0 = oy+6*cs, x1 = ox+9*cs, y1 = oy+9*cs;
-    const tris = [
-      [[x0,y0],[x0,y1],[cx,cy]], // Red left
-      [[x0,y0],[x1,y0],[cx,cy]], // Green top
-      [[x1,y0],[x1,y1],[cx,cy]], // Yellow right
-      [[x0,y1],[x1,y1],[cx,cy]]  // Blue bottom
-    ];
-    tris.forEach((pts,p)=>{
-      ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); ctx.lineTo(pts[1][0],pts[1][1]); ctx.lineTo(pts[2][0],pts[2][1]); ctx.closePath();
-      const tg = ctx.createLinearGradient(pts[0][0],pts[0][1],cx,cy);
-      tg.addColorStop(0,th.cols[p]); tg.addColorStop(1,th.colsDark[p]);
-      ctx.fillStyle=tg; ctx.fill();
-      ctx.strokeStyle='rgba(255,255,255,.72)'; ctx.lineWidth=1.2; ctx.stroke();
-    });
-    // Center golden medallion + crown
-    ctx.beginPath(); ctx.arc(cx,cy,cs*0.64,0,Math.PI*2);
-    ctx.fillStyle = th.crownBg; ctx.fill();
-    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.stroke();
-    drawCrown(ctx, cx, cy+cs*0.03, cs*0.38);
 
     // 7. Render all non-animating pawns grouped by cell (smart stacking!)
     const animKeys = new Set(anims.map(a=>`${a.p}_${a.ti}`));
@@ -1240,7 +1331,7 @@ HANDLERS.ludo = (root)=>{
       });
     });
 
-    // 7.5 Destination preview rings for active human player's movable pawns
+    // 7.5 Subtle clean destination glow dot for active human player's movable pawns
     if(!st.done && st.rolled && !rollingDie && !animating && !st.isBot[st.turn]){
       const mov = getMovable(st.turn);
       mov.forEach(ti=>{
@@ -1250,28 +1341,25 @@ HANDLERS.ludo = (root)=>{
         const cc = stepCoord(st.turn, dest);
         const dx = ox + (dest>=56 ? cc[1] : cc[1]+0.5) * cs;
         const dy = oy + (dest>=56 ? cc[0] : cc[0]+0.5) * cs;
-        const pulse = 0.28 + Math.sin(now/190)*0.07;
+        const pulse = 0.16 + Math.sin(now/220)*0.035;
         ctx.save();
         ctx.beginPath();
         ctx.arc(dx, dy, cs*pulse, 0, Math.PI*2);
-        ctx.strokeStyle = th.cols[st.turn];
-        ctx.globalAlpha = 0.72;
-        ctx.lineWidth = 2;
-        ctx.setLineDash([4,3]);
-        ctx.stroke();
+        ctx.fillStyle = th.cols[st.turn];
+        ctx.globalAlpha = 0.68;
+        ctx.fill();
         ctx.restore();
       });
     }
 
-    // 7.8 Expanding tile ripple rings
+    // 7.8 Crisp short soft flash on major events only (CUT / HOME / SAFE) — zero trailing clutter
     ripples.forEach(rp=>{
       ctx.save();
-      ctx.globalAlpha = Math.max(0, rp.life*0.75);
-      ctx.strokeStyle = rp.color;
-      ctx.lineWidth = Math.max(1.5, 3*rp.life);
+      ctx.globalAlpha = Math.max(0, rp.life*0.32);
+      ctx.fillStyle = rp.color;
       ctx.beginPath();
-      ctx.arc(ox + rp.x*cs, oy + rp.y*cs, rp.r*cs, 0, Math.PI*2);
-      ctx.stroke();
+      ctx.arc(ox + rp.x*cs, oy + rp.y*cs, Math.min(rp.r, 0.95)*cs, 0, Math.PI*2);
+      ctx.fill();
       ctx.restore();
     });
 
@@ -1362,7 +1450,7 @@ HANDLERS.ludo = (root)=>{
     if(rafId) cancelAnimationFrame(rafId);
     const frame = (now)=>{
       if(disposed) return;
-      if(view==='game') renderBoard(now);
+      if(view==='game' && !document.hidden) renderBoard(now);
       rafId = requestAnimationFrame(frame);
     };
     rafId = requestAnimationFrame(frame);
@@ -1415,22 +1503,17 @@ HANDLERS.ludo = (root)=>{
     const readyRoll = isTurn && !st.rolled && !rollingDie && !animating && !st.isBot[p];
     const rankIdx = st.rankings.indexOf(p);
     const fc = active ? finishedCount(p) : 0;
-    const totalP = st.tp;
+    const pct = st.tp > 0 ? Math.round((fc / st.tp) * 100) : 0;
     const pod = el('div',{
       class:`rl-pod ${alignRight?'right':''} ${active?'':'inactive'} ${isTurn?'active':''}`,
-      style:`--pc:${th.cols[p]};--pglow:${th.glows[p]}`
+      style:`--pc:${th.cols[p]};--pglow:${th.glows[p]};--pct:${pct}%`
     });
     if(!active){
-      // Keep inactive seats ultra-clean & quiet — zero clutter text or fake dice
-      pod.appendChild(el('div',{class:'rl-av',style:`background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)`},''));
       return pod;
     }
-    const av = el('div',{class:'rl-av',style:`background:linear-gradient(145deg,${th.cols[p]},${th.colsDark[p]})`},
-      `${AVATARS[p]}${rankIdx>=0?`<span class="rl-ranktag">#${rankIdx+1}</span>`:''}`);
-    // Super clean pawn-dots ONLY (no "Red / You / AI / 0/4" text clutter!)
-    const pipsWrap = el('div',{class:'rl-pips-wrap'},
-      `<div class="rl-pips">${Array.from({length:totalP},(_,i)=>`<i class="rl-pip ${i<fc?'done':''}"></i>`).join('')}</div>
-       ${st.isBot[p] ? '<span class="rl-mode-chip">🤖</span>' : ''}`);
+    if(rankIdx >= 0){
+      pod.appendChild(el('span',{class:'rl-ranktag'},`#${rankIdx+1}`));
+    }
     const dieBtn = el('button',{
       class:`rl-die-btn ${readyRoll?'ready':''}`,
       type:'button',
@@ -1439,10 +1522,14 @@ HANDLERS.ludo = (root)=>{
       onclick:()=>doRoll(false)
     });
     dieBtn.innerHTML = `<span class="rl-die-shadow" data-p="${p}"></span><div class="rl-die-toss" data-p="${p}">${build3DCubeHtml(p)}</div>`;
-    if(!isTurn) dieBtn.style.opacity = '0.32';
-    pod.appendChild(av);
-    pod.appendChild(pipsWrap);
-    pod.appendChild(dieBtn);
+    if(!isTurn) dieBtn.style.opacity = '0.38';
+    const host = (cfg.layout==='unique') ? el('div',{class:'rl-pod-inner'}) : pod;
+    host.appendChild(dieBtn);
+    if(isTurn && st.sixStreak > 0){
+      host.appendChild(el('div',{class:'rl-mini-streak'},
+        Array.from({length:st.sixStreak},()=>'<i></i>').join('')));
+    }
+    if(host !== pod) pod.appendChild(host);
     if(readyRoll){
       pod.style.cursor='pointer';
       pod.onclick=(ev)=>{ if(ev.target!==dieBtn && !dieBtn.contains(ev.target)) doRoll(false); };
@@ -1453,6 +1540,8 @@ HANDLERS.ludo = (root)=>{
   function syncArenaUi(){
     if(view!=='game' || !st) return;
     const th = themeObj();
+    rootWrap.setAttribute('data-layout', cfg.layout || 'classic');
+    rootWrap.style.setProperty('--turn-aura', th.glows[st.turn] || 'rgba(251,191,36,.2)');
     const topPods = rootWrap.querySelector('#rlTopPods');
     const botPods = rootWrap.querySelector('#rlBotPods');
     if(topPods){
@@ -1465,25 +1554,20 @@ HANDLERS.ludo = (root)=>{
       botPods.appendChild(buildPod(3,false)); // Blue BL
       botPods.appendChild(buildPod(2,true));  // Yellow BR
     }
-    const sb = rootWrap.querySelector('#rlStatusBar');
-    if(sb){
-      const canRoll = !st.done && !st.rolled && !rollingDie && !animating && !st.isBot[st.turn];
-      sb.innerHTML = '';
-      const turnPill = el('div',{class:'rl-turn-pill',style:`--tc:${th.cols[st.turn]}`},
-        `<span class="rl-turn-dot"></span>
-         <span class="rl-turn-hint">${st.done?'🏆':esc(st.lastMsg)}</span>`);
-      const streak = el('div',{class:'rl-streak',title:'6 Streak'},
-        [0,1,2].map(i=>`<i class="${i<st.sixStreak?'on':''}"></i>`).join(''));
-      const rollBtn = el('button',{
-        class:'rl-bigroll',
-        disabled:!canRoll,
-        style:`background:linear-gradient(135deg,${th.cols[st.turn]},${th.colsDark[st.turn]})`,
-        onclick:()=>doRoll(false)
-      }, canRoll ? '🎲 ROLL' : st.rolled ? `🎲 ${st.dice}` : '•••');
-      sb.appendChild(turnPill);
-      sb.appendChild(streak);
-      sb.appendChild(rollBtn);
-    }
+  }
+
+  function cycleLayout(){
+    const keys = Object.keys(LAYOUTS);
+    cfg.layout = keys[(keys.indexOf(cfg.layout)+1)%keys.length];
+    lsSet('ludo_cfg', cfg);
+    sfx.tap();
+    rootWrap.setAttribute('data-layout', cfg.layout);
+    const lb = rootWrap.querySelector('#rlLayoutBtn');
+    if(lb) lb.textContent = LAYOUTS[cfg.layout].icon;
+    if(view==='game'){
+      syncArenaUi();
+      showToast(`${LAYOUTS[cfg.layout].icon} ${LAYOUTS[cfg.layout].name}`, '#fbbf24');
+    } else renderLobby();
   }
 
   function cycleTheme(){
@@ -1499,10 +1583,12 @@ HANDLERS.ludo = (root)=>{
     view='game';
     rootWrap.innerHTML='';
     rootWrap.setAttribute('data-theme', cfg.theme);
+    rootWrap.setAttribute('data-layout', cfg.layout || 'classic');
 
     const tb = el('div',{class:'rl-topbar'});
     tb.appendChild(el('button',{class:'rl-icbtn',title:'Lobby',onclick:()=>{clearTimers();saveMatch();renderLobby();}},'‹'));
     tb.appendChild(el('div',{class:'rl-midpill'},`👑 ${st.mode==='quick'?'QUICK':'CLASSIC'} · ${st.nPlayers}P`));
+    tb.appendChild(el('button',{class:'rl-icbtn',id:'rlLayoutBtn',title:'Screen Layout',onclick:cycleLayout}, (LAYOUTS[cfg.layout]||LAYOUTS.classic).icon));
     tb.appendChild(el('button',{class:'rl-icbtn',title:'Board Theme',onclick:cycleTheme},'🎨'));
     const sndBtn = el('button',{class:'rl-icbtn',title:'Sound',onclick:()=>{
       soundOn=!soundOn; lsSet('ludo_snd',soundOn); sndBtn.textContent=soundOn?'🔊':'🔇';
@@ -1531,7 +1617,6 @@ HANDLERS.ludo = (root)=>{
     arena.appendChild(shell);
 
     arena.appendChild(el('div',{class:'rl-pods-row',id:'rlBotPods'}));
-    arena.appendChild(el('div',{class:'rl-status-bar',id:'rlStatusBar'}));
     rootWrap.appendChild(arena);
 
     dieDisplay = st.dice || 6;
@@ -1694,7 +1779,17 @@ HANDLERS.ludo = (root)=>{
     pTh.appendChild(thGrid);
     lob.appendChild(pTh);
 
-    lob.appendChild(el('div',{class:'rl-fair-badge'},'✓ 100% Fair Unbiased Crypto Dice · Zero Color Bias'));
+    // Screen Layout Picker (Classic / Max XL / Unique Aura)
+    const pLay = el('div',{class:'rl-panel'},`<div class="rl-lbl"><span>Screen View</span><span>Switch anytime</span></div>
+      <div class="rl-seg c3">
+        ${Object.entries(LAYOUTS).map(([k,l])=>`<button class="rl-opt ${(cfg.layout||'classic')===k?'on':''}" data-ly="${k}">${l.icon} ${l.name}<small>${l.desc}</small></button>`).join('')}
+      </div>`);
+    pLay.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      sfx.tap(); cfg.layout=b.dataset.ly; lsSet('ludo_cfg',cfg); renderLobby();
+    });
+    lob.appendChild(pLay);
+
+    lob.appendChild(el('div',{class:'rl-fair-badge'},'⚡ Fast Balanced Fair Dice · Equal Odds For All'));
 
     // Start CTA
     const playBtn = el('button',{class:'rl-play',onclick:()=>{
