@@ -1928,6 +1928,17 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        if (store.adBlockEnabled && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            try {
+                WebViewCompat.addDocumentStartJavaScript(
+                    webView,
+                    AdBlockEngine.cosmeticFilterJs + "\n" + AdBlockEngine.youtubeAdKillerJs,
+                    setOf("https://*.youtube.com", "https://youtube.com", "https://m.youtube.com", "https://music.youtube.com")
+                )
+            } catch (_: Exception) {
+            }
+        }
+
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val uri = request?.url ?: return false
@@ -4121,7 +4132,7 @@ class MainActivity : AppCompatActivity() {
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         })
         qaHeader.addView(TextView(this).apply {
-            text = "Explore 54  →"
+            text = "Apps  →"
             textSize = 10.5f
             setTypeface(typeface, android.graphics.Typeface.BOLD)
             setTextColor(if (light) Color.parseColor("#4F46E5") else Color.parseColor("#E9D5FF"))

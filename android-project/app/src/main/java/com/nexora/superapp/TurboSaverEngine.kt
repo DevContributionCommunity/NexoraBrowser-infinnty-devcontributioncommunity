@@ -1820,17 +1820,27 @@ object TurboSaverEngine {
                 0L
             )
 
+            val isPurePlaylistUrl = targetUrl.contains("/playlist?", ignoreCase = true) &&
+                !targetUrl.contains("watch?", ignoreCase = true) &&
+                !targetUrl.contains("youtu.be/", ignoreCase = true)
+
             val request = YoutubeDLRequest(targetUrl).apply {
-                addOption("--no-playlist")
+                if (isPurePlaylistUrl) {
+                    addOption("--playlist-items", "1")
+                } else {
+                    addOption("--no-playlist")
+                }
+                addOption("--force-ipv4")
+                addOption("--no-warnings")
                 addOption("--no-mtime")
                 addOption("--restrict-filenames")
                 addOption("--no-check-certificates")
                 addOption("--continue")
-                addOption("--retries", "25")
-                addOption("--fragment-retries", "25")
-                addOption("--file-access-retries", "10")
-                addOption("--socket-timeout", "45")
-                addOption("--retry-sleep", "2")
+                addOption("--retries", "6")
+                addOption("--fragment-retries", "6")
+                addOption("--file-access-retries", "4")
+                addOption("--socket-timeout", "15")
+                addOption("--retry-sleep", "1")
                 addOption("--fixup", "warn")
                 addOption("--newline")
                 // Keep output path clean ASCII so huge movie titles with emoji/special chars never fail!
@@ -1840,24 +1850,28 @@ object TurboSaverEngine {
                     addOption("--downloader", "libaria2c.so")
                     addOption(
                         "--downloader-args",
-                        "aria2c:-x 16 -s 16 -k 1M --file-allocation=none --continue=true --max-tries=20 --retry-wait=3 --timeout=60 --connect-timeout=30 --min-split-size=1M --summary-interval=1"
+                        "aria2c:-x 16 -s 16 -k 1M --file-allocation=none --continue=true --max-tries=10 --retry-wait=2 --timeout=30 --connect-timeout=15 --min-split-size=1M --summary-interval=1"
                     )
                 } else if (isYouTube) {
-                    if (idx == 0) {
-                        addOption("--extractor-args", "youtube:player_client=android_vr,ios,android")
-                        addOption("--concurrent-fragments", "4")
-                        addOption("--http-chunk-size", "10M")
-                    } else if (idx == 1) {
-                        addOption("--extractor-args", "youtube:player_client=ios,mweb,tv_embedded")
-                        addOption("--concurrent-fragments", "2")
-                        addOption("--http-chunk-size", "2M")
-                    } else {
-                        addOption("--extractor-args", "youtube:player_client=android,ios")
-                        addOption("--http-chunk-size", "1M")
+                    when (idx) {
+                        0 -> {
+                            addOption("--extractor-args", "youtube:player_client=ios,android,web")
+                            addOption("--concurrent-fragments", "8")
+                            addOption("--http-chunk-size", "2M")
+                        }
+                        1 -> {
+                            addOption("--extractor-args", "youtube:player_client=android,mweb")
+                            addOption("--concurrent-fragments", "4")
+                            addOption("--http-chunk-size", "1M")
+                        }
+                        else -> {
+                            addOption("--extractor-args", "youtube:player_client=web_embedded,ios")
+                            addOption("--concurrent-fragments", "2")
+                        }
                     }
                 } else {
                     addOption("--concurrent-fragments", "8")
-                    addOption("--http-chunk-size", "4M")
+                    addOption("--http-chunk-size", "2M")
                 }
 
                 if (tier.withCookie && cookieForSite.isNotBlank()) {
@@ -1894,7 +1908,7 @@ object TurboSaverEngine {
                         addOption("-f", "b[ext=mp4]/b")
                     }
                     tier.safeSingleStream && isAudioTarget -> {
-                        addOption("-f", "ba/b")
+                        addOption("-f", "ba[ext=m4a]/ba/b")
                     }
                     else -> {
                         addOption("-f", "bv*[ext=mp4]+ba[ext=m4a]/bv*+ba/b[ext=mp4]/b")
@@ -1904,6 +1918,11 @@ object TurboSaverEngine {
             }
 
             var lastProgressEmit = 0L
+            var maxPctSeen = 2
+            val pctRegex = Regex("""(\d+(?:\.\d+)?)%""")
+            val speedRegex = Regex("""at\s+([\d.]+[KMG]i?B/s)""")
+            val sizeRegex = Regex("""of\s+~?\s*([\d.]+[KMG]i?B)""")
+            val etaRegex = Regex("""ETA\s+([\d:]+)""")
             try {
                 YoutubeDL.getInstance().execute(request, processId) { progress, etaInSeconds, line ->
                     if (cancelFlag.get()) return@execute
@@ -1912,15 +1931,38 @@ object TurboSaverEngine {
                         lastErr = safeLine.substringAfter("ERROR:").trim().take(160)
                     }
                     val now = System.currentTimeMillis()
-                    if (now - lastProgressEmit >= 180L || progress >= 99f) {
+                    if (now - lastProgressEmit >= 160L || progress >= 99f) {
                         lastProgressEmit = now
-                        val pct = if (progress >= 0f) progress.toInt().coerceIn(0, 99) else -1
+                        val parsedPct = pctRegex.find(safeLine)?.groupValues?.getOrNull(1)?.toFloatOrNull()
+                        val rawPct = when {
+                            progress >= 0f -> progress.toInt()
+                            parsedPct != null -> parsedPct.toInt()
+                            else -> -1
+                        }
+                        val pct = if (rawPct >= 0) {
+                            maxPctSeen = maxOf(maxPctSeen, rawPct.coerceIn(0, 99))
+                            maxPctSeen
+                        } else {
+                            maxPctSeen
+                        }
+                        val speed = speedRegex.find(safeLine)?.groupValues?.getOrNull(1)
+                        val totalTxt = sizeRegex.find(safeLine)?.groupValues?.getOrNull(1)
+                        val etaTxt = etaRegex.find(safeLine)?.groupValues?.getOrNull(1)
+                            ?: if (etaInSeconds > 0L) "${etaInSeconds}s" else null
+                        val infoParts = listOfNotNull(
+                            speed,
+                            totalTxt?.let { "of $it" },
+                            etaTxt?.let { "ETA $it" }
+                        ).joinToString(" · ")
+                        val prefixLabel = if (isPurePlaylistUrl) "Playlist #1" else stagePrefix
                         val stage = when {
                             safeLine.contains("[Merger]", true) -> "Merging HD Video + Audio (FFmpeg)..."
-                            safeLine.contains("[Fixup", true) -> "Finalizing movie container..."
+                            safeLine.contains("[Fixup", true) -> "Finalizing video container..."
                             safeLine.contains("[ExtractAudio]", true) -> "Converting to ${fallbackExt.uppercase()} (FFmpeg)..."
-                            etaInSeconds > 0L -> "$stagePrefix downloading (ETA ${etaInSeconds}s)..."
-                            else -> "$stagePrefix downloading..."
+                            infoParts.isNotBlank() -> "$prefixLabel · $infoParts"
+                            etaInSeconds > 0L -> "$prefixLabel downloading (ETA ${etaInSeconds}s)..."
+                            safeLine.contains("Downloading webpage", true) || safeLine.contains("Extracting", true) -> "$prefixLabel: Connecting to stream..."
+                            else -> "$prefixLabel downloading..."
                         }
                         emitProgress(stage, pct, 0L, 0L)
                     }

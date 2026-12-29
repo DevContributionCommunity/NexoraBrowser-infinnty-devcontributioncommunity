@@ -1121,7 +1121,7 @@ export function MobileBrowserFrame({
                             onClick={() => setExploreOpen(true)}
                             className="rounded-full border border-violet-500/30 bg-violet-600/15 px-2.5 py-0.5 text-[10px] font-bold text-violet-700 transition-colors hover:bg-violet-600/25 dark:border-purple-400/40 dark:bg-violet-600/25 dark:text-purple-100"
                           >
-                            Explore 54 →
+                            Apps →
                           </button>
                         </div>
                         <div className="grid grid-cols-4 gap-x-2 gap-y-3.5">

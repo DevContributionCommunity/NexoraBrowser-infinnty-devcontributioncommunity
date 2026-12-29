@@ -62,6 +62,12 @@ import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -95,9 +101,60 @@ object InstaStoryMusicUi {
         fun formattedDuration(): String = formatMs(durationMs.toLong())
     }
 
+    private data class CachedMusicPage(
+        val items: List<StorySongItem>,
+        val continuationToken: String?,
+        val nextQueryIndex: Int,
+        val hasMore: Boolean,
+        val cachedAtMs: Long = System.currentTimeMillis()
+    )
+
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val ytStreamUrlCache = mutableMapOf<String, String>()
+    private val ytStreamUrlCache = ConcurrentHashMap<String, String>()
+    private val ytFeedCache = ConcurrentHashMap<String, CachedMusicPage>()
+    private val ytSearchCache = ConcurrentHashMap<String, CachedMusicPage>()
+    private val itunesSearchCache = ConcurrentHashMap<String, List<StorySongItem>>()
+    private val preResolveExecutor = Executors.newFixedThreadPool(3)
+    private val preResolveInFlight = ConcurrentHashMap.newKeySet<String>()
+    private const val PAGE_CACHE_TTL_MS = 10 * 60_000L
     private var activePickerRefreshLocal: (() -> Unit)? = null
+
+    private fun preResolveTopYtStreams(items: List<StorySongItem>, limit: Int = 6) {
+        items.asSequence()
+            .filter { it.source == "yt" && it.ytVideoId.isNotBlank() }
+            .filter { !ytStreamUrlCache.containsKey(it.ytVideoId) }
+            .take(limit)
+            .forEach { song ->
+                val vid = song.ytVideoId
+                if (preResolveInFlight.add(vid)) {
+                    preResolveExecutor.execute {
+                        try {
+                            val (directUrl, _) = resolveYouTubeAudioFastInnerTube(vid)
+                            if (!directUrl.isNullOrBlank()) {
+                                ytStreamUrlCache[vid] = directUrl
+                            }
+                        } catch (_: Exception) {
+                        } finally {
+                            preResolveInFlight.remove(vid)
+                        }
+                    }
+                }
+            }
+    }
+
+    private fun mapYtTracksToStoryItems(tracks: List<MusicTrack>): List<StorySongItem> {
+        return tracks.map { t ->
+            StorySongItem(
+                id = "yt_${t.videoId}",
+                source = "yt",
+                title = t.title,
+                artist = t.artist,
+                durationMs = parseDurationMs(t.duration),
+                thumbUrl = t.thumbnailUrl,
+                ytVideoId = t.videoId
+            )
+        }
+    }
 
     fun notifyAudioPermissionResult(granted: Boolean) {
         if (granted) {
@@ -204,6 +261,20 @@ object InstaStoryMusicUi {
         var activeTab = initialTab
         var allLocalSongs: List<StorySongItem> = emptyList()
         var currentDisplayedTracks: List<StorySongItem> = emptyList()
+        var ytContinuation: String? = null
+        var ytQueryIndex = 0
+        var ytHasMore = true
+        var ytIsLoadingMore = false
+        var ytActiveQuery = ""
+        val ytSeenIds = LinkedHashSet<String>()
+        var ytRequestGen = 0
+        var itunesOffset = 0
+        var itunesHasMore = true
+        var itunesIsLoadingMore = false
+        var itunesActiveQuery = "trending hindi songs"
+        val itunesSeenIds = LinkedHashSet<String>()
+        var itunesRequestGen = 0
+        var loadMoreFooter: TextView? = null
 
         fun releasePreview() {
             try {
@@ -811,96 +882,143 @@ object InstaStoryMusicUi {
             onSelectSong(s)
         }
 
+        fun buildSongRow(song: StorySongItem): View {
+            val isCurrent = previewSongId == song.id
+            val isLoading = previewLoadingId == song.id
+            val isPlayingThis = isCurrent && isPreviewPlaying
+
+            val row = LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(activity, 8), dp(activity, 8), dp(activity, 6), dp(activity, 8))
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = dp(activity, 14).toFloat()
+                    setColor(if (isCurrent) Color.parseColor("#232A38") else Color.TRANSPARENT)
+                }
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(activity, 2) }
+                // Tap anywhere on the song row -> play/pause preview (use bottom → button to add!)
+                setOnClickListener {
+                    togglePreview(song)
+                }
+            }
+
+            val thumb = ImageView(activity).apply {
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                clipToOutline = true
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = dp(activity, 9).toFloat()
+                    setColor(Color.parseColor("#262B38"))
+                }
+                layoutParams = LinearLayout.LayoutParams(dp(activity, 48), dp(activity, 48)).apply {
+                    marginEnd = dp(activity, 12)
+                }
+            }
+            if (song.thumbUrl.isNotBlank()) {
+                YouTubeMusicEngine.loadThumbnail(song.thumbUrl, thumb, R.drawable.ic_youtube_music)
+            } else {
+                thumb.setImageResource(R.drawable.ic_youtube_music)
+                thumb.setPadding(dp(activity, 10), dp(activity, 10), dp(activity, 10), dp(activity, 10))
+            }
+
+            val infoCol = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            infoCol.addView(TextView(activity).apply {
+                text = if (isPlayingThis) "ılı  ${song.title}" else song.title
+                setTextColor(if (isCurrent) Color.parseColor("#7FB3FF") else Color.WHITE)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+                setTypeface(typeface, Typeface.BOLD)
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+            })
+            infoCol.addView(TextView(activity).apply {
+                val dur = if (song.durationMs > 0) " · ${song.formattedDuration()}" else ""
+                text = "${song.artist}$dur"
+                setTextColor(Color.parseColor("#9CA3AF"))
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+                setPadding(0, dp(activity, 2), 0, 0)
+            })
+
+            // Right-side dedicated PLAY / PAUSE preview button!
+            val playBtn = TextView(activity).apply {
+                text = if (isLoading) "…" else if (isPlayingThis) "❚❚" else "▶"
+                setTextColor(if (isCurrent) Color.WHITE else Color.parseColor("#F5F5F7"))
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                setTypeface(typeface, Typeface.BOLD)
+                gravity = Gravity.CENTER
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(if (isPlayingThis) Color.parseColor("#FF4D2A") else Color.parseColor("#2A2F3D"))
+                }
+                layoutParams = LinearLayout.LayoutParams(dp(activity, 38), dp(activity, 38)).apply {
+                    marginStart = dp(activity, 8)
+                    marginEnd = dp(activity, 4)
+                }
+                setOnClickListener { togglePreview(song) }
+            }
+
+            row.addView(thumb)
+            row.addView(infoCol)
+            row.addView(playBtn)
+            return row
+        }
+
+        fun setLoadMoreFooter(text: String?) {
+            loadMoreFooter?.let { existing ->
+                (existing.parent as? ViewGroup)?.removeView(existing)
+            }
+            if (text.isNullOrBlank()) {
+                loadMoreFooter = null
+                return
+            }
+            val tv = TextView(activity).apply {
+                this.text = text
+                setTextColor(Color.parseColor("#9CA3AF"))
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                gravity = Gravity.CENTER
+                setPadding(0, dp(activity, 14), 0, dp(activity, 18))
+            }
+            loadMoreFooter = tv
+            listContainer.addView(tv)
+        }
+
+        fun appendSongRows(newSongs: List<StorySongItem>) {
+            if (newSongs.isEmpty()) return
+            val footer = loadMoreFooter
+            if (footer != null && footer.parent === listContainer) {
+                listContainer.removeView(footer)
+            }
+            currentDisplayedTracks = currentDisplayedTracks + newSongs
+            newSongs.forEach { song ->
+                listContainer.addView(buildSongRow(song))
+            }
+            if (footer != null) {
+                listContainer.addView(footer)
+            }
+        }
+
         renderSongList = { songs ->
+            val savedY = scroll.scrollY
+            val footerText = loadMoreFooter?.text?.toString()
             currentDisplayedTracks = songs
             listContainer.removeAllViews()
+            loadMoreFooter = null
             songs.forEach { song ->
-                val isCurrent = previewSongId == song.id
-                val isLoading = previewLoadingId == song.id
-                val isPlayingThis = isCurrent && isPreviewPlaying
-
-                val row = LinearLayout(activity).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                    gravity = Gravity.CENTER_VERTICAL
-                    setPadding(dp(activity, 8), dp(activity, 8), dp(activity, 6), dp(activity, 8))
-                    background = GradientDrawable().apply {
-                        shape = GradientDrawable.RECTANGLE
-                        cornerRadius = dp(activity, 14).toFloat()
-                        setColor(if (isCurrent) Color.parseColor("#232A38") else Color.TRANSPARENT)
-                    }
-                    layoutParams = LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply { bottomMargin = dp(activity, 2) }
-                    // Tap anywhere on the song row -> play/pause preview (use bottom → button to add!)
-                    setOnClickListener {
-                        togglePreview(song)
-                    }
-                }
-
-                val thumb = ImageView(activity).apply {
-                    scaleType = ImageView.ScaleType.CENTER_CROP
-                    clipToOutline = true
-                    background = GradientDrawable().apply {
-                        shape = GradientDrawable.RECTANGLE
-                        cornerRadius = dp(activity, 9).toFloat()
-                        setColor(Color.parseColor("#262B38"))
-                    }
-                    layoutParams = LinearLayout.LayoutParams(dp(activity, 48), dp(activity, 48)).apply {
-                        marginEnd = dp(activity, 12)
-                    }
-                }
-                if (song.thumbUrl.isNotBlank()) {
-                    YouTubeMusicEngine.loadThumbnail(song.thumbUrl, thumb, R.drawable.ic_youtube_music)
-                } else {
-                    thumb.setImageResource(R.drawable.ic_youtube_music)
-                    thumb.setPadding(dp(activity, 10), dp(activity, 10), dp(activity, 10), dp(activity, 10))
-                }
-
-                val infoCol = LinearLayout(activity).apply {
-                    orientation = LinearLayout.VERTICAL
-                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                }
-                infoCol.addView(TextView(activity).apply {
-                    text = if (isPlayingThis) "ılı  ${song.title}" else song.title
-                    setTextColor(if (isCurrent) Color.parseColor("#7FB3FF") else Color.WHITE)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
-                    setTypeface(typeface, Typeface.BOLD)
-                    maxLines = 1
-                    ellipsize = TextUtils.TruncateAt.END
-                })
-                infoCol.addView(TextView(activity).apply {
-                    val dur = if (song.durationMs > 0) " · ${song.formattedDuration()}" else ""
-                    text = "${song.artist}$dur"
-                    setTextColor(Color.parseColor("#9CA3AF"))
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
-                    maxLines = 1
-                    ellipsize = TextUtils.TruncateAt.END
-                    setPadding(0, dp(activity, 2), 0, 0)
-                })
-
-                // Right-side dedicated PLAY / PAUSE preview button!
-                val playBtn = TextView(activity).apply {
-                    text = if (isLoading) "…" else if (isPlayingThis) "❚❚" else "▶"
-                    setTextColor(if (isCurrent) Color.WHITE else Color.parseColor("#F5F5F7"))
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-                    setTypeface(typeface, Typeface.BOLD)
-                    gravity = Gravity.CENTER
-                    background = GradientDrawable().apply {
-                        shape = GradientDrawable.OVAL
-                        setColor(if (isPlayingThis) Color.parseColor("#FF4D2A") else Color.parseColor("#2A2F3D"))
-                    }
-                    layoutParams = LinearLayout.LayoutParams(dp(activity, 38), dp(activity, 38)).apply {
-                        marginStart = dp(activity, 8)
-                        marginEnd = dp(activity, 4)
-                    }
-                    setOnClickListener { togglePreview(song) }
-                }
-
-                row.addView(thumb)
-                row.addView(infoCol)
-                row.addView(playBtn)
-                listContainer.addView(row)
+                listContainer.addView(buildSongRow(song))
+            }
+            if (!footerText.isNullOrBlank()) {
+                setLoadMoreFooter(footerText)
+            }
+            if (savedY > 0) {
+                scroll.post { scroll.scrollTo(0, savedY) }
             }
         }
 
@@ -1000,51 +1118,173 @@ object InstaStoryMusicUi {
 
         fun loadYtMusic(query: String) {
             val q = query.trim()
+            val cacheKey = q.lowercase()
+            ytActiveQuery = q
+            ytIsLoadingMore = false
+            val gen = ++ytRequestGen
+            setLoadMoreFooter(null)
+
+            val cached = if (q.isEmpty()) ytFeedCache["trending"] else ytSearchCache[cacheKey]
+            val now = System.currentTimeMillis()
+            if (cached != null && cached.items.isNotEmpty() && (now - cached.cachedAtMs) < PAGE_CACHE_TTL_MS) {
+                ytContinuation = cached.continuationToken
+                ytQueryIndex = cached.nextQueryIndex
+                ytHasMore = cached.hasMore
+                ytSeenIds.clear()
+                cached.items.forEach { ytSeenIds.add(it.id) }
+                showStatus("Instant · Tap any song to listen · Tap → below to add")
+                scroll.scrollTo(0, 0)
+                renderSongList(cached.items)
+                preResolveTopYtStreams(cached.items, 6)
+                return
+            }
+
             listContainer.removeAllViews()
+            scroll.scrollTo(0, 0)
+            ytSeenIds.clear()
+            ytContinuation = null
+            ytQueryIndex = 0
+            ytHasMore = true
             showStatus(if (q.isEmpty()) "Loading trending YT Music…" else "Searching YT Music for \"$q\"…")
-            val cb: (List<MusicTrack>, String?) -> Unit = { tracks, err ->
+
+            val cb: (MusicPage) -> Unit = { page ->
                 mainHandler.post {
-                    if (!dialog.isShowing || activeTab != "yt") return@post
-                    val items = tracks.map { t ->
-                        StorySongItem(
-                            id = "yt_${t.videoId}",
-                            source = "yt",
-                            title = t.title,
-                            artist = t.artist,
-                            durationMs = parseDurationMs(t.duration),
-                            thumbUrl = t.thumbnailUrl,
-                            ytVideoId = t.videoId
-                        )
+                    if (!dialog.isShowing || gen != ytRequestGen) return@post
+                    val items = mapYtTracksToStoryItems(page.tracks).distinctBy { it.id }
+                    ytContinuation = page.continuationToken
+                    ytQueryIndex = page.nextQueryIndex
+                    ytHasMore = page.hasMore && items.isNotEmpty()
+                    ytSeenIds.clear()
+                    items.forEach { ytSeenIds.add(it.id) }
+                    if (items.isNotEmpty()) {
+                        val entry = CachedMusicPage(items, ytContinuation, ytQueryIndex, ytHasMore)
+                        if (q.isEmpty()) ytFeedCache["trending"] = entry else ytSearchCache[cacheKey] = entry
+                        preResolveTopYtStreams(items, 6)
                     }
+                    if (activeTab != "yt") return@post
                     if (items.isEmpty()) {
-                        showStatus(err?.takeIf { it.isNotBlank() } ?: "No songs found")
+                        showStatus(page.error?.takeIf { it.isNotBlank() } ?: "No songs found")
                     } else {
-                        showStatus("Tap any song to listen · Tap → below to add")
+                        showStatus("Tap any song to listen · Scroll for more · Tap → to add")
                     }
                     renderSongList(items)
                 }
             }
             if (q.isEmpty()) {
-                YouTubeMusicEngine.loadFeed("Trending", 25, cb)
+                YouTubeMusicEngine.loadFeedPage("Trending", null, 0, 25, cb)
             } else {
-                YouTubeMusicEngine.searchTracks(q, 25, cb)
+                YouTubeMusicEngine.searchPage(q, null, 25, cb)
+            }
+        }
+
+        fun loadMoreYtMusic() {
+            if (activeTab != "yt" || ytIsLoadingMore || !ytHasMore) return
+            val gen = ytRequestGen
+            val q = ytActiveQuery
+            ytIsLoadingMore = true
+            setLoadMoreFooter("Loading more songs…")
+            val cb: (MusicPage) -> Unit = { page ->
+                mainHandler.post {
+                    if (!dialog.isShowing || gen != ytRequestGen) {
+                        ytIsLoadingMore = false
+                        return@post
+                    }
+                    ytIsLoadingMore = false
+                    val fresh = mapYtTracksToStoryItems(page.tracks).filter { ytSeenIds.add(it.id) }
+                    ytContinuation = page.continuationToken
+                    ytQueryIndex = page.nextQueryIndex
+                    ytHasMore = page.hasMore && (fresh.isNotEmpty() || !page.continuationToken.isNullOrBlank())
+                    if (activeTab != "yt") return@post
+                    if (fresh.isNotEmpty()) {
+                        appendSongRows(fresh)
+                        preResolveTopYtStreams(fresh, 3)
+                        setLoadMoreFooter(if (ytHasMore) "Scroll for more…" else null)
+                    } else {
+                        setLoadMoreFooter(null)
+                    }
+                }
+            }
+            if (q.isEmpty()) {
+                YouTubeMusicEngine.loadFeedPage("Trending", ytContinuation, ytQueryIndex, 25, cb)
+            } else {
+                YouTubeMusicEngine.searchPage(q, ytContinuation, 25, cb)
             }
         }
 
         fun loadItunesFree(query: String) {
             val q = query.trim().ifEmpty { "trending hindi songs" }
+            val cacheKey = q.lowercase()
+            itunesActiveQuery = q
+            itunesIsLoadingMore = false
+            val gen = ++itunesRequestGen
+            setLoadMoreFooter(null)
+
+            val cached = itunesSearchCache[cacheKey]
+            if (!cached.isNullOrEmpty()) {
+                itunesOffset = cached.size
+                itunesHasMore = cached.size >= 15
+                itunesSeenIds.clear()
+                cached.forEach { itunesSeenIds.add(it.id) }
+                showStatus("Instant 30s free preview · Scroll for more · Tap → to add")
+                scroll.scrollTo(0, 0)
+                renderSongList(cached)
+                return
+            }
+
             listContainer.removeAllViews()
+            scroll.scrollTo(0, 0)
+            itunesSeenIds.clear()
+            itunesOffset = 0
+            itunesHasMore = true
             showStatus(if (query.isBlank()) "Loading Apple Free 30s Previews…" else "Searching Apple Free for \"$q\"…")
             Thread {
-                val items = searchItunesTracks(q, 25)
+                val items = searchItunesTracks(q, 25, 0)
                 mainHandler.post {
-                    if (!dialog.isShowing || activeTab != "itunes") return@post
-                    if (items.isEmpty()) {
+                    if (!dialog.isShowing || gen != itunesRequestGen) return@post
+                    val deduped = items.distinctBy { it.id }
+                    itunesOffset = deduped.size
+                    itunesHasMore = deduped.size >= 15
+                    itunesSeenIds.clear()
+                    deduped.forEach { itunesSeenIds.add(it.id) }
+                    if (deduped.isNotEmpty()) {
+                        itunesSearchCache[cacheKey] = deduped
+                    }
+                    if (activeTab != "itunes") return@post
+                    if (deduped.isEmpty()) {
                         showStatus("No free previews found · Try another search")
                     } else {
-                        showStatus("Instant 30s free preview · Tap any song to listen · Tap → below to add")
+                        showStatus("Instant 30s free preview · Scroll for more · Tap → to add")
                     }
-                    renderSongList(items)
+                    renderSongList(deduped)
+                }
+            }.start()
+        }
+
+        fun loadMoreItunesFree() {
+            if (activeTab != "itunes" || itunesIsLoadingMore || !itunesHasMore) return
+            val gen = itunesRequestGen
+            val q = itunesActiveQuery
+            val nextOffset = itunesOffset
+            itunesIsLoadingMore = true
+            setLoadMoreFooter("Loading more free previews…")
+            Thread {
+                val items = searchItunesTracks(q, 25, nextOffset)
+                mainHandler.post {
+                    if (!dialog.isShowing || gen != itunesRequestGen) {
+                        itunesIsLoadingMore = false
+                        return@post
+                    }
+                    itunesIsLoadingMore = false
+                    itunesOffset += items.size
+                    val fresh = items.filter { itunesSeenIds.add(it.id) }
+                    itunesHasMore = items.size >= 15
+                    if (activeTab != "itunes") return@post
+                    if (fresh.isNotEmpty()) {
+                        appendSongRows(fresh)
+                        setLoadMoreFooter(if (itunesHasMore) "Scroll for more…" else null)
+                    } else {
+                        setLoadMoreFooter(null)
+                    }
                 }
             }.start()
         }
@@ -1095,9 +1335,27 @@ object InstaStoryMusicUi {
             }
         }
 
+        val infiniteScrollListener = ViewTreeObserver.OnScrollChangedListener {
+            if (!dialog.isShowing) return@OnScrollChangedListener
+            val child = listContainer
+            if (child.height <= 0 || scroll.height <= 0) return@OnScrollChangedListener
+            val distFromBottom = child.height - (scroll.scrollY + scroll.height)
+            if (distFromBottom <= dp(activity, 260)) {
+                when (activeTab) {
+                    "yt" -> loadMoreYtMusic()
+                    "itunes" -> loadMoreItunesFree()
+                }
+            }
+        }
+        scroll.viewTreeObserver.addOnScrollChangedListener(infiniteScrollListener)
+
         dialog.setOnDismissListener {
             try {
                 activityRoot.viewTreeObserver.removeOnGlobalLayoutListener(globalLayoutListener)
+            } catch (_: Exception) {
+            }
+            try {
+                scroll.viewTreeObserver.removeOnScrollChangedListener(infiniteScrollListener)
             } catch (_: Exception) {
             }
             activePickerRefreshLocal = null
@@ -1106,6 +1364,27 @@ object InstaStoryMusicUi {
 
         dialog.show()
         switchTab(initialTab)
+
+        // Background pre-warm both YT Music Trending & Apple Free so tab switches & taps are instant (<1s)
+        val nowMs = System.currentTimeMillis()
+        val ytCached = ytFeedCache["trending"]
+        if (initialTab != "yt" && (ytCached == null || (nowMs - ytCached.cachedAtMs) >= PAGE_CACHE_TTL_MS)) {
+            YouTubeMusicEngine.loadFeedPage("Trending", null, 0, 25) { page ->
+                val items = mapYtTracksToStoryItems(page.tracks).distinctBy { it.id }
+                if (items.isNotEmpty()) {
+                    ytFeedCache["trending"] = CachedMusicPage(items, page.continuationToken, page.nextQueryIndex, page.hasMore)
+                    preResolveTopYtStreams(items, 6)
+                }
+            }
+        }
+        if (initialTab != "itunes" && itunesSearchCache["trending hindi songs"].isNullOrEmpty()) {
+            Thread {
+                val items = searchItunesTracks("trending hindi songs", 25, 0).distinctBy { it.id }
+                if (items.isNotEmpty()) {
+                    itunesSearchCache["trending hindi songs"] = items
+                }
+            }.start()
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -1615,14 +1894,14 @@ object InstaStoryMusicUi {
         return out
     }
 
-    private fun searchItunesTracks(query: String, limit: Int = 25): List<StorySongItem> {
+    private fun searchItunesTracks(query: String, limit: Int = 25, offset: Int = 0): List<StorySongItem> {
         var conn: HttpURLConnection? = null
         return try {
             val encoded = URLEncoder.encode(query, "UTF-8")
-            val url = URL("https://itunes.apple.com/search?term=$encoded&media=music&entity=song&limit=$limit")
+            val url = URL("https://itunes.apple.com/search?term=$encoded&media=music&entity=song&limit=$limit&offset=$offset")
             conn = (url.openConnection() as HttpURLConnection).apply {
-                connectTimeout = 7000
-                readTimeout = 7000
+                connectTimeout = 4000
+                readTimeout = 4000
                 setRequestProperty("User-Agent", "Mozilla/5.0 RyftStory/4.7")
             }
             if (conn.responseCode !in 200..299) return emptyList()
@@ -1693,71 +1972,88 @@ object InstaStoryMusicUi {
             Triple("IOS", "19.29.1", "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15"),
             Triple("ANDROID", "19.29.37", "com.google.android.youtube/19.29.37 (Linux; U; Android 13) gzip")
         )
-        var lastErr: String? = null
-        for ((clientName, clientVersion, ua) in clients) {
-            var conn: HttpURLConnection? = null
-            try {
-                val endpoint = URL("https://www.youtube.com/youtubei/v1/player?prettyPrint=false")
-                conn = (endpoint.openConnection() as HttpURLConnection).apply {
-                    requestMethod = "POST"
-                    connectTimeout = 3500
-                    readTimeout = 4000
-                    doOutput = true
-                    setRequestProperty("Content-Type", "application/json")
-                    setRequestProperty("User-Agent", ua)
-                }
-                val body = JSONObject().apply {
-                    put("videoId", videoId)
-                    put("contentCheckOk", true)
-                    put("racyCheckOk", true)
-                    put("context", JSONObject().apply {
-                        put("client", JSONObject().apply {
-                            put("clientName", clientName)
-                            put("clientVersion", clientVersion)
-                            put("hl", "en")
-                            put("gl", "IN")
+        val winnerUrl = AtomicReference<String?>(null)
+        val lastErr = AtomicReference<String?>(null)
+        val doneLatch = CountDownLatch(1)
+        val remaining = AtomicInteger(clients.size)
+
+        clients.forEach { (clientName, clientVersion, ua) ->
+            Thread {
+                var conn: HttpURLConnection? = null
+                try {
+                    if (winnerUrl.get() != null) return@Thread
+                    val endpoint = URL("https://www.youtube.com/youtubei/v1/player?prettyPrint=false")
+                    conn = (endpoint.openConnection() as HttpURLConnection).apply {
+                        requestMethod = "POST"
+                        connectTimeout = 2800
+                        readTimeout = 3200
+                        doOutput = true
+                        setRequestProperty("Content-Type", "application/json")
+                        setRequestProperty("User-Agent", ua)
+                    }
+                    val body = JSONObject().apply {
+                        put("videoId", videoId)
+                        put("contentCheckOk", true)
+                        put("racyCheckOk", true)
+                        put("context", JSONObject().apply {
+                            put("client", JSONObject().apply {
+                                put("clientName", clientName)
+                                put("clientVersion", clientVersion)
+                                put("hl", "en")
+                                put("gl", "IN")
+                            })
                         })
-                    })
-                }.toString()
-                OutputStreamWriter(conn.outputStream, Charsets.UTF_8).use { it.write(body) }
-                if (conn.responseCode in 200..299) {
-                    val raw = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-                    val json = JSONObject(raw)
-                    val adaptive = json.optJSONObject("streamingData")?.optJSONArray("adaptiveFormats")
-                    if (adaptive != null) {
-                        var bestUrl: String? = null
-                        var bestScore = -1
-                        for (i in 0 until adaptive.length()) {
-                            val fmt = adaptive.optJSONObject(i) ?: continue
-                            val url = fmt.optString("url")
-                            if (url.isBlank()) continue
-                            val mime = fmt.optString("mimeType")
-                            if (!mime.startsWith("audio/")) continue
-                            val itag = fmt.optInt("itag", 0)
-                            val score = when {
-                                itag == 140 -> 100 // m4a 128k (fastest MediaPlayer compatibility)
-                                mime.contains("audio/mp4") -> 80
-                                itag == 139 -> 70
-                                mime.contains("audio/webm") -> 50
-                                else -> 20
+                    }.toString()
+                    OutputStreamWriter(conn.outputStream, Charsets.UTF_8).use { it.write(body) }
+                    if (conn.responseCode in 200..299 && winnerUrl.get() == null) {
+                        val raw = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                        val json = JSONObject(raw)
+                        val adaptive = json.optJSONObject("streamingData")?.optJSONArray("adaptiveFormats")
+                        if (adaptive != null) {
+                            var bestUrl: String? = null
+                            var bestScore = -1
+                            for (i in 0 until adaptive.length()) {
+                                val fmt = adaptive.optJSONObject(i) ?: continue
+                                val url = fmt.optString("url")
+                                if (url.isBlank()) continue
+                                val mime = fmt.optString("mimeType")
+                                if (!mime.startsWith("audio/")) continue
+                                val itag = fmt.optInt("itag", 0)
+                                val score = when {
+                                    itag == 140 -> 100 // m4a 128k (fastest MediaPlayer compatibility)
+                                    mime.contains("audio/mp4") -> 80
+                                    itag == 139 -> 70
+                                    mime.contains("audio/webm") -> 50
+                                    else -> 20
+                                }
+                                if (score > bestScore) {
+                                    bestScore = score
+                                    bestUrl = url
+                                }
                             }
-                            if (score > bestScore) {
-                                bestScore = score
-                                bestUrl = url
+                            if (!bestUrl.isNullOrBlank() && winnerUrl.compareAndSet(null, bestUrl)) {
+                                doneLatch.countDown()
                             }
                         }
-                        if (!bestUrl.isNullOrBlank()) return bestUrl to null
+                    } else if (conn.responseCode !in 200..299) {
+                        lastErr.compareAndSet(null, "HTTP ${conn.responseCode}")
                     }
-                } else {
-                    lastErr = "HTTP ${conn.responseCode}"
+                } catch (e: Exception) {
+                    lastErr.compareAndSet(null, e.message)
+                } finally {
+                    try { conn?.disconnect() } catch (_: Exception) {}
+                    if (remaining.decrementAndGet() == 0) {
+                        doneLatch.countDown()
+                    }
                 }
-            } catch (e: Exception) {
-                lastErr = e.message
-            } finally {
-                try { conn?.disconnect() } catch (_: Exception) {}
-            }
+            }.start()
         }
-        return null to lastErr
+
+        try {
+            doneLatch.await(3800, TimeUnit.MILLISECONDS)
+        } catch (_: Exception) {
+        }
+        return winnerUrl.get() to lastErr.get()
     }
 
     private fun resolveYouTubeAudioUrl(appContext: Context, videoId: String): Pair<String?, String?> {

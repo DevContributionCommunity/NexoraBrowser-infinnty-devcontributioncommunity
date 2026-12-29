@@ -29,13 +29,13 @@
   .chip{border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.05);color:#cbd5e1;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer}
   .chip.active{background:linear-gradient(135deg,#06b6d4,#10b981);color:#04151a;border-color:transparent}
   .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 12px 28px}
-  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-  @media(min-width:540px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  .tile{background:rgba(14,21,38,.86);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;transition:transform .12s,border-color .12s}
-  .tile:active{transform:scale(.94);border-color:rgba(6,182,212,.6)}
-  .tico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
-  .tname{font-size:11px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tcat{font-size:9px;color:#64748b;margin-top:-4px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 2px}
+  @media(min-width:540px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .tile{background:rgba(14,21,38,.9);border:1px solid rgba(255,255,255,.11);border-radius:22px;padding:18px 12px 15px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;transition:transform .12s,border-color .12s;box-shadow:0 8px 22px rgba(0,0,0,.32)}
+  .tile:active{transform:scale(.95);border-color:rgba(6,182,212,.7)}
+  .tico{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+  .tname{font-size:14px;font-weight:800;color:#f8fafc;text-align:center;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tcat{font-size:11px;color:#94a3b8;margin-top:-5px;font-weight:600;text-align:center}
   .app-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 28px;display:flex;flex-direction:column;gap:11px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}
   .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -122,9 +122,9 @@
   .rl-streak{display:flex;gap:4px;align-items:center}
   .rl-streak i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
   .rl-streak i.on{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
-  .rl-bigroll{border:none;border-radius:12px;padding:9px 15px;font-size:12.5px;font-weight:900;color:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap}
+  .rl-bigroll{border:none;border-radius:14px;padding:12px 22px;font-size:15px;font-weight:900;letter-spacing:.03em;color:#fff;cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);white-space:nowrap;min-width:118px;justify-content:center}
   .rl-bigroll:disabled{opacity:.45;cursor:default}
-  .rl-bigroll:active:not(:disabled){transform:scale(.95)}
+  .rl-bigroll:active:not(:disabled){transform:scale(.94)}
   /* Lobby */
   .rl-lobby{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 22px;display:flex;flex-direction:column;gap:11px;justify-content:flex-start}
   .rl-hero{text-align:center;padding:8px 8px 2px}
@@ -166,13 +166,13 @@
 <div id="hubScreen" class="screen">
   <div class="hdr">
     <div class="logo-badge">N</div>
-    <div class="hdr-title"><h1>Explore Nexora</h1><p id="hubCountText">54 Apps · Games · Fitness · Dev</p></div>
+    <div class="hdr-title"><h1>Nexora Apps</h1><p id="hubCountText">7 Core Apps + Royal Ludo · Offline Ready</p></div>
     <button class="icon-btn" id="btnCloseHub" title="Close">✕</button>
   </div>
-  <div class="search-wrap">
-    <div class="search-box"><span>🔍</span><input id="hubSearch" type="text" placeholder="Search 54 apps, games, fitness, scanner…" /><button id="hubClear" class="hidden" style="background:none;border:none;color:#94a3b8;font-size:15px;cursor:pointer">✕</button></div>
+  <div class="search-wrap hidden">
+    <div class="search-box"><span>🔍</span><input id="hubSearch" type="text" placeholder="Search apps…" /><button id="hubClear" class="hidden" style="background:none;border:none;color:#94a3b8;font-size:15px;cursor:pointer">✕</button></div>
   </div>
-  <div class="cats" id="catBar"></div>
+  <div class="cats hidden" id="catBar"></div>
   <div class="scroll"><div class="grid" id="appGrid"></div></div>
 </div>
 
@@ -187,7 +187,8 @@
 
 <script>
 const $ = s => document.querySelector(s);
-const el = (t,a={},h='')=>{const e=document.createElement(t);for(const k in a){if(k==='class')e.className=a[k];else if(k==='style')e.style.cssText=a[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k]);}if(h)e.innerHTML=h;return e;};
+const BOOL_ATTRS = new Set(['disabled','checked','readonly','selected','autofocus','required','multiple']);
+const el = (t,a={},h='')=>{const e=document.createElement(t);for(const k in a){const v=a[k];if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(BOOL_ATTRS.has(k)){e[k]=Boolean(v);if(!v)e.removeAttribute(k);}else if(v!==false&&v!=null)e.setAttribute(k,v);}if(h)e.innerHTML=h;return e;};
 const lsGet = (k,d)=>{try{const v=localStorage.getItem('nx_'+k);return v?JSON.parse(v):d;}catch{return d;}};
 const lsSet = (k,v)=>{try{localStorage.setItem('nx_'+k,JSON.stringify(v));}catch{}};
 let cleanupFn = null;
@@ -207,75 +208,21 @@ function closeHub(){
   history.back();
 }
 
-/* ==================== CATALOG OF 54 REAL APPS ==================== */
+/* ==================== CORE APPS + ROYAL LUDO ==================== */
 const CATS = [
   ['all','All'],
   ['games','Games'],
-  ['fitness','Fitness'],
-  ['dev','Dev & Scan'],
-  ['creator','Creator'],
-  ['daily','Daily Tools']
+  ['core','Core Apps']
 ];
 const APPS = [
-  // GAMES (14)
-  {id:'ludo',name:'Ludo 2-4P',cat:'games',ico:'🎲',g:'#ef4444,#f59e0b',sub:'2 to 4 players board'},
-  {id:'tictactoe',name:'Tic-Tac-Toe',cat:'games',ico:'⭕',g:'#06b6d4,#3b82f6',sub:'1P AI or 2P duel'},
-  {id:'connect4',name:'Connect 4',cat:'games',ico:'🔴',g:'#2563eb,#1d4ed8',sub:'1P AI or 2P drop'},
-  {id:'chess',name:'Chess Studio',cat:'games',ico:'♟️',g:'#475569,#1e293b',sub:'2P full 8x8 board'},
-  {id:'snakeladder',name:'Snake Ladder',cat:'games',ico:'🪜',g:'#10b981,#047857',sub:'2-4P dice race'},
-  {id:'g2048',name:'2048 Neon',cat:'games',ico:'🔢',g:'#f59e0b,#b45309',sub:'Swipe merge puzzle'},
-  {id:'snake',name:'Snake Arcade',cat:'games',ico:'🐍',g:'#22c55e,#15803d',sub:'60fps classic'},
-  {id:'memory',name:'Memory 1-2P',cat:'games',ico:'🃏',g:'#a855f7,#7e22ce',sub:'Pair match battle'},
-  {id:'flappy',name:'Flappy Neon',cat:'games',ico:'🚀',g:'#ec4899,#be185d',sub:'Tap to fly'},
-  {id:'brick',name:'Brick Breaker',cat:'games',ico:'🧱',g:'#0ea5e9,#0369a1',sub:'Touch paddle arcade'},
-  {id:'mines',name:'Minesweeper',cat:'games',ico:'💣',g:'#64748b,#334155',sub:'Logic mine grid'},
-  {id:'duel',name:'Reaction 2-4P',cat:'games',ico:'⚡',g:'#f43f5e,#9333ea',sub:'Split-screen reflex'},
-  {id:'wordscr',name:'Word Scramble',cat:'games',ico:'🔤',g:'#14b8a6,#0f766e',sub:'Unscramble streak'},
-  {id:'quiz',name:'Quiz 1-4P',cat:'games',ico:'🏆',g:'#eab308,#ca8a04',sub:'Multiplayer trivia'},
-  // FITNESS (7)
-  {id:'liverun',name:'Live Run GPS',cat:'fitness',ico:'🏃',g:'#10b981,#06b6d4',sub:'Live map & distance'},
-  {id:'steps',name:'Step Counter',cat:'fitness',ico:'👟',g:'#06b6d4,#0284c7',sub:'Motion steps & goal'},
-  {id:'hiit',name:'HIIT Timer',cat:'fitness',ico:'⏱️',g:'#f97316,#dc2626',sub:'Work/rest intervals'},
-  {id:'water',name:'Water Track',cat:'fitness',ico:'💧',g:'#38bdf8,#2563eb',sub:'Daily hydration'},
-  {id:'bmi',name:'BMI & Macros',cat:'fitness',ico:'⚖️',g:'#8b5cf6,#6366f1',sub:'Body & diet calc'},
-  {id:'breathe',name:'Breathe Calm',cat:'fitness',ico:'🌬️',g:'#2dd4bf,#0ea5e9',sub:'4-7-8 & box breath'},
-  {id:'workout',name:'Workout Log',cat:'fitness',ico:'💪',g:'#ef4444,#991b1b',sub:'Sets, reps & PRs'},
-  // DEV & SCAN (9)
-  {id:'ghscan',name:'GitHub Scan',cat:'dev',ico:'🛡️',g:'#1e293b,#06b6d4',sub:'Live repo audit'},
-  {id:'ghprof',name:'GitHub User',cat:'dev',ico:'🐙',g:'#334155,#0f172a',sub:'Profile & top repos'},
-  {id:'apitester',name:'API Tester',cat:'dev',ico:'🔌',g:'#6366f1,#4338ca',sub:'Live HTTP client'},
-  {id:'jsonfmt',name:'JSON Studio',cat:'dev',ico:'{}',g:'#f59e0b,#d97706',sub:'Format & diff JSON'},
-  {id:'regex',name:'Regex Lab',cat:'dev',ico:'🔎',g:'#ec4899,#9d174d',sub:'Live match tester'},
-  {id:'cryptohash',name:'Hash & B64',cat:'dev',ico:'🔐',g:'#0ea5e9,#0369a1',sub:'SHA-256 & Base64'},
-  {id:'pwgen',name:'Pass Gen',cat:'dev',ico:'🔑',g:'#10b981,#047857',sub:'Crypto passwords'},
-  {id:'jwt',name:'JWT Decoder',cat:'dev',ico:'🪪',g:'#a855f7,#6d28d9',sub:'Decode & expiry'},
-  {id:'qrgen',name:'QR Studio',cat:'dev',ico:'▦',g:'#f8fafc,#94a3b8',sub:'Generate & download'},
-  // CREATOR (11)
-  {id:'ytmusic',name:'YT Music',cat:'creator',ico:'🎵',g:'#ff0033,#7f1d1d',sub:'Ad-free audio',native:'turboapp://youtube-music',web:'https://music.youtube.com'},
-  {id:'saver',name:'Media Saver',cat:'creator',ico:'⬇️',g:'#0ea5e9,#0369a1',sub:'1000+ site saver',native:'turboapp://turbo-saver',web:'https://www.youtube.com'},
-  {id:'story',name:'InstaStory',cat:'creator',ico:'📸',g:'#f97316,#d946ef',sub:'9:16 HD story studio',native:'turboapp://insta-story',web:''},
-  {id:'exam',name:'Exam Studio',cat:'creator',ico:'📝',g:'#10b981,#0d9488',sub:'Photo & Sig KB tool',native:'turboapp://exam-studio',web:''},
-  {id:'p2p',name:'P2P Chat',cat:'creator',ico:'💬',g:'#6366f1,#9333ea',sub:'Direct peer chat',native:'turboapp://p2p-chat',web:'https://p2pchat-lake.vercel.app/'},
-  {id:'imgcomp',name:'Img Compress',cat:'creator',ico:'🖼️',g:'#f43f5e,#be123c',sub:'Resize & KB shrink'},
-  {id:'imgpdf',name:'Images→PDF',cat:'creator',ico:'📄',g:'#dc2626,#7f1d1d',sub:'Make printable PDF'},
-  {id:'colorlab',name:'Color Lab',cat:'creator',ico:'🎨',g:'#ec4899,#8b5cf6',sub:'HEX/RGB & contrast'},
-  {id:'mdstudio',name:'Markdown',cat:'creator',ico:'✍️',g:'#475569,#0f172a',sub:'Live MD preview'},
-  {id:'voicerec',name:'Voice Rec',cat:'creator',ico:'🎙️',g:'#ef4444,#b91c1c',sub:'Record & download'},
-  {id:'gradlab',name:'Gradient Lab',cat:'creator',ico:'🌈',g:'#06b6d4,#a855f7',sub:'CSS glass maker'},
-  // DAILY TOOLS (13)
-  {id:'emi',name:'EMI Loan',cat:'daily',ico:'🏦',g:'#0ea5e9,#1e3a8a',sub:'Monthly EMI chart'},
-  {id:'sip',name:'SIP Wealth',cat:'daily',ico:'📈',g:'#10b981,#065f46',sub:'Compound growth'},
-  {id:'expense',name:'Split Expense',cat:'daily',ico:'💸',g:'#f59e0b,#b45309',sub:'Track & 2-4P split'},
-  {id:'gst',name:'GST & Disc',cat:'daily',ico:'🧾',g:'#14b8a6,#115e59',sub:'Tax & sale calc'},
-  {id:'notes',name:'Smart Notes',cat:'daily',ico:'📒',g:'#eab308,#a16207',sub:'Pin & search notes'},
-  {id:'habits',name:'Habit Streak',cat:'daily',ico:'🔥',g:'#f97316,#c2410c',sub:'7-day streak grid'},
-  {id:'pomodoro',name:'Pomodoro',cat:'daily',ico:'🍅',g:'#ef4444,#991b1b',sub:'Focus timer bell'},
-  {id:'units',name:'Unit Convert',cat:'daily',ico:'📐',g:'#3b82f6,#1d4ed8',sub:'Length/Wt/Temp/FX'},
-  {id:'clock',name:'World Clock',cat:'daily',ico:'🌍',g:'#06b6d4,#0e7490',sub:'Clocks & stopwatch'},
-  {id:'calc',name:'Sci Calc',cat:'daily',ico:'🧮',g:'#6366f1,#312e81',sub:'Math + history'},
-  {id:'age',name:'Age & Date',cat:'daily',ico:'📅',g:'#ec4899,#831843',sub:'Exact Y/M/D diff'},
-  {id:'flashcards',name:'Flashcards',cat:'daily',ico:'🧠',g:'#8b5cf6,#4c1d95',sub:'Flip study deck'},
-  {id:'texttool',name:'Text Studio',cat:'daily',ico:'📝',g:'#64748b,#1e293b',sub:'Case, count & clean'}
+  {id:'ludo',name:'Royal Ludo',cat:'games',ico:'🎲',g:'#ef4444,#f59e0b',sub:'Offline · Full Screen · 2-4P'},
+  {id:'ytmusic',name:'YT Music',cat:'core',ico:'🎵',g:'#ff0033,#7f1d1d',sub:'Ad-free audio',native:'turboapp://youtube-music',web:'https://music.youtube.com'},
+  {id:'saver',name:'Media Saver',cat:'core',ico:'⬇️',g:'#0ea5e9,#0369a1',sub:'1000+ site saver',native:'turboapp://turbo-saver',web:'https://www.youtube.com'},
+  {id:'story',name:'InstaStory',cat:'core',ico:'📸',g:'#f97316,#d946ef',sub:'9:16 HD story studio',native:'turboapp://insta-story',web:''},
+  {id:'exam',name:'Exam Studio',cat:'core',ico:'📝',g:'#10b981,#0d9488',sub:'Photo & Sig KB tool',native:'turboapp://exam-studio',web:''},
+  {id:'p2p',name:'P2P Chat',cat:'core',ico:'💬',g:'#6366f1,#9333ea',sub:'Direct peer chat',native:'turboapp://p2p-chat',web:'https://p2pchat-lake.vercel.app/'},
+  {id:'notes',name:'Quick Notes',cat:'core',ico:'📒',g:'#eab308,#a16207',sub:'Offline notes'},
+  {id:'calc',name:'Calculator',cat:'core',ico:'🧮',g:'#6366f1,#312e81',sub:'Offline calculator'}
 ];
 
 let curCat='all', curSearch='';
@@ -289,7 +236,7 @@ function renderCats(){
 function renderGrid(){
   const q=curSearch.trim().toLowerCase();
   const list=APPS.filter(a=>(curCat==='all'||a.cat===curCat)&&(!q||a.name.toLowerCase().includes(q)||a.sub.toLowerCase().includes(q)||a.cat.includes(q)));
-  $('#hubCountText').textContent=`${list.length} of ${APPS.length} Apps · Superfast`;
+  $('#hubCountText').textContent=`Core Apps + Royal Ludo · Offline Ready`;
   const g=$('#appGrid'); g.innerHTML='';
   list.forEach(a=>{
     const darkIco = a.id==='qrgen' ? 'color:#0f172a;' : 'color:#fff;';
@@ -1261,6 +1208,7 @@ HANDLERS.ludo = (root)=>{
     pod.appendChild(av);
     pod.appendChild(info);
     pod.appendChild(dieBtn);
+    if(readyRoll){ pod.style.cursor='pointer'; pod.onclick=(ev)=>{ if(ev.target!==dieBtn && !dieBtn.contains(ev.target)) doRoll(false); }; }
     return pod;
   }
 
